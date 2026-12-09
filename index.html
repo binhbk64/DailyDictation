@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Viện Luyện Nghe & Chép Chính Tả Tiếng Anh</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <span>🎧</span> Thư Viện Dictation Tiếng Anh
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">Tổng hợp từ vựng trọng tâm, cụm từ và bài tập chép chính tả TOEIC</p>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+                <span id="total-count" class="bg-blue-50 text-blue-700 font-semibold px-3 py-1.5 rounded-full border border-blue-200">
+                    0 bài học
+                </span>
+                <span id="completed-count" class="bg-emerald-50 text-emerald-700 font-semibold px-3 py-1.5 rounded-full border border-emerald-200">
+                    Đã học: 0
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
+        
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+            <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">🔍</span>
+                <input type="text" id="searchInput" placeholder="Tìm theo tên bài, chủ đề hoặc từ khóa..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+            </div>
+            <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0" id="categoryFilters">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white transition">Tất cả</button>
+                <button data-filter="Conversation" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">Conversation</button>
+                <button data-filter="Short Talk" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">Short Talk</button>
+            </div>
+        </div>
+
+        <!-- Lessons Grid -->
+        <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Danh sách bài học sẽ tự động hiển thị tại đây -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+            <p class="text-slate-500 text-base">Không tìm thấy bài học nào phù hợp với từ khóa của bạn.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-400">
+            Kho lưu trữ học tập cá nhân • Tích hợp từ điển Cambridge US & Web Speech API
+        </div>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // DANH SÁCH CÁC BÀI HỌC (Bạn chỉ cần thêm bài mới vào mảng này)
+        // =====================================================================
+        const LESSONS = [
+            {
+                id: "conv-27",
+                title: "Conversation 27: Student Receptionist Job Inquiry",
+                category: "Conversation",
+                level: "B1",
+                file: "conversation-27.html", // Tên tệp HTML tương ứng bạn tải lên GitHub
+                vocabCount: 21,
+                description: "Hội thoại sinh viên hỏi ứng tuyển vị trí nhân viên lễ tân bán thời gian và sắp xếp lịch làm việc theo tín chỉ.",
+                date: "08/12/2026"
+            },
+            {
+                id: "short-talk-21",
+                title: "Short Talk 21: Company Holiday Retreat Announcement",
+                category: "Short Talk",
+                level: "B1",
+                file: "short-talk-21.html", // Tên tệp HTML tương ứng bạn tải lên GitHub
+                vocabCount: 19,
+                description: "Thông báo nội bộ về chuyến nghỉ dưỡng cuối năm của công ty, lịch trình di chuyển và đăng ký tham gia.",
+                date: "08/12/2026"
+            }
+            // KHI CÓ BÀI MỚI, BẠN CHỈ CẦN COPY KHỐI {...} Ở TRÊN VÀ DÁN XUỐNG DƯỚI ĐÂY (nhớ thêm dấu phẩy ngăn cách)
+        ];
+
+        // =====================================================================
+        // XỬ LÝ HIỂN THỊ & LƯU TRẠNG THÁI ĐÃ HỌC
+        // =====================================================================
+        let currentFilter = 'all';
+        let completedLessons = JSON.parse(localStorage.getItem('dictation_completed') || '[]');
+
+        function saveCompleted() {
+            localStorage.setItem('dictation_completed', JSON.stringify(completedLessons));
+            updateStats();
+        }
+
+        function toggleComplete(id, event) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (completedLessons.includes(id)) {
+                completedLessons = completedLessons.filter(item => item !== id);
+            } else {
+                completedLessons.push(id);
+            }
+            saveCompleted();
+            renderLessons();
+        }
+
+        function updateStats() {
+            document.getElementById('total-count').textContent = `${LESSONS.length} bài học`;
+            document.getElementById('completed-count').textContent = `Đã học: ${completedLessons.length}/${LESSONS.length}`;
+        }
+
+        function renderLessons() {
+            const grid = document.getElementById('lessonsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = LESSONS.filter(lesson => {
+                const matchCategory = currentFilter === 'all' || lesson.category === currentFilter;
+                const matchKeyword = lesson.title.toLowerCase().includes(keyword) || 
+                                     lesson.description.toLowerCase().includes(keyword);
+                return matchCategory && matchKeyword;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(lesson => {
+                const isDone = completedLessons.includes(lesson.id);
+                const badgeColor = lesson.category === 'Conversation' 
+                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200' 
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                return `
+                <a href="${lesson.file}" class="group block bg-white rounded-2xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 hover:border-blue-400 hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md border ${badgeColor}">
+                                ${lesson.category}
+                            </span>
+                            <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                                Level ${lesson.level}
+                            </span>
+                            <span class="text-xs text-slate-400">• ${lesson.vocabCount} từ & cụm từ</span>
+                        </div>
+                        <button onclick="toggleComplete('${lesson.id}', event)" title="Đánh dấu đã học"
+                            class="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-lg border transition ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'}">
+                            ${isDone ? '✓ Đã học' : '○ Chưa học'}
+                        </button>
+                    </div>
+                    
+                    <h2 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition mb-2">
+                        ${lesson.title}
+                    </h2>
+                    
+                    <p class="text-sm text-slate-600 line-clamp-2 mb-4">
+                        ${lesson.description}
+                    </p>
+                    
+                    <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
+                        <span>Cập nhật: ${lesson.date}</span>
+                        <span class="text-blue-600 font-semibold group-hover:translate-x-1 transition-transform">
+                            Vào luyện nghe →
+                        </span>
+                    </div>
+                </a>
+                `;
+            }).join('');
+        }
+
+        // Sự kiện tìm kiếm
+        document.getElementById('searchInput').addEventListener('input', renderLessons);
+
+        // Sự kiện lọc danh mục
