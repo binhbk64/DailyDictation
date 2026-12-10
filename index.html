@@ -28,6 +28,19 @@
   <!-- Toast Container (thay thế hoàn toàn alert/confirm) -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
+  <!-- Drag & Drop Fullscreen Overlay cho file .html -->
+  <div id="drag-drop-overlay" class="hidden fixed inset-0 z-[70] bg-indigo-900/75 backdrop-blur-xs flex items-center justify-center p-6 pointer-events-none">
+    <div class="bg-white/95 border-2 border-dashed border-indigo-500 rounded-3xl p-8 sm:p-10 max-w-md w-full text-center shadow-2xl space-y-3">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Thả tệp trang học HTML vào đây</h3>
+      <p class="text-xs sm:text-sm text-slate-600">Hệ thống sẽ tự động trích xuất tiêu đề, link DailyDictation, từ vựng, phiên âm và mẹo nối âm!</p>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION BAR                                                    -->
   <!-- ===================================================================== -->
@@ -77,6 +90,15 @@
           <span class="hidden md:inline">Nhập JSON</span>
           <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
         </label>
+
+        <!-- Button Open Import HTML Modal -->
+        <button id="btn-open-html-modal" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 active:scale-[0.98] text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
+          <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          <span>Nhập trang HTML</span>
+        </button>
 
         <!-- Button Open Add Lesson Modal -->
         <button id="btn-open-add-modal" type="button"
@@ -148,7 +170,7 @@
 
     <!-- Quick Add URL Bar (Dán link nhanh ngay trên trang chủ) -->
     <section aria-label="Dán link nhanh từ DailyDictation" class="bg-gradient-to-r from-indigo-600 via-indigo-600 to-sky-600 rounded-2xl p-4 sm:p-5 text-white shadow-sm">
-      <form id="quick-url-form" class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <form id="quick-url-form" class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
         <div class="flex items-center gap-2.5 shrink-0">
           <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,8 +178,8 @@
             </svg>
           </div>
           <div>
-            <h2 class="text-sm font-bold leading-tight">Lưu nhanh bài từ DailyDictation.com</h2>
-            <p class="text-xs text-indigo-100">Dán URL bài nghe để tự động nhận diện chuyên mục &amp; tên bài</p>
+            <h2 class="text-sm font-bold leading-tight">Lưu nhanh bài hoặc nạp trang HTML DailyDictation</h2>
+            <p class="text-xs text-indigo-100">Dán URL bài nghe hoặc kéo-thả / nhập tệp <code class="bg-white/15 px-1 rounded">.html</code> đã tạo sẵn</p>
           </div>
         </div>
         <div class="flex-1 flex flex-col sm:flex-row gap-2">
@@ -167,6 +189,13 @@
           <button type="submit"
             class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm whitespace-nowrap shadow-sm transition cursor-pointer">
             Phân tích &amp; Thêm bài
+          </button>
+          <button id="btn-banner-import-html" type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white border border-white/30 font-semibold text-sm whitespace-nowrap transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+            </svg>
+            <span>Nhập .html</span>
           </button>
         </div>
       </form>
@@ -278,6 +307,22 @@
               <option value="learning">🟡 Đang luyện</option>
               <option value="mastered">🟢 Đã thuộc</option>
             </select>
+
+            <button id="btn-detail-open-raw-html" type="button"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+              <span>Xem trang HTML gốc</span>
+            </button>
+
+            <button id="btn-detail-export-html" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              <span>Tải .html</span>
+            </button>
 
             <a id="detail-external-link" href="https://dailydictation.com" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition">
@@ -587,6 +632,100 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL NHẬP TRANG HTML (.HTML FILE HOẶC DÁN MÃ NGUỒN HTML)             -->
+  <!-- ===================================================================== -->
+  <div id="html-import-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-sky-50 to-indigo-50/70">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Nhập trang học từ vựng HTML</h3>
+            <p class="text-xs text-slate-500">Tự động trích xuất tiêu đề, link DailyDictation, bảng từ vựng &amp; mẹo nối âm</p>
+          </div>
+        </div>
+        <button id="btn-close-html-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-4 border-b border-slate-200 bg-slate-50/50 flex gap-2">
+        <button id="html-tab-upload" type="button" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-sky-600 text-sky-700 bg-white transition cursor-pointer">
+          1. Tải lên tệp .html (Hỗ trợ nhiều file)
+        </button>
+        <button id="html-tab-paste" type="button" class="px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+          2. Dán mã nguồn HTML
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Tab 1: Upload File .html -->
+        <div id="html-panel-upload" class="space-y-3">
+          <label for="input-html-files" id="html-dropzone-box"
+            class="flex flex-col items-center justify-center border-2 border-dashed border-sky-300 hover:border-sky-500 bg-sky-50/40 hover:bg-sky-50/80 rounded-2xl p-6 text-center transition cursor-pointer">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-2.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+            </div>
+            <span class="text-sm font-bold text-slate-800">Bấm để chọn một hoặc nhiều tệp <code class="text-sky-700">.html</code></span>
+            <span class="text-xs text-slate-500 mt-1">Hỗ trợ tệp luyện từ vựng Dictation hoặc bất kỳ trang HTML có bảng từ vựng nào</span>
+            <input id="input-html-files" type="file" accept=".html,.htm,text/html" multiple class="hidden">
+          </label>
+        </div>
+
+        <!-- Tab 2: Paste HTML Source Code -->
+        <div id="html-panel-paste" class="hidden space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="textarea-html-source" class="text-xs font-semibold text-slate-700">Dán toàn bộ mã nguồn HTML vào ô bên dưới:</label>
+            <button id="btn-parse-pasted-html" type="button"
+              class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition cursor-pointer">
+              Phân tích mã HTML
+            </button>
+          </div>
+          <textarea id="textarea-html-source" rows="6"
+            placeholder="<!DOCTYPE html>&#10;<html lang=&quot;vi&quot;>&#10;... Dán mã HTML trang học từ vựng của bạn vào đây ..."
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </div>
+
+        <!-- Preview Parsed Results -->
+        <div id="html-preview-container" class="hidden space-y-3 pt-2 border-t border-slate-200">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Kết quả phân tích (<span id="html-preview-count">0</span> trang sẵn sàng nhập)</h4>
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="chk-keep-raw-html" type="checkbox" checked class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+              <span>Lưu kèm mã HTML gốc để mở xem lại bất cứ lúc nào</span>
+            </label>
+          </div>
+
+          <div id="html-preview-list" class="max-h-56 overflow-y-auto space-y-2 pr-1">
+            <!-- Parsed items rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
+          <button id="btn-cancel-html-modal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            Đóng
+          </button>
+          <button id="btn-confirm-import-html" type="button" disabled
+            class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Lưu &amp; Tạo bài học
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
     DailyDictation Vocab Hub • Dữ liệu tự động lưu trên trình duyệt (<code class="text-slate-500">LocalStorage</code>) • Phát âm <code class="text-slate-500">Cambridge US</code> &amp; <code class="text-slate-500">Web Speech en-US</code>.
@@ -708,7 +847,8 @@
       playAllTimeout: null,
       dictationMode: false,
       dictationInputs: {},
-      pendingDeleteLessonId: null
+      pendingDeleteLessonId: null,
+      parsedHtmlDrafts: [] // Danh sách bài học được phân tích từ HTML chờ xác nhận lưu
     };
 
     /**
@@ -904,6 +1044,22 @@
         ).join('');
         const moreCount = items.length > 4 ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600 text-[11px] font-semibold">+${items.length - 4}</span>` : '';
 
+        const htmlBadge = lesson.sourceType === 'html'
+          ? '<span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold">HTML</span>'
+          : '';
+
+        const rawHtmlBtn = lesson.rawHtml
+          ? `<button type="button" data-dash-action="open-raw-html" data-id="${lesson.id}" title="Mở trang HTML gốc trong tab mới"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-[11px] font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              <span>Trang HTML</span>
+            </button>`
+          : `<button type="button" data-dash-action="export-html" data-id="${lesson.id}" title="Tải xuống bài học này dưới dạng trang .html độc lập"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Xuất .html</span>
+            </button>`;
+
         const isConfirmingDelete = state.pendingDeleteLessonId === lesson.id;
         const deleteActionHTML = isConfirmingDelete
           ? `<button type="button" data-dash-action="confirm-delete" data-id="${lesson.id}" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">Xác nhận xóa?</button>`
@@ -919,6 +1075,7 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHTML(lesson.category)}</span>
                   <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${escapeHTML(lesson.level || 'B1')}</span>
+                  ${htmlBadge}
                   ${getStatusBadgeHTML(lesson.status)}
                 </div>
 
@@ -962,16 +1119,19 @@
 
             <!-- Card Footer Actions -->
             <div class="px-5 py-3 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between gap-2">
-              <a href="${escapeHTML(lesson.url)}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-800 hover:underline truncate max-w-[48%]">
-                <span>DailyDictation</span>
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
+              <div class="flex items-center gap-2 min-w-0">
+                <a href="${escapeHTML(lesson.url)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-800 hover:underline truncate">
+                  <span>DailyDictation</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+                ${rawHtmlBtn}
+              </div>
 
               <button type="button" data-dash-action="open" data-id="${lesson.id}"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition shrink-0 cursor-pointer">
                 <span>Học từ vựng</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -1016,6 +1176,13 @@
       document.getElementById('detail-lesson-note').textContent = lesson.note || 'Bấm trực tiếp vào nút loa để nghe phát âm tiếng Anh-Mỹ: ưu tiên Cambridge US Audio cho từ đơn và Web Speech en-US cho cụm từ.';
       document.getElementById('detail-status-select').value = lesson.status || 'new';
       document.getElementById('detail-external-link').href = lesson.url || 'https://dailydictation.com';
+
+      const btnOpenRaw = document.getElementById('btn-detail-open-raw-html');
+      if (lesson.rawHtml) {
+        btnOpenRaw.classList.remove('hidden');
+      } else {
+        btnOpenRaw.classList.add('hidden');
+      }
 
       // Render Connected Speech Tips if available
       const tipsSection = document.getElementById('connected-speech-section');
@@ -1899,6 +2066,417 @@
 
     /**
      * =====================================================================
+     * PHẦN 3B: BỘ PHÂN TÍCH TRANG HTML THÔNG MINH (SMART HTML PARSER) & XUẤT HTML
+     * =====================================================================
+     */
+    const htmlImportModal = document.getElementById('html-import-modal');
+
+    /**
+     * Trích xuất object `initialData = { vocab: [...], phrases: [...] }` từ thẻ <script> nếu file HTML có cấu trúc này
+     */
+    function extractInitialDataFromScript(doc) {
+      const scripts = Array.from(doc.querySelectorAll('script'));
+      for (const s of scripts) {
+        const code = s.textContent || '';
+        const match = code.match(/(?:const|let|var)\s+initialData\s*=\s*(\{[\s\S]*?\n\s*\});/);
+        if (match && match[1]) {
+          try {
+            // Đánh giá biểu thức object literal an toàn trong phạm vi cục bộ
+            const parsed = (new Function(`return (${match[1]});`))();
+            if (parsed && (Array.isArray(parsed.vocab) || Array.isArray(parsed.phrases))) {
+              const combined = [...(parsed.vocab || []), ...(parsed.phrases || [])];
+              return combined.map((it, idx) => ({
+                id: it.id || `html_item_${Date.now()}_${idx}`,
+                word: String(it.word || '').trim(),
+                speakText: it.speakText ? String(it.speakText).trim() : undefined,
+                cambridgeSlug: it.cambridgeSlug ? String(it.cambridgeSlug).trim() : undefined,
+                ipa: String(it.ipa || '').trim(),
+                pos: String(it.pos || (String(it.word || '').trim().includes(' ') ? 'v.phr' : 'n')).trim(),
+                meaning: String(it.meaning || '').trim(),
+                note: String(it.note || '').trim()
+              })).filter(it => it.word);
+            }
+          } catch (err) {
+            console.warn('Không thể parse initialData từ script, chuyển sang quét DOM bảng HTML:', err);
+          }
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Quét các bảng <table> trong HTML bất kỳ để trích xuất từ vựng
+     */
+    function extractItemsFromHtmlTables(doc) {
+      const items = [];
+      const rows = Array.from(doc.querySelectorAll('table tbody tr'));
+      rows.forEach((tr, idx) => {
+        const cells = Array.from(tr.querySelectorAll('td'));
+        if (cells.length < 2) return;
+
+        // Bỏ qua cột đầu tiên nếu chỉ chứa nút loa / icon
+        let startIdx = 0;
+        const firstText = cells[0].textContent.trim();
+        if (!firstText || cells[0].querySelector('button svg') && firstText.length <= 2) {
+          startIdx = 1;
+        }
+
+        const slice = cells.slice(startIdx).map(c => c.textContent.replace(/\s+/g, ' ').trim());
+        if (!slice[0]) return;
+
+        // Loại bỏ các nhãn phụ như "Cambridge US", "Web Speech US", "Mới thêm"
+        const cleanWord = slice[0]
+          .replace(/(Cambridge US|Web Speech US|Mới thêm|✓ Chính xác|Đã xem đáp án)/g, '')
+          .trim();
+        if (!cleanWord) return;
+
+        let ipa = '';
+        let pos = '';
+        let meaning = '';
+        let note = '';
+
+        slice.slice(1).forEach(val => {
+          if (!val || val === '—') return;
+          if (!ipa && /^\/.*\/$/.test(val)) {
+            ipa = val;
+          } else if (!pos && /^(n|v|adj|adv|phrase|n\.phr|v\.phr|phr\.v|prep\.phr|phrasal v|n \/ adj)$/i.test(val)) {
+            pos = val;
+          } else if (!meaning) {
+            meaning = val;
+          } else if (!note) {
+            note = val;
+          }
+        });
+
+        if (!pos) {
+          pos = cleanWord.split(/\s+/).length >= 2 ? 'v.phr' : 'n';
+        }
+
+        items.push({
+          id: `tbl_item_${Date.now()}_${idx}`,
+          word: cleanWord,
+          ipa,
+          pos,
+          meaning,
+          note
+        });
+      });
+      return items;
+    }
+
+    /**
+     * Trích xuất các mẹo nghe nối âm (#connected-speech-section) nếu có trong HTML
+     */
+    function extractConnectedSpeechTips(doc) {
+      const tips = [];
+      const cards = Array.from(doc.querySelectorAll('#connected-speech-section .grid > div, #connected-speech-grid > div'));
+      cards.forEach(card => {
+        const titleEl = card.querySelector('span.font-bold, h3, strong');
+        const ipaEl = card.querySelector('.font-mono');
+        const descEl = card.querySelector('p');
+        const btnEl = card.querySelector('[data-speak-snippet]');
+
+        if (titleEl) {
+          const rawTitle = titleEl.textContent.replace(/^\d+\.\s*/, '').trim();
+          const speak = btnEl ? (btnEl.getAttribute('data-speak-snippet') || rawTitle) : rawTitle;
+          tips.push({
+            title: rawTitle,
+            speak,
+            ipa: ipaEl ? ipaEl.textContent.trim() : '',
+            desc: descEl ? descEl.textContent.trim() : ''
+          });
+        }
+      });
+      return tips;
+    }
+
+    /**
+     * Phân tích một chuỗi mã HTML thành đối tượng Lesson hoàn chỉnh
+     */
+    function parseHtmlStringToLesson(htmlString, fileName = '') {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlString, 'text/html');
+
+      // 1. Lấy tiêu đề bài học
+      const h1Text = doc.querySelector('header h1, h1')?.textContent.replace(/\s+/g, ' ').trim();
+      const titleTagText = doc.querySelector('title')?.textContent
+        .replace(/^Luyện Từ Vựng Dictation:\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const fallbackFileTitle = fileName
+        .replace(/\.html?$/i, '')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase())
+        .trim();
+
+      const title = h1Text || titleTagText || fallbackFileTitle || 'Bài học nhập từ HTML';
+
+      // 2. Lấy link gốc dailydictation.com nếu có trong thẻ <a>
+      const ddAnchor = Array.from(doc.querySelectorAll('a[href]')).find(a =>
+        (a.getAttribute('href') || '').toLowerCase().includes('dailydictation.com')
+      );
+      const url = ddAnchor ? ddAnchor.getAttribute('href').trim() : 'https://dailydictation.com';
+
+      // 3. Nhận diện chuyên mục & trình độ
+      const badgeText = doc.querySelector('header .rounded-full')?.textContent.trim() || '';
+      const urlMeta = parseDailyDictationURL(url);
+      let category = urlMeta.category;
+      let level = urlMeta.level;
+
+      const combinedMeta = `${badgeText} ${title}`.toLowerCase();
+      if (combinedMeta.includes('toeic')) category = 'TOEIC Listening';
+      else if (combinedMeta.includes('ielts')) category = 'IELTS Listening';
+      else if (combinedMeta.includes('short stor')) category = 'Short Stories';
+      else if (combinedMeta.includes('daily conversation')) category = 'Daily Conversations';
+
+      const levelMatch = badgeText.match(/\b(A1|A2|B1|B2|C1|C2)\b/i);
+      if (levelMatch) {
+        level = levelMatch[1].toUpperCase();
+      }
+
+      // 4. Trích xuất danh sách từ vựng & cụm từ
+      const items = extractInitialDataFromScript(doc) || extractItemsFromHtmlTables(doc);
+
+      // 5. Trích xuất mẹo nghe nối âm
+      const connectedSpeechTips = extractConnectedSpeechTips(doc);
+
+      // 6. Ghi chú mô tả
+      const note = badgeText
+        ? `${badgeText} • Nhập từ trang HTML (${items.length} từ/cụm từ).`
+        : `Trang học từ vựng nhập từ HTML (${items.length} từ/cụm từ).`;
+
+      return {
+        id: `lesson_html_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        url,
+        category,
+        level,
+        status: 'new',
+        starred: false,
+        sourceType: 'html',
+        fileName: fileName || `${title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.html`,
+        rawHtml: htmlString,
+        note,
+        updatedAt: new Date().toISOString(),
+        items,
+        connectedSpeechTips
+      };
+    }
+
+    /**
+     * Render danh sách xem trước trong Modal Nhập HTML
+     */
+    function renderHtmlPreviewList() {
+      const container = document.getElementById('html-preview-container');
+      const listEl = document.getElementById('html-preview-list');
+      const countEl = document.getElementById('html-preview-count');
+      const confirmBtn = document.getElementById('btn-confirm-import-html');
+
+      if (state.parsedHtmlDrafts.length === 0) {
+        container.classList.add('hidden');
+        listEl.innerHTML = '';
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      container.classList.remove('hidden');
+      countEl.textContent = state.parsedHtmlDrafts.length;
+      confirmBtn.disabled = false;
+
+      listEl.innerHTML = state.parsedHtmlDrafts.map((draft, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/80 flex items-start justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-bold">${escapeHTML(draft.category)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">${escapeHTML(draft.level)}</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">${draft.items.length} từ/cụm từ</span>
+              ${draft.connectedSpeechTips.length > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold">${draft.connectedSpeechTips.length} mẹo nối âm</span>` : ''}
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHTML(draft.title)}</p>
+            <p class="text-[11px] text-slate-500 truncate">${escapeHTML(draft.url)}</p>
+          </div>
+          <button type="button" data-remove-html-draft="${idx}" title="Bỏ trang này"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Đọc danh sách File .html từ Input hoặc Drag & Drop
+     */
+    async function processUploadedHtmlFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f =>
+        f.name.toLowerCase().endsWith('.html') ||
+        f.name.toLowerCase().endsWith('.htm') ||
+        f.type === 'text/html'
+      );
+
+      if (files.length === 0) {
+        showToast('Vui lòng chọn tệp có định dạng .html hoặc .htm.', 'warning');
+        return;
+      }
+
+      let addedDrafts = 0;
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const parsedLesson = parseHtmlStringToLesson(text, file.name);
+          state.parsedHtmlDrafts.push(parsedLesson);
+          addedDrafts++;
+        } catch (err) {
+          showToast(`Không thể đọc tệp "${file.name}".`, 'error');
+        }
+      }
+
+      if (addedDrafts > 0) {
+        openHtmlImportModal('upload');
+        renderHtmlPreviewList();
+        showToast(`Đã phân tích xong ${addedDrafts} trang HTML! Kiểm tra bên dưới và bấm Lưu.`, 'success');
+      }
+    }
+
+    function openHtmlImportModal(defaultTab = 'upload') {
+      htmlImportModal.classList.remove('hidden');
+      switchHtmlModalTab(defaultTab);
+      renderHtmlPreviewList();
+    }
+
+    function closeHtmlImportModal() {
+      htmlImportModal.classList.add('hidden');
+      state.parsedHtmlDrafts = [];
+      document.getElementById('textarea-html-source').value = '';
+      document.getElementById('input-html-files').value = '';
+      renderHtmlPreviewList();
+    }
+
+    function switchHtmlModalTab(tab) {
+      const tabUpload = document.getElementById('html-tab-upload');
+      const tabPaste = document.getElementById('html-tab-paste');
+      const panelUpload = document.getElementById('html-panel-upload');
+      const panelPaste = document.getElementById('html-panel-paste');
+
+      if (tab === 'upload') {
+        tabUpload.classList.add('border-sky-600', 'text-sky-700', 'bg-white');
+        tabUpload.classList.remove('border-transparent', 'text-slate-500');
+        tabPaste.classList.remove('border-sky-600', 'text-sky-700', 'bg-white');
+        tabPaste.classList.add('border-transparent', 'text-slate-500');
+        panelUpload.classList.remove('hidden');
+        panelPaste.classList.add('hidden');
+      } else {
+        tabPaste.classList.add('border-sky-600', 'text-sky-700', 'bg-white');
+        tabPaste.classList.remove('border-transparent', 'text-slate-500');
+        tabUpload.classList.remove('border-sky-600', 'text-sky-700', 'bg-white');
+        tabUpload.classList.add('border-transparent', 'text-slate-500');
+        panelPaste.classList.remove('hidden');
+        panelUpload.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Mở trang HTML gốc đã lưu bằng Blob URL trong tab mới
+     */
+    function openRawHtmlInNewTab(lesson) {
+      if (!lesson || !lesson.rawHtml) {
+        showToast('Bài học này không có mã HTML gốc đính kèm.', 'warning');
+        return;
+      }
+      const blob = new Blob([lesson.rawHtml], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Xuất bất kỳ bài học nào thành một tệp .html độc lập hoàn chỉnh
+     */
+    function exportLessonAsStandaloneHtml(lesson) {
+      if (!lesson) return;
+      if (lesson.rawHtml) {
+        const blob = new Blob([lesson.rawHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = lesson.fileName || `${lesson.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống trang HTML gốc!', 'success');
+        return;
+      }
+
+      // Tạo tệp HTML luyện từ vựng độc lập từ dữ liệu của bài học
+      const singleItems = (lesson.items || []).filter(it => isSingleWordItem(it));
+      const phraseItems = (lesson.items || []).filter(it => !isSingleWordItem(it));
+      const exportedInitialData = JSON.stringify({ vocab: singleItems, phrases: phraseItems }, null, 2);
+
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Từ Vựng Dictation: ${escapeHTML(lesson.title)}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen p-4 sm:p-8 font-['Inter']">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <header class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1.5">${escapeHTML(lesson.category)} • ${escapeHTML(lesson.level || 'B1')}</span>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHTML(lesson.title)}</h1>
+        <p class="text-sm text-slate-500 mt-1">${escapeHTML(lesson.note || '')}</p>
+      </div>
+      <a href="${escapeHTML(lesson.url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold shrink-0">Mở bài trên DailyDictation ↗</a>
+    </header>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="py-3 px-4">Từ / Cụm từ</th>
+            <th class="py-3 px-4">Phiên âm</th>
+            <th class="py-3 px-4">Từ loại</th>
+            <th class="py-3 px-4">Nghĩa tiếng Việt</th>
+            <th class="py-3 px-4">Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody id="export-tbody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const initialData = ${exportedInitialData};
+    const all = [...initialData.vocab, ...initialData.phrases];
+    document.getElementById('export-tbody').innerHTML = all.map(it => \`
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4 font-bold text-slate-900">\${it.word}</td>
+        <td class="py-3 px-4 font-mono text-xs text-slate-600">\${it.ipa || '—'}</td>
+        <td class="py-3 px-4 text-xs font-semibold text-indigo-700">\${it.pos || ''}</td>
+        <td class="py-3 px-4">\${it.meaning || ''}</td>
+        <td class="py-3 px-4 text-xs text-slate-500">\${it.note || ''}</td>
+      </tr>
+    \`).join('');
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${lesson.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất bài học thành tệp .html độc lập!', 'success');
+    }
+
+    /**
+     * =====================================================================
      * PHẦN 4: GẮN SỰ KIỆN TƯƠNG TÁC (EVENT LISTENERS)
      * =====================================================================
      */
@@ -1907,6 +2485,110 @@
       if (state.currentView === 'detail') backToDashboard();
     });
     document.getElementById('btn-open-add-modal').addEventListener('click', () => openLessonModal());
+    document.getElementById('btn-open-html-modal').addEventListener('click', () => openHtmlImportModal('upload'));
+    document.getElementById('btn-banner-import-html').addEventListener('click', () => openHtmlImportModal('upload'));
+    document.getElementById('btn-close-html-modal').addEventListener('click', closeHtmlImportModal);
+    document.getElementById('btn-cancel-html-modal').addEventListener('click', closeHtmlImportModal);
+    htmlImportModal.addEventListener('click', (e) => {
+      if (e.target === htmlImportModal) closeHtmlImportModal();
+    });
+
+    document.getElementById('html-tab-upload').addEventListener('click', () => switchHtmlModalTab('upload'));
+    document.getElementById('html-tab-paste').addEventListener('click', () => switchHtmlModalTab('paste'));
+
+    document.getElementById('input-html-files').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        processUploadedHtmlFiles(e.target.files);
+      }
+    });
+
+    document.getElementById('btn-parse-pasted-html').addEventListener('click', () => {
+      const code = document.getElementById('textarea-html-source').value.trim();
+      if (!code) {
+        showToast('Vui lòng dán mã nguồn HTML trước khi phân tích.', 'warning');
+        return;
+      }
+      const parsedLesson = parseHtmlStringToLesson(code, 'pasted_lesson.html');
+      state.parsedHtmlDrafts.push(parsedLesson);
+      document.getElementById('textarea-html-source').value = '';
+      renderHtmlPreviewList();
+      showToast(`Đã phân tích trang "${parsedLesson.title}" (${parsedLesson.items.length} từ vựng)!`, 'success');
+    });
+
+    document.getElementById('html-preview-list').addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('[data-remove-html-draft]');
+      if (!removeBtn) return;
+      const idx = parseInt(removeBtn.dataset.removeHtmlDraft, 10);
+      if (!Number.isNaN(idx)) {
+        state.parsedHtmlDrafts.splice(idx, 1);
+        renderHtmlPreviewList();
+      }
+    });
+
+    document.getElementById('btn-confirm-import-html').addEventListener('click', () => {
+      if (state.parsedHtmlDrafts.length === 0) return;
+      const keepRaw = document.getElementById('chk-keep-raw-html').checked;
+
+      const importedCount = state.parsedHtmlDrafts.length;
+      const firstId = state.parsedHtmlDrafts[0].id;
+
+      state.parsedHtmlDrafts.forEach(draft => {
+        if (!keepRaw) {
+          delete draft.rawHtml;
+        }
+        state.lessons.unshift(draft);
+      });
+
+      saveLessonsToStorage();
+      closeHtmlImportModal();
+
+      if (state.currentView === 'detail') {
+        backToDashboard();
+      } else {
+        renderDashboard();
+      }
+
+      if (importedCount === 1) {
+        openLessonDetail(firstId);
+        showToast('Đã nhập trang HTML và mở không gian học từ vựng!', 'success');
+      } else {
+        showToast(`Đã nhập thành công ${importedCount} trang HTML vào danh sách!`, 'success');
+      }
+    });
+
+    // Global Drag & Drop hỗ trợ kéo-thả file .html vào bất kỳ đâu trên trang
+    let dragCounter = 0;
+    const dragOverlay = document.getElementById('drag-drop-overlay');
+
+    window.addEventListener('dragenter', (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+        dragCounter++;
+        dragOverlay.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('dragleave', () => {
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) {
+        dragOverlay.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('dragover', (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('drop', (e) => {
+      dragCounter = 0;
+      dragOverlay.classList.add('hidden');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        e.preventDefault();
+        processUploadedHtmlFiles(e.dataTransfer.files);
+      }
+    });
+
     document.getElementById('btn-close-modal').addEventListener('click', closeLessonModal);
     document.getElementById('btn-cancel-modal').addEventListener('click', closeLessonModal);
     lessonModal.addEventListener('click', (e) => {
@@ -2016,11 +2698,23 @@
         saveLessonsToStorage();
         renderDashboard();
         showToast('Đã xóa bài học khỏi danh sách.', 'info');
+      } else if (action === 'open-raw-html') {
+        openRawHtmlInNewTab(lesson);
+      } else if (action === 'export-html') {
+        exportLessonAsStandaloneHtml(lesson);
       }
     });
 
     // Detail View Controls
     document.getElementById('btn-back-dashboard').addEventListener('click', backToDashboard);
+
+    document.getElementById('btn-detail-open-raw-html').addEventListener('click', () => {
+      openRawHtmlInNewTab(getCurrentLesson());
+    });
+
+    document.getElementById('btn-detail-export-html').addEventListener('click', () => {
+      exportLessonAsStandaloneHtml(getCurrentLesson());
+    });
 
     document.getElementById('detail-status-select').addEventListener('change', (e) => {
       const lesson = getCurrentLesson();
