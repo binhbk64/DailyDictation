@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>DailyDictation Hub — Đồng bộ GitHub Đa Thiết Bị</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,25 +64,21 @@
           <span>Nhập trang HTML</span>
         </button>
 
-        <!-- Nút Tải mới từ GitHub -->
         <button type="button" id="btn-pull-github" onclick="pullFromGitHub(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Tải dữ liệu mới nhất từ lessons.json trên GitHub về máy này">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Tải từ GitHub</span>
         </button>
 
-        <!-- Nút Đẩy lên GitHub -->
         <button type="button" id="btn-push-github" onclick="pushToGitHub(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer" title="Ghi trực tiếp dữ liệu hiện tại lên tệp lessons.json trên GitHub">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
           <span>Đẩy lên GitHub</span>
         </button>
 
-        <!-- Nút Cài đặt GitHub Token -->
         <button type="button" onclick="openGithubSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" title="Cấu hình GitHub Repo & Token đồng bộ">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
           <span class="hidden sm:inline">Cấu hình GitHub</span>
         </button>
 
-        <!-- Menu JSON Dự phòng -->
         <div class="relative inline-block">
           <button type="button" onclick="toggleBackupMenu()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
             <span>JSON</span>
@@ -198,7 +195,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <label for="voice-select" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Giọng Web Speech:</label>
+          <label for="voice-select" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Giọng dự phòng:</label>
           <select id="voice-select" onchange="handleVoiceChange(this.value)" class="px-3 py-1.5 bg-white border border-slate-300 rounded-full text-xs text-slate-700 font-medium max-w-[200px] sm:max-w-[230px] truncate focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
             <option value="">Tự động (en-US)</option>
           </select>
@@ -210,6 +207,15 @@
           </button>
           <span id="dictation-score-pill" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">0/0</span>
         </div>
+      </div>
+
+      <!-- Active Audio Engine Status Bar -->
+      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-slate-700">Nguồn phát gần nhất:</span>
+          <span id="last-audio-source-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">Chưa phát</span>
+        </div>
+        <span class="text-[11px] text-slate-400">Ưu tiên Cambridge US → Audio từ điển chuẩn Mỹ → Web Speech US (cụm từ dài)</span>
       </div>
     </div>
 
@@ -272,7 +278,7 @@
     </section>
   </main>
 
-  <!-- MODAL CẤU HÌNH ĐỒNG BỘ GITHUB (CÁCH 1: LESSONS.JSON) -->
+  <!-- MODAL CẤU HÌNH ĐỒNG BỘ GITHUB -->
   <div id="github-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -400,9 +406,9 @@
       { "id": "p8", "word": "reach out (to someone)", "speakText": "reach out to someone", "ipa": "/riːtʃ aʊt/", "pos": "phr.v", "meaning": "chủ động liên hệ, tiếp cận (ai đó)", "note": "Nối âm /tʃ/ sang /aʊt/ (/riː‿tʃaʊt/)." }
     ],
     "tips": [
-      { "title": "have signed up", "ipa": "/hæv saɪnd‿ʌp/", "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như \"sign-dup\"." },
+      { "title": "have signed up", "ipa": "/hæv saɪnd‿ʌp/", "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như "sign-dup"." },
       { "title": "jump on a", "ipa": "/dʒʌm‿pɑːn‿ə/", "desc": "Nối âm liên hoàn từ phụ âm /p/ sang /ɑːn/ và /n/ sang /ə/." },
-      { "title": "at the end of the day", "ipa": "/æt ði en‿dəv ðə deɪ/", "desc": "Chữ \"the\" trước \"end\" đọc là /ði/, âm /d/ cuối \"end\" nối sang \"of\" giảm âm /əv/." }
+      { "title": "at the end of the day", "ipa": "/æt ði en‿dəv ðə deɪ/", "desc": "Chữ "the" trước "end" đọc là /ði/, âm /d/ cuối "end" nối sang "of" giảm âm /əv/." }
     ]
   }
 ]
@@ -425,7 +431,8 @@
       dictationInputs: {},
       isPlayingAll: false,
       playTimeout: null,
-      currentAudio: null
+      currentAudio: null,
+      activePlayRunId: 0
     };
 
     /* ==================== GITHUB REST API SYNC (LESSONS.JSON) ==================== */
@@ -435,7 +442,6 @@
         if (raw) return JSON.parse(raw);
       } catch (_) {}
 
-      // Tự động suy đoán owner & repo nếu đang chạy trên *.github.io
       const host = window.location.hostname;
       if (host.endsWith('.github.io')) {
         const owner = host.replace('.github.io', '');
@@ -535,7 +541,6 @@
       try {
         const res = await fetch(apiUrl, { headers, cache: 'no-store' });
         if (res.status === 404) {
-          // Tệp lessons.json chưa tồn tại trên repo -> tự tạo nếu có token
           if (cfg.token) {
             updateSyncBadge('syncing', 'Đang khởi tạo lessons.json...');
             await pushToGitHub(interactive);
@@ -583,7 +588,6 @@
       };
 
       try {
-        // 1. Lấy SHA hiện tại của lessons.json (nếu tệp đã tồn tại)
         let sha = undefined;
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
         if (getRes.ok) {
@@ -593,7 +597,6 @@
           throw new Error(`HTTP ${getRes.status}`);
         }
 
-        // 2. Ghi nội dung JSON mới lên GitHub
         const contentB64 = utf8ToBase64(JSON.stringify(lessons, null, 2));
         const body = {
           message: `Sync DailyDictation lessons (${lessons.length} lessons)`,
@@ -652,7 +655,6 @@
       setupDragAndDrop();
       initWebSpeechVoices();
 
-      // Tự động kéo dữ liệu mới nhất từ GitHub ngay khi mở trang
       const cfg = getGithubConfig();
       if (cfg.owner && cfg.repo) {
         await pullFromGitHub(false);
@@ -682,7 +684,7 @@
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    /* ==================== CAMBRIDGE HELPER ==================== */
+    /* ==================== CAMBRIDGE & COLLINS HELPER ==================== */
     function isSingleWordItem(item) {
       const text = (item.speakText || item.word || '').trim();
       return !/\s|\//.test(text) && /^[a-zA-Z-]+$/.test(text);
@@ -790,7 +792,7 @@
       }
 
       const slugMatch = url.split('/').filter(Boolean).find(seg => /\.\d+$/.test(seg)) || url.split('/').filter(Boolean).pop() || 'New Lesson';
-      const title = slugMatch.replace(/\.\d+$/, '').replace(/-/g, ' ').replace(/\w/g, c => c.toUpperCase());
+      const title = slugMatch.replace(/\.\d+$/, '').replace(/-/g, ' ').replace(/ \w/g, c => c.toUpperCase());
 
       const newLesson = {
         id: 'lesson_' + Date.now(),
@@ -1059,7 +1061,7 @@
           <div class="bg-white rounded-xl p-3 border border-slate-200">
             <div class="flex items-center justify-between mb-1">
               <span class="font-bold text-indigo-700">${escapeHTML(t.title)}</span>
-              <button type="button" onclick="speakTextDirect('${escapeHTML(t.title).replace(/'/g, "\'")}')" class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-600 text-xs font-semibold cursor-pointer">🔊 Nghe</button>
+              <button type="button" onclick="speakTextDirect('${escapeHTML(t.title).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-600 text-xs font-semibold cursor-pointer">🔊 Nghe</button>
             </div>
             <div class="font-mono text-xs text-slate-500 mb-1">${escapeHTML(t.ipa)}</div>
             <p class="text-slate-600 text-xs">${escapeHTML(t.desc)}</p>
@@ -1269,6 +1271,22 @@
       });
     }
 
+    function updateLastAudioSourceBadge(sourceType, word) {
+      const badge = document.getElementById('last-audio-source-badge');
+      if (!badge) return;
+      badge.className = 'px-2 py-0.5 rounded-md font-semibold ';
+      if (sourceType === 'cambridge') {
+        badge.className += 'bg-sky-50 text-sky-700 border border-sky-200';
+        badge.textContent = `Cambridge US (${word})`;
+      } else if (sourceType === 'dict-us') {
+        badge.className += 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.textContent = `Dictionary US Audio (${word})`;
+      } else {
+        badge.className += 'bg-indigo-50 text-indigo-700 border border-indigo-200';
+        badge.textContent = `Web Speech US (${word})`;
+      }
+    }
+
     function speakItemById(id, onEnd = null) {
       const item = getCurrentLessonItems().find(i => i.id === id);
       if (!item) return;
@@ -1276,9 +1294,7 @@
       speakTextDirect(text, onEnd);
     }
 
-    const cambridgeBlockedWords = new Set();
-
-    function buildCambridgeAudioCandidates(text) {
+    function buildAudioCandidateList(text) {
       const normalized = text.trim().toLowerCase()
         .replace(/\([^)]*\)/g, '')
         .replace(/[’']/g, '')
@@ -1288,16 +1304,37 @@
       const underscoreSlug = normalized.replace(/\s+/g, '_').replace(/_+/g, '_');
       if (!hyphenSlug) return [];
 
-      const urls = [];
+      const candidates = [];
       const camSlugs = Array.from(new Set([hyphenSlug, underscoreSlug]));
+
+      // 1. Cambridge US (MP3 -> OGG)
       for (const s of camSlugs) {
         const p1 = s.slice(0, 1);
         const p3 = s.slice(0, 3).padEnd(3, '_');
         const p5 = s.slice(0, 5).padEnd(5, '_');
-        urls.push(`https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${s}.mp3`);
-        urls.push(`https://dictionary.cambridge.org/media/english/us_pron_ogg/${p1}/${p3}/${p5}/${s}.ogg`);
+        candidates.push({
+          type: 'cambridge',
+          url: `https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${s}.mp3`
+        });
+        candidates.push({
+          type: 'cambridge',
+          url: `https://dictionary.cambridge.org/media/english/us_pron_ogg/${p1}/${p3}/${p5}/${s}.ogg`
+        });
       }
-      return urls;
+
+      // 2. Google Dictionary / Oxford US studio audio (không bị Cloudflare chặn hotlink trên GitHub Pages)
+      if (!hyphenSlug.includes('-')) {
+        candidates.push({
+          type: 'dict-us',
+          url: `https://ssl.gstatic.com/dictionary/static/sounds/20200429/${hyphenSlug}--_us_1.mp3`
+        });
+        candidates.push({
+          type: 'dict-us',
+          url: `https://ssl.gstatic.com/dictionary/static/sounds/20220808/${hyphenSlug}--_us_1.mp3`
+        });
+      }
+
+      return candidates;
     }
 
     function speakTextDirect(text, onEnd = null) {
@@ -1307,16 +1344,12 @@
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      const cacheKey = text.trim().toLowerCase();
-      const urls = buildCambridgeAudioCandidates(text);
-
-      if (urls.length === 0 || cambridgeBlockedWords.has(cacheKey)) {
+      const candidates = buildAudioCandidateList(text);
+      if (candidates.length === 0) {
+        updateLastAudioSourceBadge('webspeech', text);
         fallbackWebSpeech(text, onEnd);
         return;
       }
-
-      // LƯU Ý QUAN TRỌNG: Không gọi speechSynthesis.speak('') rỗng ở đây vì trên Chrome/Safari,
-      // speak() rỗng + cancel() làm mất trạng thái kích hoạt (user activation) của audio.play()!
 
       let idx = 0;
       let finished = false;
@@ -1326,21 +1359,20 @@
       const triggerWebSpeech = () => {
         if (finished || studyState.activePlayRunId !== playRunId) return;
         finished = true;
-        cambridgeBlockedWords.add(cacheKey);
+        updateLastAudioSourceBadge('webspeech', text);
         fallbackWebSpeech(text, onEnd);
       };
 
       const tryNextAudio = () => {
         if (finished || studyState.activePlayRunId !== playRunId) return;
-        if (idx >= urls.length) {
+        if (idx >= candidates.length) {
           triggerWebSpeech();
           return;
         }
 
-        const audio = new Audio();
-        audio.referrerPolicy = 'no-referrer';
+        const candidate = candidates[idx++];
+        const audio = new Audio(candidate.url);
         audio.preload = 'auto';
-        audio.src = urls[idx++];
         audio.playbackRate = studyState.speechRate;
         studyState.currentAudio = audio;
 
@@ -1358,10 +1390,11 @@
           if (!settled && audio.readyState < 2 && audio.currentTime === 0) {
             advance();
           }
-        }, 3000);
+        }, 2500);
 
         audio.onplaying = () => {
           clearTimeout(timeoutTimer);
+          updateLastAudioSourceBadge(candidate.type, text);
         };
 
         audio.onended = () => {
@@ -1394,7 +1427,6 @@
       const loadVoices = () => {
         const allVoices = window.speechSynthesis.getVoices() || [];
         const enVoices = allVoices.filter(v => /^en[-_]/i.test(v.lang));
-        // Prioritize en-US voices first, then other English voices
         enVoices.sort((a, b) => {
           const aUS = /^en[-_]US$/i.test(a.lang) ? 0 : 1;
           const bUS = /^en[-_]US$/i.test(b.lang) ? 0 : 1;
