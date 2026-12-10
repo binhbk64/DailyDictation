@@ -337,7 +337,7 @@
           <label class="cursor-pointer block">
             <span class="inline-block px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold shadow-sm mb-2">Chọn một hoặc nhiều tệp .HTML từ máy tính</span>
             <p class="text-xs text-slate-500">Hoặc kéo thả trực tiếp file .html vào bất kỳ đâu trên màn hình</p>
-            <input type="file" accept=".html,.htm" multiple onchange="handleHtmlFilesSelected(event)" class="hidden">
+            <input id="html-file-input" type="file" accept=".html,.htm,text/html,application/xhtml+xml,text/plain,*/*" multiple onchange="handleHtmlFilesSelected(event)" class="hidden">
           </label>
         </div>
 
@@ -824,17 +824,23 @@
       window.addEventListener('drop', async e => {
         e.preventDefault();
         overlay.classList.add('hidden');
-        const files = Array.from(e.dataTransfer.files || []).filter(f => /\.html?$/i.test(f.name));
-        if (files.length > 0) await processHtmlFileList(files);
+        const files = Array.from(e.dataTransfer.files || []);
+        if (files.length > 0) {
+          await processHtmlFileList(files);
+        } else {
+          showToast('Không nhận diện được tệp kéo thả. Hãy thử chọn tệp từ nút trong modal.', 'warning');
+        }
       });
     }
 
     async function handleHtmlFilesSelected(e) {
       const files = Array.from(e.target.files || []);
-      if (files.length > 0) {
-        await processHtmlFileList(files);
-        closeHtmlImportModal();
+      if (files.length === 0) {
+        showToast('Chưa có tệp nào được chọn.', 'warning');
+        return;
       }
+      await processHtmlFileList(files);
+      closeHtmlImportModal();
       e.target.value = '';
     }
 
@@ -855,14 +861,24 @@
       const keepRaw = document.getElementById('keep-raw-html-checkbox').checked;
       let count = 0;
       for (const file of files) {
-        const text = await file.text();
-        const lesson = parseHtmlToLesson(text, file.name.replace(/\.html?$/i, ''), keepRaw);
-        lessons.unshift(lesson);
-        count++;
+        try {
+          const text = await file.text();
+          if (!text || !text.trim()) {
+            showToast(`Tệp "${file.name}" bị rỗng.`, 'warning');
+            continue;
+          }
+          const lesson = parseHtmlToLesson(text, file.name.replace(/\.html?$/i, ''), keepRaw);
+          lessons.unshift(lesson);
+          count++;
+        } catch (err) {
+          showToast(`Lỗi đọc tệp "${file.name}": ${err.message}`, 'error');
+        }
       }
-      saveLessons();
-      renderDashboard();
-      showToast(`Đã nhập thành công ${count} trang HTML!`, 'success');
+      if (count > 0) {
+        saveLessons();
+        renderDashboard();
+        showToast(`Đã nhập thành công ${count} trang HTML!`, 'success');
+      }
     }
 
     function parseHtmlToLesson(htmlString, fallbackName, keepRawHtml) {
@@ -890,6 +906,7 @@
           const parsed = Function('"use strict";return (' + scriptMatch[1] + ')')();
           if (Array.isArray(parsed.vocab)) vocab = parsed.vocab;
           if (Array.isArray(parsed.phrases)) phrases = parsed.phrases;
+          if (Array.isArray(parsed.tips)) tips = parsed.tips;
         } catch (_) {}
       }
 
@@ -912,7 +929,7 @@
       }
 
       doc.querySelectorAll('#connected-speech-section [data-speak-snippet]').forEach(btn => {
-        const card = btn.closest('div.bg-white\/90, div');
+        const card = btn.closest('div.bg-white\\/90') || btn.closest('div');
         if (card) {
           const snippet = btn.getAttribute('data-speak-snippet');
           const ipa = card.querySelector('.font-mono')?.textContent?.trim() || '';
