@@ -393,9 +393,9 @@
       { "id": "p8", "word": "reach out (to someone)", "speakText": "reach out to someone", "ipa": "/riːtʃ aʊt/", "pos": "phr.v", "meaning": "chủ động liên hệ, tiếp cận (ai đó)", "note": "Nối âm /tʃ/ sang /aʊt/ (/riː‿tʃaʊt/)." }
     ],
     "tips": [
-      { "title": "have signed up", "ipa": "/hæv saɪnd‿ʌp/", "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như "sign-dup"." },
+      { "title": "have signed up", "ipa": "/hæv saɪnd‿ʌp/", "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như \"sign-dup\"." },
       { "title": "jump on a", "ipa": "/dʒʌm‿pɑːn‿ə/", "desc": "Nối âm liên hoàn từ phụ âm /p/ sang /ɑːn/ và /n/ sang /ə/." },
-      { "title": "at the end of the day", "ipa": "/æt ði en‿dəv ðə deɪ/", "desc": "Chữ "the" trước "end" đọc là /ði/, âm /d/ cuối "end" nối sang "of" giảm âm /əv/." }
+      { "title": "at the end of the day", "ipa": "/æt ði en‿dəv ðə deɪ/", "desc": "Chữ \"the\" trước \"end\" đọc là /ði/, âm /d/ cuối \"end\" nối sang \"of\" giảm âm /əv/." }
     ]
   }
 ]
@@ -897,8 +897,7 @@
         doc.querySelectorAll('tbody tr').forEach((tr, idx) => {
           const cells = tr.querySelectorAll('td');
           if (cells.length >= 4) {
-            const word = cells[1]?.querySelector('button')?.textContent?.trim() || cells[1]?.textContent?.trim().split('
-')[0]?.trim();
+            const word = cells[1]?.querySelector('button')?.textContent?.trim() || cells[1]?.textContent?.trim().split('\n')[0]?.trim();
             const ipa = cells[2]?.textContent?.trim() || '';
             const pos = cells[3]?.textContent?.trim() || 'n';
             const meaning = cells[4]?.textContent?.trim() || '';
