@@ -1,5 +1,207 @@
 [
   {
+    "id": "lesson_1796914791999_rewz",
+    "title": "Short Talk 18: Managing University Application Stress",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "createdAt": "2026-12-10",
+    "vocab": [
+      {
+        "id": "v1",
+        "word": "multiple",
+        "cambridgeSlug": "multiple",
+        "ipa": "/ˈmʌl.tə.pəl/",
+        "pos": "adj",
+        "meaning": "nhiều, đa dạng",
+        "note": "Trọng âm rơi vào âm tiết đầu (/ˈmʌl-/), âm /t/ ở giữa đọc nhẹ."
+      },
+      {
+        "id": "v2",
+        "word": "factor",
+        "cambridgeSlug": "factor",
+        "ipa": "/ˈfæk.tɚ/",
+        "pos": "n",
+        "meaning": "yếu tố, nhân tố",
+        "note": "Trong bài dùng dạng số nhiều (factors). Đuôi -or đọc là /ɚ/."
+      },
+      {
+        "id": "v3",
+        "word": "contribute",
+        "cambridgeSlug": "contribute",
+        "ipa": "/kənˈtrɪb.juːt/",
+        "pos": "v",
+        "meaning": "góp phần, đóng góp",
+        "note": "Trọng âm rơi vào âm tiết 2 (-trib-), âm đầu đọc giảm thành /kən/."
+      },
+      {
+        "id": "v4",
+        "word": "tuition",
+        "cambridgeSlug": "tuition",
+        "ipa": "/tuːˈɪʃ.ən/",
+        "pos": "n",
+        "meaning": "học phí",
+        "note": "Chú ý chính tả cụm ui; giọng Mỹ đọc âm đầu là /tuː-/ (không đọc là /tjuː-/)."
+      },
+      {
+        "id": "v5",
+        "word": "distance",
+        "cambridgeSlug": "distance",
+        "ipa": "/ˈdɪs.təns/",
+        "pos": "n",
+        "meaning": "khoảng cách",
+        "note": "Đuôi -tance đọc là /təns/, dễ nhầm thành -tence khi chép chính tả."
+      },
+      {
+        "id": "v6",
+        "word": "overall",
+        "cambridgeSlug": "overall",
+        "ipa": "/ˌoʊ.vɚˈɑːl/",
+        "pos": "adj / adv",
+        "meaning": "tổng thể, nhìn chung",
+        "note": "Xuất hiện 2 lần trong bài (tính từ \"overall feel\" và trạng từ \"Overall,\")."
+      },
+      {
+        "id": "v7",
+        "word": "campus",
+        "cambridgeSlug": "campus",
+        "ipa": "/ˈkæm.pəs/",
+        "pos": "n",
+        "meaning": "khuôn viên trường đại học",
+        "note": "Đuôi -pus đọc nhẹ là /pəs/, không đọc nhấn thành /pʌs/."
+      },
+      {
+        "id": "v8",
+        "word": "strategy",
+        "cambridgeSlug": "strategy",
+        "ipa": "/ˈstræt̬.ə.dʒi/",
+        "pos": "n",
+        "meaning": "chiến lược, phương pháp",
+        "note": "Trong bài dùng số nhiều strategies (/ˈstræt̬.ə.dʒiz/), chữ t giữa đọc thành Flap T."
+      },
+      {
+        "id": "v9",
+        "word": "recommendation",
+        "cambridgeSlug": "recommendation",
+        "ipa": "/ˌrek.ə.menˈdeɪ.ʃən/",
+        "pos": "n",
+        "meaning": "lời khuyên, sự đề xuất",
+        "note": "Chú ý chính tả: một chữ c (rec-), hai chữ m (-mm-)."
+      },
+      {
+        "id": "v10",
+        "word": "procrastinate",
+        "cambridgeSlug": "procrastinate",
+        "ipa": "/prəˈkræs.tə.neɪt/",
+        "pos": "v",
+        "meaning": "trì hoãn, chần chừ",
+        "note": "Từ vựng đắt giá nhất bài: trọng âm rơi vào -cras-, âm đầu /prə/ đọc lướt."
+      },
+      {
+        "id": "v11",
+        "word": "enhance",
+        "cambridgeSlug": "enhance",
+        "ipa": "/ɪnˈhæns/",
+        "pos": "v",
+        "meaning": "làm tăng thêm, nâng cao",
+        "note": "Trong ngữ cảnh bài mang nghĩa \"làm gia tăng (căng thẳng)\". Trọng âm âm tiết 2."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p1",
+        "word": "deal with",
+        "ipa": "/diːl wɪθ/",
+        "pos": "phr.v",
+        "meaning": "đối phó, xử lý, giải quyết",
+        "note": "Trong bài dùng dạng V-ing: \"dealing with stress\"."
+      },
+      {
+        "id": "p2",
+        "word": "apply for university",
+        "ipa": "/əˈplaɪ fɔːr ˌjuː.nəˈvɝː.sə.t̬i/",
+        "pos": "v.phr",
+        "meaning": "nộp đơn vào đại học",
+        "note": "Trong bài dùng \"applying for university\" và \"applying for multiple universities\"."
+      },
+      {
+        "id": "p3",
+        "word": "contribute to",
+        "ipa": "/kənˈtrɪb.juːt tə/",
+        "pos": "v.phr",
+        "meaning": "góp phần dẫn đến, gây ra",
+        "note": "Giới từ to đọc giảm âm /tə/, nối liền với âm /t/ cuối động từ."
+      },
+      {
+        "id": "p4",
+        "word": "tuition costs",
+        "ipa": "/tuːˈɪʃ.ən kɑːsts/",
+        "pos": "n.phr",
+        "meaning": "chi phí học phí",
+        "note": "Lưu ý âm cuối /sts/ của costs khi nghe số nhiều."
+      },
+      {
+        "id": "p5",
+        "word": "application process",
+        "ipa": "/ˌæp.ləˈkeɪ.ʃən ˈprɑː.ses/",
+        "pos": "n.phr",
+        "meaning": "quy trình nộp hồ sơ / ứng tuyển",
+        "note": "Giọng Mỹ đọc process bắt đầu bằng âm /ˈprɑː-/."
+      },
+      {
+        "id": "p6",
+        "word": "time management",
+        "ipa": "/taɪm ˈmæn.ɪdʒ.mənt/",
+        "pos": "n.phr",
+        "meaning": "quản lý thời gian",
+        "note": "Từ management có 3 âm tiết (/ˈmæn.ɪdʒ.mənt/), âm giữa đọc nhẹ."
+      },
+      {
+        "id": "p7",
+        "word": "affect the quality",
+        "ipa": "/əˈfekt ðə ˈkwɑː.lə.t̬i/",
+        "pos": "v.phr",
+        "meaning": "ảnh hưởng đến chất lượng",
+        "note": "Phân biệt động từ affect (/əˈfekt/) với danh từ effect (/ɪˈfekt/)."
+      }
+    ],
+    "tips": [
+      {
+        "title": "dealing with stress",
+        "ipa": "/ˈdiː.lɪŋ wɪθ stres/",
+        "desc": "Âm cuối /θ/ của with hòa nhẹ vào âm /s/ đầu stress khi đọc liền mạch."
+      },
+      {
+        "title": "Many of you",
+        "ipa": "/ˈmen.i əv jə/",
+        "desc": "Từ of giảm âm chỉ còn /əv/ (hoặc /ə/) và you đọc lướt thành /jə/."
+      },
+      {
+        "title": "contribute to your",
+        "ipa": "/kənˈtrɪb.juːt tə jɚ/",
+        "desc": "Âm /t/ cuối contribute gộp thẳng vào to giảm âm /tə/ (contribu-tə-your)."
+      },
+      {
+        "title": "feel of the campus",
+        "ipa": "/fiːl‿əv ðə ˈkæm.pəs/",
+        "desc": "Âm /l/ cuối feel nối mượt sang of (fee-ləv the campus)."
+      },
+      {
+        "title": "Don't procrastinate",
+        "ipa": "/doʊn(t) prəˈkræs.tə.neɪt/",
+        "desc": "Chữ t cuối Don't bị chặn hơi (glottal stop), nghe rất gọn trước âm /p/."
+      },
+      {
+        "title": "quality of your entry",
+        "ipa": "/ˈkwɑː.lə.t̬i əv jɚ ˈen.tri/",
+        "desc": "Chữ t trong quality biến thành Flap T (/di/) nối lướt qua of your (quali-di-ə-vyer entry)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1796914376590_xhng",
     "title": "Conversation 29: Projector Issue on Third Floor",
     "url": "https://dailydictation.com/exercises/toeic/conversation-29.1083/listen-and-type",
