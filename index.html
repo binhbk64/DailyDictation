@@ -690,8 +690,14 @@
 
     function buildCambridgeDictPageURL(item) {
       const raw = item.cambridgeSlug || item.speakText || item.word || '';
-      const slug = raw.trim().toLowerCase().replace(/\s+/g, '-');
+      const slug = raw.trim().toLowerCase().replace(/\([^)]*\)/g, '').trim().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
       return `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(slug)}`;
+    }
+
+    function buildCollinsDictPageURL(item) {
+      const raw = item.speakText || item.word || '';
+      const slug = raw.trim().toLowerCase().replace(/\([^)]*\)/g, '').trim().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      return `https://www.collinsdictionary.com/dictionary/english/${encodeURIComponent(slug)}`;
     }
 
     function getPosBadgeHTML(pos) {
@@ -1113,25 +1119,38 @@
 
         const cambridgeLinkHTML = `
           <a href="${buildCambridgeDictPageURL(item)}" target="_blank" rel="noopener noreferrer"
-             title="Tra từ '${escapeHTML(item.word)}' trên Cambridge Dictionary"
+             title="Tra '${escapeHTML(item.word)}' trên Cambridge Dictionary"
              aria-label="Mở trang từ điển Cambridge cho ${escapeHTML(item.word)}"
-             class="inline-flex items-center justify-center w-6 h-6 rounded-md text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+             class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200/80 transition">
+            <span>Cambridge</span>
+            <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>`;
+
+        const collinsLinkHTML = `
+          <a href="${buildCollinsDictPageURL(item)}" target="_blank" rel="noopener noreferrer"
+             title="Tra '${escapeHTML(item.word)}' trên Collins Dictionary"
+             aria-label="Mở trang từ điển Collins cho ${escapeHTML(item.word)}"
+             class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 transition">
+            <span>Collins</span>
+            <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
             </svg>
           </a>`;
 
         const engineBadgeHTML = isSingle
-          ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200/80">Cambridge US</span>`
-          : `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80">Web Speech US</span>`;
+          ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-50 text-sky-700 border border-sky-200/80">Cambridge US</span>`
+          : `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80">Web Speech US</span>`;
 
         let wordCol = `
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" onclick="speakItemById('${item.id}')" class="font-bold text-base text-slate-900 hover:text-indigo-600 text-left cursor-pointer">${escapeHTML(item.word)}</button>
-            ${cambridgeLinkHTML}
-          </div>
-          <div class="mt-1 flex items-center gap-1.5 flex-wrap">
             ${engineBadgeHTML}
+          </div>
+          <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
+            ${cambridgeLinkHTML}
+            ${collinsLinkHTML}
             ${studyState.dictationMode && solved ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${dict.status==='correct'?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700'}">${dict.status==='correct'?'✓ Chính xác':'Đã hiện'}</span>` : ''}
           </div>
         `;
@@ -1259,6 +1278,28 @@
 
     const cambridgeBlockedWords = new Set();
 
+    function buildCambridgeAudioCandidates(text) {
+      const normalized = text.trim().toLowerCase()
+        .replace(/\([^)]*\)/g, '')
+        .replace(/[’']/g, '')
+        .replace(/[^a-z0-9\s-]/g, ' ')
+        .trim();
+      const hyphenSlug = normalized.replace(/\s+/g, '-').replace(/-+/g, '-');
+      const underscoreSlug = normalized.replace(/\s+/g, '_').replace(/_+/g, '_');
+      if (!hyphenSlug) return [];
+
+      const urls = [];
+      const camSlugs = Array.from(new Set([hyphenSlug, underscoreSlug]));
+      for (const s of camSlugs) {
+        const p1 = s.slice(0, 1);
+        const p3 = s.slice(0, 3).padEnd(3, '_');
+        const p5 = s.slice(0, 5).padEnd(5, '_');
+        urls.push(`https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${s}.mp3`);
+        urls.push(`https://dictionary.cambridge.org/media/english/us_pron_ogg/${p1}/${p3}/${p5}/${s}.ogg`);
+      }
+      return urls;
+    }
+
     function speakTextDirect(text, onEnd = null) {
       if (studyState.currentAudio) {
         try { studyState.currentAudio.pause(); } catch (_) {}
@@ -1266,77 +1307,81 @@
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      const clean = text.toLowerCase().replace(/[^a-z0-9-]/g, '');
-      const isSingle = !/\s/.test(text.trim()) && !text.includes('/') && clean.length >= 3;
+      const cacheKey = text.trim().toLowerCase();
+      const urls = buildCambridgeAudioCandidates(text);
 
-      if (!isSingle || cambridgeBlockedWords.has(clean)) {
+      if (urls.length === 0 || cambridgeBlockedWords.has(cacheKey)) {
         fallbackWebSpeech(text, onEnd);
         return;
       }
 
-      // Mở khóa quyền phát âm Web Speech ngay trong sự kiện chạm (User Gesture) trên điện thoại
-      if ('speechSynthesis' in window) {
-        const unlockUtterance = new SpeechSynthesisUtterance('');
-        unlockUtterance.volume = 0;
-        window.speechSynthesis.speak(unlockUtterance);
-      }
-
-      const p1 = clean.slice(0, 1);
-      const p3 = clean.slice(0, 3).padEnd(3, '_');
-      const p5 = clean.slice(0, 5).padEnd(5, '_');
-      const urls = [
-        `https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${clean}.mp3`,
-        `https://dictionary.cambridge.org/media/english/us_pron_ogg/${p1}/${p3}/${p5}/${clean}.ogg`
-      ];
+      // LƯU Ý QUAN TRỌNG: Không gọi speechSynthesis.speak('') rỗng ở đây vì trên Chrome/Safari,
+      // speak() rỗng + cancel() làm mất trạng thái kích hoạt (user activation) của audio.play()!
 
       let idx = 0;
-      let fallbackTriggered = false;
+      let finished = false;
+      const playRunId = Date.now() + Math.random();
+      studyState.activePlayRunId = playRunId;
 
-      const triggerFallback = () => {
-        if (fallbackTriggered) return;
-        fallbackTriggered = true;
-        cambridgeBlockedWords.add(clean);
+      const triggerWebSpeech = () => {
+        if (finished || studyState.activePlayRunId !== playRunId) return;
+        finished = true;
+        cambridgeBlockedWords.add(cacheKey);
         fallbackWebSpeech(text, onEnd);
       };
 
       const tryNextAudio = () => {
+        if (finished || studyState.activePlayRunId !== playRunId) return;
         if (idx >= urls.length) {
-          triggerFallback();
+          triggerWebSpeech();
           return;
         }
 
-        const audio = new Audio(urls[idx++]);
+        const audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.preload = 'auto';
+        audio.src = urls[idx++];
         audio.playbackRate = studyState.speechRate;
         studyState.currentAudio = audio;
 
-        const timeoutTimer = setTimeout(() => {
-          if (audio.paused || audio.currentTime === 0) {
-            try { audio.pause(); } catch (_) {}
-            studyState.currentAudio = null;
-            triggerFallback();
-          }
-        }, 1200);
+        let settled = false;
+        const advance = () => {
+          if (settled || finished || studyState.activePlayRunId !== playRunId) return;
+          settled = true;
+          clearTimeout(timeoutTimer);
+          try { audio.pause(); } catch (_) {}
+          if (studyState.currentAudio === audio) studyState.currentAudio = null;
+          tryNextAudio();
+        };
 
-        audio.onplaying = () => clearTimeout(timeoutTimer);
+        const timeoutTimer = setTimeout(() => {
+          if (!settled && audio.readyState < 2 && audio.currentTime === 0) {
+            advance();
+          }
+        }, 3000);
+
+        audio.onplaying = () => {
+          clearTimeout(timeoutTimer);
+        };
 
         audio.onended = () => {
+          if (settled || finished) return;
+          settled = true;
           clearTimeout(timeoutTimer);
-          studyState.currentAudio = null;
+          finished = true;
+          if (studyState.currentAudio === audio) studyState.currentAudio = null;
           if (onEnd) onEnd();
         };
 
         audio.onerror = () => {
-          clearTimeout(timeoutTimer);
-          studyState.currentAudio = null;
-          tryNextAudio();
+          advance();
         };
 
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {
-            clearTimeout(timeoutTimer);
-            studyState.currentAudio = null;
-            tryNextAudio();
+          playPromise.catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            advance();
           });
         }
       };
