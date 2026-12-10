@@ -1257,27 +1257,91 @@
       speakTextDirect(text, onEnd);
     }
 
+    const cambridgeBlockedWords = new Set();
+
     function speakTextDirect(text, onEnd = null) {
-      if (studyState.currentAudio) { try { studyState.currentAudio.pause(); } catch (_) {} }
+      if (studyState.currentAudio) {
+        try { studyState.currentAudio.pause(); } catch (_) {}
+        studyState.currentAudio = null;
+      }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      const clean = text.toLowerCase().replace(/[^a-z-]/g, '');
-      const isSingle = !/\s/.test(text.trim()) && clean.length > 0;
+      const clean = text.toLowerCase().replace(/[^a-z0-9-]/g, '');
+      const isSingle = !/\s/.test(text.trim()) && !text.includes('/') && clean.length >= 3;
 
-      if (isSingle) {
-        const p1 = clean.slice(0, 1);
-        const p3 = clean.slice(0, 3).padEnd(3, '_');
-        const p5 = clean.slice(0, 5).padEnd(5, '_');
-        const url = `https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${clean}.mp3`;
-        const audio = new Audio(url);
+      if (!isSingle || cambridgeBlockedWords.has(clean)) {
+        fallbackWebSpeech(text, onEnd);
+        return;
+      }
+
+      // Mở khóa quyền phát âm Web Speech ngay trong sự kiện chạm (User Gesture) trên điện thoại
+      if ('speechSynthesis' in window) {
+        const unlockUtterance = new SpeechSynthesisUtterance('');
+        unlockUtterance.volume = 0;
+        window.speechSynthesis.speak(unlockUtterance);
+      }
+
+      const p1 = clean.slice(0, 1);
+      const p3 = clean.slice(0, 3).padEnd(3, '_');
+      const p5 = clean.slice(0, 5).padEnd(5, '_');
+      const urls = [
+        `https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${clean}.mp3`,
+        `https://dictionary.cambridge.org/media/english/us_pron_ogg/${p1}/${p3}/${p5}/${clean}.ogg`
+      ];
+
+      let idx = 0;
+      let fallbackTriggered = false;
+
+      const triggerFallback = () => {
+        if (fallbackTriggered) return;
+        fallbackTriggered = true;
+        cambridgeBlockedWords.add(clean);
+        fallbackWebSpeech(text, onEnd);
+      };
+
+      const tryNextAudio = () => {
+        if (idx >= urls.length) {
+          triggerFallback();
+          return;
+        }
+
+        const audio = new Audio(urls[idx++]);
         audio.playbackRate = studyState.speechRate;
         studyState.currentAudio = audio;
-        audio.onended = () => { if (onEnd) onEnd(); };
-        audio.onerror = () => fallbackWebSpeech(text, onEnd);
-        audio.play().catch(() => fallbackWebSpeech(text, onEnd));
-      } else {
-        fallbackWebSpeech(text, onEnd);
-      }
+
+        const timeoutTimer = setTimeout(() => {
+          if (audio.paused || audio.currentTime === 0) {
+            try { audio.pause(); } catch (_) {}
+            studyState.currentAudio = null;
+            triggerFallback();
+          }
+        }, 1200);
+
+        audio.onplaying = () => clearTimeout(timeoutTimer);
+
+        audio.onended = () => {
+          clearTimeout(timeoutTimer);
+          studyState.currentAudio = null;
+          if (onEnd) onEnd();
+        };
+
+        audio.onerror = () => {
+          clearTimeout(timeoutTimer);
+          studyState.currentAudio = null;
+          tryNextAudio();
+        };
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            clearTimeout(timeoutTimer);
+            studyState.currentAudio = null;
+            tryNextAudio();
+          });
+        }
+      };
+
+      tryNextAudio();
     }
 
     function initWebSpeechVoices() {
