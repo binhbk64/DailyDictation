@@ -1,0 +1,171 @@
+[
+  {
+    "id": "lesson_conv_28",
+    "title": "Conversation 28: Marketing Conference Attendance Update",
+    "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": true,
+    "createdAt": "2026-12-10",
+    "vocab": [
+      {
+        "id": "v1",
+        "word": "marketing",
+        "ipa": "/ˈmɑːr.kɪ.t̬ɪŋ/",
+        "pos": "n",
+        "meaning": "tiếp thị, marketing",
+        "note": "Trọng âm rơi vào âm tiết đầu (mar-), chữ t giữa hai nguyên âm đọc thành Flap T (/t̬ɪŋ/)."
+      },
+      {
+        "id": "v2",
+        "word": "conference",
+        "ipa": "/ˈkɑːn.fɚ.əns/",
+        "pos": "n",
+        "meaning": "hội nghị, hội thảo",
+        "note": "Thường đọc lướt thành 2 âm tiết (/ˈkɑːn.frəns/) trong tốc độ nói tự nhiên."
+      },
+      {
+        "id": "v3",
+        "word": "attendee",
+        "ipa": "/ˌæt.enˈdiː/",
+        "pos": "n",
+        "meaning": "người tham dự",
+        "note": "Trong bài dùng số nhiều attendees (/ˌæt.enˈdiːz/), trọng âm rơi vào âm tiết cuối (-dee)."
+      },
+      {
+        "id": "v4",
+        "word": "registration",
+        "ipa": "/ˌredʒ.əˈstreɪ.ʃən/",
+        "pos": "n",
+        "meaning": "lượt đăng ký, sự ghi danh",
+        "note": "Trong bài dùng số nhiều registrations (/ˌredʒ.əˈstreɪ.ʃənz/)."
+      },
+      {
+        "id": "v5",
+        "word": "updated",
+        "ipa": "/ʌpˈdeɪ.t̬ɪd/",
+        "pos": "adj",
+        "meaning": "được cập nhật, mới nhất",
+        "note": "Chữ t thứ hai nằm giữa hai nguyên âm nên đọc thành Flap T (/t̬ɪd/)."
+      },
+      {
+        "id": "v6",
+        "word": "monthly",
+        "ipa": "/ˈmʌnθ.li/",
+        "pos": "adj",
+        "meaning": "hằng tháng",
+        "note": "Có âm vô thanh /θ/ (th) ở cuối âm tiết đầu, nối nhẹ sang -ly."
+      },
+      {
+        "id": "v7",
+        "word": "newsletter",
+        "ipa": "/ˈnuːzˌlet̬.ɚ/",
+        "pos": "n",
+        "meaning": "bản tin (gửi định kỳ qua email)",
+        "note": "Giọng Mỹ đọc news- là /nuːz/ (không đọc /njuːz/), chữ tt đọc thành Flap T."
+      },
+      {
+        "id": "v8",
+        "word": "highlight",
+        "ipa": "/ˈhaɪ.laɪt/",
+        "pos": "v",
+        "meaning": "tô sáng, làm nổi bật",
+        "note": "Trọng âm rơi vào âm tiết đầu, âm cuối /t/ thường bị chặn hơi nhẹ khi nối từ."
+      },
+      {
+        "id": "v9",
+        "word": "personally",
+        "ipa": "/ˈpɝː.sən.əl.i/",
+        "pos": "adv",
+        "meaning": "trực tiếp, đích thân, cá nhân",
+        "note": "Thường đọc lướt thành 3 âm tiết (/ˈpɝː.snə.li/) khi nói nhanh."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p1",
+        "word": "sign up (for)",
+        "speakText": "sign up for",
+        "ipa": "/saɪn ʌp/",
+        "pos": "phr.v",
+        "meaning": "đăng ký tham gia",
+        "note": "Nối âm /n/ sang /ʌp/ (/saɪ‿nʌp/); trong bài có cả dạng signed up (/saɪnd‿ʌp/)."
+      },
+      {
+        "id": "p2",
+        "word": "so far",
+        "ipa": "/soʊ fɑːr/",
+        "pos": "prep.phr",
+        "meaning": "tính đến thời điểm hiện tại, cho đến nay",
+        "note": "Cụm trạng từ chỉ thời gian rất hay gặp trong hội thoại công việc TOEIC."
+      },
+      {
+        "id": "p3",
+        "word": "jump on a conference call",
+        "ipa": "/dʒʌmp ɑːn ə ˈkɑːn.fɚ.əns kɔːl/",
+        "pos": "v.phr",
+        "meaning": "tham gia nhanh một cuộc gọi hội nghị",
+        "note": "Nối âm liên hoàn: jump-on-a (/dʒʌm‿pɑːn‿ə/)."
+      },
+      {
+        "id": "p4",
+        "word": "in five minutes",
+        "ipa": "/ɪn faɪv ˈmɪn.ɪts/",
+        "pos": "prep.phr",
+        "meaning": "trong vòng 5 phút nữa",
+        "note": "Lưu ý âm cuối /s/ của minutes khi nghe số nhiều."
+      },
+      {
+        "id": "p5",
+        "word": "right now",
+        "ipa": "/raɪt naʊ/",
+        "pos": "prep.phr",
+        "meaning": "ngay bây giờ, lúc này",
+        "note": "Âm /t/ cuối right bị chặn hơi (unreleased /t/) trước âm /n/ của now."
+      },
+      {
+        "id": "p6",
+        "word": "at the end of the day",
+        "ipa": "/æt ði end əv ðə deɪ/",
+        "pos": "prep.phr",
+        "meaning": "vào cuối ngày",
+        "note": "Nối âm liên hoàn: at-the (/æt‿ðə/), end-of (/en‿dəv/)."
+      },
+      {
+        "id": "p7",
+        "word": "no problem",
+        "ipa": "/noʊ ˈprɑː.bləm/",
+        "pos": "n.phr",
+        "meaning": "không vấn đề gì, sẵn lòng thôi",
+        "note": "Câu phản hồi đồng ý cực kỳ thông dụng trong giao tiếp công sở."
+      },
+      {
+        "id": "p8",
+        "word": "reach out (to someone)",
+        "speakText": "reach out to someone",
+        "ipa": "/riːtʃ aʊt/",
+        "pos": "phr.v",
+        "meaning": "chủ động liên hệ, tiếp cận (ai đó)",
+        "note": "Nối âm /tʃ/ sang /aʊt/ (/riː‿tʃaʊt/)."
+      }
+    ],
+    "tips": [
+      {
+        "title": "have signed up",
+        "ipa": "/hæv saɪnd‿ʌp/",
+        "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như \"sign-dup\"."
+      },
+      {
+        "title": "jump on a",
+        "ipa": "/dʒʌm‿pɑːn‿ə/",
+        "desc": "Nối âm liên hoàn từ phụ âm /p/ sang /ɑːn/ và /n/ sang /ə/."
+      },
+      {
+        "title": "at the end of the day",
+        "ipa": "/æt ði en‿dəv ðə deɪ/",
+        "desc": "Chữ \"the\" trước \"end\" đọc là /ði/, âm /d/ cuối \"end\" nối sang \"of\" giảm âm /əv/."
+      }
+    ]
+  }
+]
