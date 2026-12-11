@@ -1200,7 +1200,12 @@
       const filtered = lessons
         .filter(l => catFilter === 'ALL' || l.category === catFilter)
         .filter(l => !query || l.title.toLowerCase().includes(query) || (l.url || '').toLowerCase().includes(query))
-        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+        .sort((a, b) => {
+          const scoreA = Math.max(a.addedAt || 0, a.pinnedAt || 0);
+          const scoreB = Math.max(b.addedAt || 0, b.pinnedAt || 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+        });
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Chưa có bài học nào khớp với bộ lọc. Hãy dán link DailyDictation hoặc bấm <b>Nhập trang HTML</b> ở trên.</div>`;
@@ -1278,6 +1283,7 @@
         level: 'B1',
         status: 'in_progress',
         pinned: false,
+        addedAt: Date.now(),
         createdAt: new Date().toISOString().slice(0, 10),
         vocab: [],
         phrases: [],
@@ -1294,7 +1300,12 @@
 
     function togglePinLesson(id) {
       const l = lessons.find(x => x.id === id);
-      if (l) { l.pinned = !l.pinned; saveLessons(); renderDashboard(); }
+      if (l) {
+        l.pinned = !l.pinned;
+        l.pinnedAt = l.pinned ? Date.now() : 0;
+        saveLessons();
+        renderDashboard();
+      }
     }
 
     function toggleDoneLesson(id) {
@@ -1364,6 +1375,7 @@
             continue;
           }
           const lesson = parseHtmlToLesson(text, file.name.replace(/\.html?$/i, ''), keepRaw);
+          lesson.addedAt = Date.now() + count;
           lessons.unshift(lesson);
           count++;
         } catch (err) {
@@ -1444,6 +1456,7 @@
         level: 'B1',
         status: 'in_progress',
         pinned: false,
+        addedAt: Date.now(),
         createdAt: new Date().toISOString().slice(0, 10),
         vocab,
         phrases,
