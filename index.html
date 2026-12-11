@@ -1823,6 +1823,24 @@
       });
     }
 
+    /* Single shared HTMLAudioElement unlocked synchronously on user gesture for iOS Safari / Android Chrome */
+    const sharedDictAudio = new Audio();
+    sharedDictAudio.preload = 'auto';
+    sharedDictAudio.setAttribute('playsinline', '');
+    sharedDictAudio.setAttribute('webkit-playsinline', '');
+    let speechUnlockedOnMobile = false;
+
+    function unlockMobileSpeechSynthesis() {
+      if (speechUnlockedOnMobile || !('speechSynthesis' in window)) return;
+      try {
+        const primer = new SpeechSynthesisUtterance(' ');
+        primer.volume = 0;
+        primer.rate = 10;
+        window.speechSynthesis.speak(primer);
+        speechUnlockedOnMobile = true;
+      } catch (_) {}
+    }
+
     function updateLastAudioSourceBadge(sourceType, word) {
       const badge = document.getElementById('last-audio-source-badge');
       if (!badge) return;
@@ -1849,46 +1867,7 @@
       speakTextDirect(text, onEnd);
     }
 
-    const dictApiAudioCache = new Map();
-
-    async function fetchDictionaryApiUsUrls(wordSlug) {
-      if (dictApiAudioCache.has(wordSlug)) {
-        return dictApiAudioCache.get(wordSlug);
-      }
-
-      const urls = [
-        `https://api.dictionaryapi.dev/media/pronunciations/en/${encodeURIComponent(wordSlug)}-us.mp3`
-      ];
-
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2200);
-        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(wordSlug)}`, {
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-
-        if (res.ok) {
-          const entries = await res.json();
-          if (Array.isArray(entries)) {
-            for (const entry of entries) {
-              for (const p of (entry.phonetics || [])) {
-                if (!p.audio) continue;
-                const audioUrl = p.audio.startsWith('//') ? 'https:' + p.audio : p.audio;
-                if (/(-us\.mp3|_us_)/i.test(audioUrl) && !urls.includes(audioUrl)) {
-                  urls.unshift(audioUrl);
-                }
-              }
-            }
-          }
-        }
-      } catch (_) {}
-
-      dictApiAudioCache.set(wordSlug, urls);
-      return urls;
-    }
-
-    async function buildAudioCandidateList(text) {
+    function buildSyncAudioCandidateList(text) {
       const normalized = text.trim().toLowerCase()
         .replace(/\([^)]*\)/g, '')
         .replace(/[’']/g, '')
@@ -1901,7 +1880,7 @@
       const isSingle = !hyphenSlug.includes('-');
 
       if (isSingle) {
-        // 1. Audio từ điển chuẩn Mỹ từ Google Dictionary (gstatic)
+        // 1. Audio từ điển chuẩn Mỹ từ Google Dictionary (gstatic) - kiểm tra đồng bộ ngay trong user gesture
         candidates.push({
           type: 'gstatic',
           url: `https://ssl.gstatic.com/dictionary/static/sounds/20200429/${encodeURIComponent(hyphenSlug)}--_us_1.mp3`
@@ -1910,43 +1889,56 @@
           type: 'gstatic',
           url: `https://ssl.gstatic.com/dictionary/static/sounds/20220808/${encodeURIComponent(hyphenSlug)}--_us_1.mp3`
         });
-
-        // 2. Audio từ điển chuẩn Mỹ từ dictionaryapi.dev
-        const apiUrls = await fetchDictionaryApiUsUrls(hyphenSlug);
-        for (const u of apiUrls) {
-          candidates.push({ type: 'dictionaryapi', url: u });
-        }
+        // 2. Link trực tiếp dictionaryapi.dev (không chờ fetch JSON trước khi phát để giữ quyền user gesture trên iOS)
+        candidates.push({
+          type: 'dictionaryapi',
+          url: `https://api.dictionaryapi.dev/media/pronunciations/en/${encodeURIComponent(hyphenSlug)}-us.mp3`
+        });
       }
 
       return candidates;
     }
 
-    async function speakTextDirect(text, onEnd = null) {
-      if (studyState.currentAudio) {
-        try { studyState.currentAudio.pause(); } catch (_) {}
-        studyState.currentAudio = null;
+    function speakTextDirect(text, onEnd = null) {
+      // Dừng audio cũ nhưng giữ nguyên đối tượng sharedDictAudio đã được mở khóa quyền phát
+      try {
+        sharedDictAudio.onplaying = null;
+        sharedDictAudio.onended = null;
+        sharedDictAudio.onerror = null;
+        sharedDictAudio.pause();
+      } catch (_) {}
+      studyState.currentAudio = null;
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        unlockMobileSpeechSynthesis();
       }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
       const playRunId = Date.now() + Math.random();
       studyState.activePlayRunId = playRunId;
-      updateLastAudioSourceBadge('loading', text);
 
-      const candidates = await buildAudioCandidateList(text);
-      if (studyState.activePlayRunId !== playRunId) return;
-
+      const candidates = buildSyncAudioCandidateList(text);
       if (candidates.length === 0) {
         updateLastAudioSourceBadge('webspeech', text);
         fallbackWebSpeech(text, onEnd);
         return;
       }
 
+      updateLastAudioSourceBadge('loading', text);
+
       let idx = 0;
       let finished = false;
+      let fallbackTimer = null;
 
       const triggerWebSpeech = () => {
         if (finished || studyState.activePlayRunId !== playRunId) return;
         finished = true;
+        clearTimeout(fallbackTimer);
+        sharedDictAudio.onplaying = null;
+        sharedDictAudio.onended = null;
+        sharedDictAudio.onerror = null;
+        try { sharedDictAudio.pause(); } catch (_) {}
+        studyState.currentAudio = null;
         updateLastAudioSourceBadge('webspeech', text);
         fallbackWebSpeech(text, onEnd);
       };
@@ -1959,49 +1951,53 @@
         }
 
         const candidate = candidates[idx++];
-        const audio = new Audio(candidate.url);
-        audio.preload = 'auto';
-        audio.playbackRate = studyState.speechRate;
-        studyState.currentAudio = audio;
-
         let settled = false;
+
         const advance = () => {
           if (settled || finished || studyState.activePlayRunId !== playRunId) return;
           settled = true;
-          clearTimeout(timeoutTimer);
-          try { audio.pause(); } catch (_) {}
-          if (studyState.currentAudio === audio) studyState.currentAudio = null;
+          clearTimeout(fallbackTimer);
           tryNextAudio();
         };
 
-        const timeoutTimer = setTimeout(() => {
-          if (!settled && audio.readyState < 2 && audio.currentTime === 0) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(() => {
+          if (!settled && sharedDictAudio.readyState < 2 && sharedDictAudio.currentTime === 0) {
             advance();
           }
-        }, 2500);
+        }, 1800);
 
-        audio.onplaying = () => {
-          clearTimeout(timeoutTimer);
+        sharedDictAudio.onplaying = () => {
+          clearTimeout(fallbackTimer);
           updateLastAudioSourceBadge(candidate.type, text);
         };
 
-        audio.onended = () => {
-          if (settled || finished) return;
+        sharedDictAudio.onended = () => {
+          if (settled || finished || studyState.activePlayRunId !== playRunId) return;
           settled = true;
-          clearTimeout(timeoutTimer);
+          clearTimeout(fallbackTimer);
           finished = true;
-          if (studyState.currentAudio === audio) studyState.currentAudio = null;
+          studyState.currentAudio = null;
           if (onEnd) onEnd();
         };
 
-        audio.onerror = () => {
+        sharedDictAudio.onerror = () => {
           advance();
         };
 
-        const playPromise = audio.play();
+        sharedDictAudio.src = candidate.url;
+        sharedDictAudio.playbackRate = studyState.speechRate;
+        studyState.currentAudio = sharedDictAudio;
+
+        const playPromise = sharedDictAudio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch((err) => {
             if (err && err.name === 'AbortError') return;
+            // Nếu iOS/Android chặn autoplay MP3 ngoài miền, chuyển ngay sang Web Speech US
+            if (err && err.name === 'NotAllowedError') {
+              triggerWebSpeech();
+              return;
+            }
             advance();
           });
         }
@@ -2026,14 +2022,14 @@
         const select = document.getElementById('voice-select');
         if (!select) return;
         const currentVal = studyState.selectedVoiceURI;
-        select.innerHTML = enVoices.map(v =>
+        select.innerHTML = '<option value="">Tự động (en-US chuẩn)</option>' + enVoices.map(v =>
           `<option value="${escapeHTML(v.voiceURI)}">${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`
-        ).join('') || '<option value="">Mặc định trình duyệt (en-US)</option>';
+        ).join('');
 
         if (currentVal && enVoices.some(v => v.voiceURI === currentVal)) {
           select.value = currentVal;
         } else if (enVoices.length > 0) {
-          const preferred = enVoices.find(v => /Microsoft David|Google US English|Samantha/i.test(v.name) && /^en[-_]US$/i.test(v.lang))
+          const preferred = enVoices.find(v => /Microsoft David|Google US English|Samantha|Ava|Nicky|Alex/i.test(v.name) && /^en[-_]US$/i.test(v.lang))
                          || enVoices.find(v => /^en[-_]US$/i.test(v.lang))
                          || enVoices[0];
           studyState.selectedVoiceURI = preferred.voiceURI;
@@ -2043,6 +2039,8 @@
 
       loadVoices();
       window.speechSynthesis.onvoiceschanged = loadVoices;
+      setTimeout(loadVoices, 300);
+      setTimeout(loadVoices, 1000);
     }
 
     function handleVoiceChange(uri) {
@@ -2052,18 +2050,51 @@
 
     function fallbackWebSpeech(text, onEnd) {
       if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+      try { window.speechSynthesis.resume(); } catch (_) {}
+
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
       u.rate = studyState.speechRate;
+      u.volume = 1.0;
+
+      // Refresh voices list on mobile if initially empty
+      if (studyState.voices.length === 0) {
+        const allVoices = window.speechSynthesis.getVoices() || [];
+        studyState.voices = allVoices.filter(v => /^en[-_]/i.test(v.lang));
+      }
+
       if (studyState.selectedVoiceURI && studyState.voices.length > 0) {
         const chosen = studyState.voices.find(v => v.voiceURI === studyState.selectedVoiceURI);
         if (chosen) {
           u.voice = chosen;
           u.lang = chosen.lang;
         }
+      } else if (studyState.voices.length > 0) {
+        const defaultUS = studyState.voices.find(v => /Samantha|Google US English|Microsoft David|Ava|Alex/i.test(v.name) && /^en[-_]US$/i.test(v.lang))
+                       || studyState.voices.find(v => /^en[-_]US$/i.test(v.lang));
+        if (defaultUS) {
+          u.voice = defaultUS;
+          u.lang = defaultUS.lang;
+        }
       }
-      u.onend = () => { if (onEnd) onEnd(); };
-      u.onerror = () => { if (onEnd) onEnd(); };
+
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearInterval(keepAliveTimer);
+        if (onEnd) onEnd();
+      };
+
+      // Fix bug WebKit/Chrome Mobile treo utterance không gọi onend
+      const keepAliveTimer = setInterval(() => {
+        if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+          finish();
+        }
+      }, 350);
+
+      u.onend = finish;
+      u.onerror = finish;
       window.speechSynthesis.speak(u);
     }
 
