@@ -1,5 +1,228 @@
 [
   {
+    "id": "lesson_1796963214146_pcij",
+    "title": "Short Talk 18: Managing University Application Stress",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "createdAt": "2026-12-11",
+    "vocab": [
+      {
+        "id": "v1",
+        "word": "applications",
+        "cambridgeSlug": "application",
+        "ipa": "/ˌæp.ləˈkeɪ.ʃənz/",
+        "pos": "n",
+        "meaning": "đơn đăng ký, hồ sơ ứng tuyển (vào đại học hoặc công việc)",
+        "note": "Trọng âm rơi vào âm tiết 3 (-ca-), đuôi số nhiều -s đọc là /z/.",
+        "usage": "Trong ngữ cảnh giáo dục Bắc Mỹ, \"university/college applications\" chỉ trọn bộ hồ sơ xét tuyển (gồm bảng điểm, bài luận, thư giới thiệu), khác với \"application\" trên điện thoại nghĩa là ứng dụng."
+      },
+      {
+        "id": "v2",
+        "word": "university",
+        "cambridgeSlug": "university",
+        "ipa": "/ˌjuː.nəˈvɝː.sə.t̬i/",
+        "pos": "n",
+        "meaning": "trường đại học",
+        "note": "Trọng âm rơi vào âm tiết 3 (-ver-), chữ t cuối thường biến thành Flap T (/di/).",
+        "usage": ""
+      },
+      {
+        "id": "v3",
+        "word": "stress",
+        "cambridgeSlug": "stress",
+        "ipa": "/stres/",
+        "pos": "n",
+        "meaning": "sự căng thẳng, áp lực tinh thần",
+        "note": "Danh từ không đếm được (\"a lot of stress\"), âm cuối /s/ kéo nhẹ.",
+        "usage": ""
+      },
+      {
+        "id": "v4",
+        "word": "requirements",
+        "cambridgeSlug": "requirement",
+        "ipa": "/rɪˈkwaɪr.mənts/",
+        "pos": "n",
+        "meaning": "các yêu cầu, điều kiện bắt buộc (đầu vào)",
+        "note": "Trọng âm rơi vào âm tiết 2 (-quire-), cụm phụ âm cuối -ments đọc gọn.",
+        "usage": "Từ chuẩn mực trong văn phong học thuật và tuyển dụng để chỉ các tiêu chí đầu vào bắt buộc (ví dụ: GPA, chứng chỉ ngoại ngữ, bài luận) mà ứng viên phải đáp ứng đủ."
+      },
+      {
+        "id": "v5",
+        "word": "checklist",
+        "cambridgeSlug": "checklist",
+        "ipa": "/ˈtʃek.lɪst/",
+        "pos": "n",
+        "meaning": "danh sách kiểm tra các đầu việc cần làm",
+        "note": "Từ ghép viết liền (check + list), trọng âm rơi vào âm tiết đầu.",
+        "usage": ""
+      },
+      {
+        "id": "v6",
+        "word": "deadlines",
+        "cambridgeSlug": "deadline",
+        "ipa": "/ˈded.laɪnz/",
+        "pos": "n",
+        "meaning": "hạn chót, thời hạn nộp hồ sơ",
+        "note": "Từ ghép viết liền (dead + line), chữ d ở giữa chặn hơi nhẹ trước l.",
+        "usage": "Thường đi kèm các động từ đặc trưng như \"meet a deadline\" (kịp hạn chót) hoặc \"miss a deadline\" (trễ hạn)."
+      },
+      {
+        "id": "v7",
+        "word": "prepare",
+        "cambridgeSlug": "prepare",
+        "ipa": "/prɪˈper/",
+        "pos": "v",
+        "meaning": "chuẩn bị sẵn sàng",
+        "note": "Trọng âm rơi vào âm tiết 2 (-pare), âm đầu /prɪ/ đọc lướt nhẹ.",
+        "usage": ""
+      },
+      {
+        "id": "v8",
+        "word": "documents",
+        "cambridgeSlug": "document",
+        "ipa": "/ˈdɑː.kjə.mənts/",
+        "pos": "n",
+        "meaning": "tài liệu, giấy tờ hồ sơ",
+        "note": "Trọng âm rơi vào âm tiết đầu (/ˈdɑː-/), có âm /j/ nhẹ sau chữ c (-kjə-).",
+        "usage": ""
+      },
+      {
+        "id": "v9",
+        "word": "necessary",
+        "cambridgeSlug": "necessary",
+        "ipa": "/ˈnes.ə.ser.i/",
+        "pos": "adj",
+        "meaning": "cần thiết, thiết yếu",
+        "note": "Dễ viết sai chính tả: 1 chữ c và 2 chữ s (ne-ces-sa-ry). Trọng âm âm tiết 1.",
+        "usage": ""
+      },
+      {
+        "id": "v10",
+        "word": "overwhelmed",
+        "cambridgeSlug": "overwhelmed",
+        "ipa": "/ˌoʊ.vɚˈwelmd/",
+        "pos": "adj",
+        "meaning": "choáng ngợp, quá tải (về cảm xúc hoặc khối lượng việc)",
+        "note": "Chữ h sau w bị câm (-welmd), đuôi -ed đọc là /d/.",
+        "usage": "Tính từ diễn tả trạng thái tâm lý bị ngợp khi có quá nhiều việc hoặc áp lực dồn dập cùng lúc (\"feel overwhelmed\"); rất phổ biến trong lời khuyên quản lý thời gian và sức khỏe tinh thần."
+      },
+      {
+        "id": "v11",
+        "word": "refresh",
+        "cambridgeSlug": "refresh",
+        "ipa": "/rɪˈfreʃ/",
+        "pos": "v",
+        "meaning": "làm mới lại, giúp tinh thần tỉnh táo và thư giãn",
+        "note": "Trọng âm rơi vào âm tiết 2 (-fresh), âm cuối là /ʃ/ (sờ nặng).",
+        "usage": "Trong cụm \"refresh your mind\", từ này mang sắc thái tích cực: nạp lại năng lượng, xua tan mệt mỏi trí óc để quay lại làm việc hiệu quả hơn."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p1",
+        "word": "fill out (applications)",
+        "speakText": "fill out applications",
+        "ipa": "/fɪl aʊt/",
+        "pos": "phr.v",
+        "meaning": "điền đầy đủ thông tin vào (đơn/mẫu hồ sơ)",
+        "note": "Nối âm liên hoàn: /fɪl‿aʊt̬‿ˌæp.ləˈkeɪ.ʃənz/.",
+        "usage": "Trong tiếng Anh-Mỹ, \"fill out a form/an application\" là cụm chuẩn nhất khi nói về việc điền toàn bộ thông tin vào biểu mẫu (người Anh hay dùng \"fill in\", còn \"fill up\" dùng cho đổ đầy bình xăng/ly nước)."
+      },
+      {
+        "id": "p2",
+        "word": "in advance",
+        "ipa": "/ɪn ədˈvæns/",
+        "pos": "prep.phr",
+        "meaning": "trước (về mặt thời gian), từ sớm",
+        "note": "Nối âm /n/ sang /ə/ (/ɪ.nədˈvæns/), trọng âm rơi vào -vance.",
+        "usage": "Cụm trạng ngữ trang trọng và phổ biến hơn \"beforehand\" trong văn phong công việc, học tập (\"prepare documents well in advance\" – chuẩn bị giấy tờ từ thật sớm)."
+      },
+      {
+        "id": "p3",
+        "word": "find out",
+        "ipa": "/faɪnd aʊt/",
+        "pos": "phr.v",
+        "meaning": "tìm hiểu, tra cứu để biết thông tin",
+        "note": "Nối âm /d/ sang /aʊt/ (nghe như fine-dout).",
+        "usage": "Khác với \"look for\" (tìm kiếm đồ vật bị thất lạc), \"find out\" dùng khi bạn tìm hiểu sự thật, thông tin hoặc quy định (\"find out what the requirements are\")."
+      },
+      {
+        "id": "p4",
+        "word": "put together (a checklist)",
+        "speakText": "put together a checklist",
+        "ipa": "/pʊt təˈɡeð.ɚ/",
+        "pos": "phr.v",
+        "meaning": "lập ra, tổng hợp lại (một danh sách/kế hoạch)",
+        "note": "Hai âm /t/ gặp nhau giữa put và together nên đọc nối mượt như một âm /t/.",
+        "usage": "Sắc thái tự nhiên hơn \"make\" hoặc \"create\" khi bạn gom các đầu mục, ý tưởng hoặc tài liệu rời rạc thành một tổng thể hoàn chỉnh (\"put together a checklist/proposal\")."
+      },
+      {
+        "id": "p5",
+        "word": "keep track of",
+        "ipa": "/kiːp træk əv/",
+        "pos": "v.phr",
+        "meaning": "theo dõi, nắm bắt sát sao tiến độ mọi thứ",
+        "note": "Nối âm /k/ sang /əv/ (/kiːp træ.kəv/).",
+        "usage": "Cụm thành ngữ cực kỳ thông dụng trong công việc và học tập, diễn tả việc theo dõi liên tục để không bỏ sót bất kỳ đầu việc hay mốc thời gian nào (trái nghĩa với \"lose track of\")."
+      },
+      {
+        "id": "p6",
+        "word": "take a break",
+        "ipa": "/teɪk ə breɪk/",
+        "pos": "v.phr",
+        "meaning": "nghỉ giải lao một lát",
+        "note": "Nối âm /k/ sang /ə/ (/teɪ.kə breɪk/).",
+        "usage": ""
+      },
+      {
+        "id": "p7",
+        "word": "refresh your mind",
+        "ipa": "/rɪˈfreʃ jɚ maɪnd/",
+        "pos": "v.phr",
+        "meaning": "giúp đầu óc thư giãn, tỉnh táo trở lại",
+        "note": "Từ your giảm âm nhanh thành /jɚ/, âm cuối /d/ của mind đọc nhẹ.",
+        "usage": ""
+      }
+    ],
+    "tips": [
+      {
+        "title": "filling out applications",
+        "ipa": "/ˈfɪl.ɪŋ‿aʊt̬‿ˌæp.ləˈkeɪ.ʃənz/",
+        "desc": "Nối âm /ŋ/ sang out, chữ t cuối out biến thành Flap T nối thẳng sang applications."
+      },
+      {
+        "title": "a lot of stress",
+        "ipa": "/ə ˈlɑː.t̬əv stres/",
+        "desc": "Biến âm Flap T kinh điển giọng Mỹ: lot of đọc lướt nhanh nghe như lo-də."
+      },
+      {
+        "title": "find out what",
+        "ipa": "/faɪnd‿aʊt wʌt/",
+        "desc": "Nối âm /d/ sang out (fine-dout), âm t cuối out chặn hơi trước what."
+      },
+      {
+        "title": "put together a checklist",
+        "ipa": "/pʊt təˈɡeð.ɚ‿ə ˈtʃek.lɪst/",
+        "desc": "Âm cuối /ɚ/ của together nối mượt với mạo từ a (togethe-rə)."
+      },
+      {
+        "title": "keep track of everything",
+        "ipa": "/kiːp træk‿əv‿ˈev.ri.θɪŋ/",
+        "desc": "Nối âm track‿of‿everything, chữ everything đọc lướt 3 âm tiết (ev-ri-thing)."
+      },
+      {
+        "title": "take a break",
+        "ipa": "/teɪk‿ə breɪk/",
+        "desc": "Âm cuối /k/ của take nối trực tiếp sang mạo từ a (tay-kə break)."
+      }
+    ],
+    "analysis": [],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1796962743593_hvcn",
     "title": "Conversation 29: Projector Issue on Third Floor",
     "url": "https://dailydictation.com/exercises/toeic/conversation-29.1083/listen-and-type",
