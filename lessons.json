@@ -1,5 +1,206 @@
 [
   {
+    "id": "lesson_1796962743593_hvcn",
+    "title": "Conversation 29: Projector Issue on Third Floor",
+    "url": "https://dailydictation.com/exercises/toeic/conversation-29.1083/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "createdAt": "2026-12-11",
+    "vocab": [
+      {
+        "id": "v1",
+        "word": "install",
+        "cambridgeSlug": "install",
+        "ipa": "/ɪnˈstɑːl/",
+        "pos": "v",
+        "meaning": "lắp đặt, cài đặt (thiết bị cơ khí, phần cứng, khóa cửa hoặc phần mềm)",
+        "note": "Trong bài dùng dạng V-ing (installing). Trọng âm rơi vào âm tiết 2 (-stall).",
+        "usage": "Từ vựng chuẩn xác trong kỹ thuật và xây dựng/cơ sở vật chất khi nói về việc gắn cố định các bộ phận như tay nắm cửa, camera hay thiết bị mạng vào vị trí hoạt động (tự nhiên và chuyên nghiệp hơn put in hay fix)."
+      },
+      {
+        "id": "v2",
+        "word": "doorknobs",
+        "cambridgeSlug": "doorknob",
+        "ipa": "/ˈdɔːr.nɑːbz/",
+        "pos": "n",
+        "meaning": "các tay nắm cửa (loại nắm xoay tròn truyền thống)",
+        "note": "Chữ k ở đầu phần knob hoàn toàn câm (/nɑːb/).",
+        "usage": ""
+      },
+      {
+        "id": "v3",
+        "word": "urgently",
+        "cambridgeSlug": "urgently",
+        "ipa": "/ˈɝː.dʒənt.li/",
+        "pos": "adv",
+        "meaning": "gấp rút, khẩn cấp, cần ưu tiên xử lý ngay",
+        "note": "Trọng âm rơi vào âm tiết đầu (/ˈɝː-/), âm /t/ ở giữa đọc rất nhẹ.",
+        "usage": ""
+      },
+      {
+        "id": "v4",
+        "word": "actually",
+        "cambridgeSlug": "actually",
+        "ipa": "/ˈæk.tʃu.ə.li/",
+        "pos": "adv",
+        "meaning": "thực ra, thật ra là, vừa đúng lúc là",
+        "note": "Thường đọc lướt 3 âm tiết (/ˈæk.ʃə.li/) trong giao tiếp tự nhiên.",
+        "usage": "Từ đệm giao tiếp đắt giá của người bản xứ: dùng để bổ sung thông tin mới (\"Thật ra tôi vừa nhận được email...\"), đính chính nhẹ nhàng hoặc chuyển hướng câu chuyện một cách lịch sự mà không gây cảm giác phản bác gay gắt."
+      },
+      {
+        "id": "v5",
+        "word": "projector",
+        "cambridgeSlug": "projector",
+        "ipa": "/prəˈdʒek.tɚ/",
+        "pos": "n",
+        "meaning": "máy chiếu",
+        "note": "Trọng âm rơi vào âm tiết 2 (-jec-), xuất hiện 3 lần trong bài.",
+        "usage": ""
+      },
+      {
+        "id": "v6",
+        "word": "building",
+        "cambridgeSlug": "building",
+        "ipa": "/ˈbɪl.dɪŋ/",
+        "pos": "n",
+        "meaning": "tòa nhà, khu nhà (trường học, văn phòng)",
+        "note": "Chữ u bị câm, đọc là /ˈbɪl.dɪŋ/ (không đọc là /bjuːl-/).",
+        "usage": ""
+      },
+      {
+        "id": "v7",
+        "word": "mention",
+        "cambridgeSlug": "mention",
+        "ipa": "/ˈmen.ʃən/",
+        "pos": "v",
+        "meaning": "đề cập, nhắc đến (một cách ngắn gọn)",
+        "note": "Trong bài dùng quá khứ mentioned (/ˈmen.ʃənd/), đuôi -ed đọc là /d/.",
+        "usage": "Dùng khi thuật lại ý người khác đã nói hoặc viết ngắn gọn trong email/cuộc trò chuyện (\"He mentioned that...\"). Sắc thái của mention mang tính khách quan, nhẹ nhàng và tự nhiên hơn nhiều so với insisted (khăng khăng) hay demanded (yêu cầu)."
+      },
+      {
+        "id": "v8",
+        "word": "project",
+        "cambridgeSlug": "project",
+        "ipa": "/ˈprɑː.dʒekt/",
+        "pos": "n",
+        "meaning": "dự án, bài thuyết trình / đồ án trên lớp",
+        "note": "Danh từ nên trọng âm rơi vào âm tiết đầu (/ˈprɑː-/), phân biệt với động từ project (/prəˈdʒekt/).",
+        "usage": ""
+      },
+      {
+        "id": "v9",
+        "word": "lunch",
+        "cambridgeSlug": "lunch",
+        "ipa": "/lʌntʃ/",
+        "pos": "n",
+        "meaning": "bữa trưa, giờ nghỉ trưa",
+        "note": "Âm cuối là /tʃ/ (chờ nặng), đứng sau giới từ at (\"at lunch\").",
+        "usage": "Lưu ý cụm cố định \"be at lunch\" tuyệt đối không dùng mạo từ (the/a), diễn tả trạng thái đang trong giờ nghỉ ăn trưa ở trường hoặc công sở (tương tự cấu trúc at work, at school)."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p1",
+        "word": "go ahead and + V",
+        "speakText": "go ahead and",
+        "ipa": "/ˈɡoʊ əˈhed ən/",
+        "pos": "phr.v",
+        "meaning": "tiến hành làm ngay, bắt tay vào làm luôn (không trì hoãn thêm)",
+        "note": "Xuất hiện 2 lần: \"going ahead and starting\" và \"go ahead and work\". Từ and rút gọn thành /ən/.",
+        "usage": "Trong tiếng Anh-Mỹ công sở và đời sống hàng ngày, go ahead and... là một trong những cụm từ đệm phổ biến nhất của người bản xứ khi thông báo mình chuẩn bị thực hiện một hành động đã thống nhất từ trước (ví dụ: \"I'll go ahead and send the email\" – Tôi sẽ tiến hành gửi email ngay đây)."
+      },
+      {
+        "id": "p2",
+        "word": "on the third floor",
+        "ipa": "/ɑːn ðə ˈθɝːd ˈflɔːr/",
+        "pos": "prep.phr",
+        "meaning": "ở trên tầng ba",
+        "note": "Nối âm liên hoàn khi đứng trong câu: \"doors on the third floor\".",
+        "usage": "Tiếng Anh luôn dùng giới từ on khi nói về các tầng của một tòa nhà (on the first floor, on the third floor), tuyệt đối không dùng in hay at. Khi nói đi lên/xuống tầng cụ thể có thể dùng to the third floor."
+      },
+      {
+        "id": "p3",
+        "word": "act up",
+        "ipa": "/ækt ʌp/",
+        "pos": "phr.v",
+        "meaning": "trục trặc, hoạt động bất thường, dở chứng (máy móc)",
+        "note": "Nối âm /t/ sang /ʌp/, trong bài chia tiếp diễn \"is acting up\" (/ɪz‿ˈæk.tɪŋ‿ʌp/).",
+        "usage": "Cụm động từ giao tiếp cực kỳ tự nhiên của người bản xứ khi nói về thiết bị điện tử/máy móc bị lỗi chập chờn mà chưa rõ nguyên nhân (nghe tự nhiên và đời thường hơn malfunctioning, đồng thời cũng dùng được cho trẻ nhỏ khi quấy khóc/nghịch ngợm)."
+      },
+      {
+        "id": "p4",
+        "word": "work on",
+        "ipa": "/wɝːk ɑːn/",
+        "pos": "phr.v",
+        "meaning": "sửa chữa, xử lý, thao tác trên (thiết bị/công việc)",
+        "note": "Nối âm /k/ sang /ɑːn/ (/wɝː.kɑːn/), lặp lại 2 lần liên tiếp trong bài.",
+        "usage": "Mang sắc thái rộng và chuyên nghiệp hơn repair hay fix: dùng khi kỹ thuật viên hoặc nhân viên dành thời gian xử lý, lắp đặt hoặc khắc phục một hạng mục/thiết bị cụ thể (\"work on the doorknobs\", \"work on the projector\")."
+      },
+      {
+        "id": "p5",
+        "word": "out of the building",
+        "ipa": "/aʊt̬ əv ðə ˈbɪl.dɪŋ/",
+        "pos": "prep.phr",
+        "meaning": "ra khỏi tòa nhà",
+        "note": "Biến âm Flap T quen thuộc: out of đọc lướt nhanh thành /aʊ.də/.",
+        "usage": ""
+      },
+      {
+        "id": "p6",
+        "word": "in an hour",
+        "ipa": "/ɪn ən ˈaʊ.ɚ/",
+        "pos": "prep.phr",
+        "meaning": "trong vòng một tiếng nữa (tính từ bây giờ)",
+        "note": "Chữ h trong hour bị câm nên dùng mạo từ \"an\" và nối âm thành /ɪn‿ən‿ˈaʊ.ɚ/.",
+        "usage": "Giới từ in + khoảng thời gian dùng để chỉ mốc thời gian trong tương lai tính từ thời điểm nói (\"sau một tiếng nữa\" sẽ bắt đầu dùng), khác với within an hour (trong giới hạn không quá 1 tiếng)."
+      },
+      {
+        "id": "p7",
+        "word": "have a quick look",
+        "ipa": "/hæv ə kwɪk lʊk/",
+        "pos": "v.phr",
+        "meaning": "xem qua nhanh, kiểm tra sơ bộ giúp",
+        "note": "Nối âm nhẹ have‿a (/hæ.və/), chữ k cuối quick bật nhẹ trước look.",
+        "usage": "Cụm diễn đạt lịch sự, giảm nhẹ áp lực nhờ vả trong giao tiếp công sở (\"Would you be able to go have a quick look now, please?\"): hàm ý chỉ cần ghé kiểm tra sơ bộ nhanh chứ chưa bắt buộc phải sửa xong ngay lập tức."
+      }
+    ],
+    "tips": [
+      {
+        "title": "going ahead and starting",
+        "ipa": "/ˈɡoʊ.ɪŋ əˈhed‿ən ˈstɑːr.t̬ɪŋ/",
+        "desc": "Từ and rút gọn thành /ən/, nối mượt với âm cuối /d/ của ahead."
+      },
+      {
+        "title": "on all the doors on",
+        "ipa": "/ɑːn‿ɔːl ðə dɔːrz‿ɑːn/",
+        "desc": "Nối âm liên hoàn on‿all và doors‿on (door-zɑːn)."
+      },
+      {
+        "title": "Have you got anything",
+        "ipa": "/hæv jə ɡɑːt̬‿ˈen.i.θɪŋ/",
+        "desc": "Chữ t cuối got biến thành Flap T nối sang anything (go-danything)."
+      },
+      {
+        "title": "is acting up",
+        "ipa": "/ɪz‿ˈæk.tɪŋ‿ʌp/",
+        "desc": "Âm /z/ nối sang acting và âm /ŋ/ nối sang up (i-zacting-up)."
+      },
+      {
+        "title": "out of the building",
+        "ipa": "/aʊt̬‿əv ðə ˈbɪl.dɪŋ/",
+        "desc": "Biến âm Flap T quen thuộc: out of đọc lướt nhanh thành ou-də."
+      },
+      {
+        "title": "for a project in an hour",
+        "ipa": "/fɚ‿ə ˈprɑː.dʒekt‿ɪn‿ən ˈaʊ.ɚ/",
+        "desc": "Nối âm cuối /t/ của project qua in an hour (projec-ti-nə-nour)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_conv_28",
     "title": "Conversation 28: Marketing Conference Attendance Update",
     "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
