@@ -1,5 +1,219 @@
 [
   {
+    "id": "lesson_1796979622293_uiow",
+    "title": "Conversation 28: Marketing Conference Attendance Update",
+    "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1796979622293,
+    "createdAt": "2026-12-11",
+    "vocab": [
+      {
+        "id": "v1",
+        "word": "marketing",
+        "cambridgeSlug": "marketing",
+        "ipa": "/ˈmɑːr.kə.t̬ɪŋ/",
+        "pos": "n",
+        "meaning": "tiếp thị, marketing",
+        "note": "Trọng âm rơi vào âm tiết đầu, chữ t thường đọc thành Flap T (/dɪŋ/).",
+        "usage": ""
+      },
+      {
+        "id": "v2",
+        "word": "conference",
+        "cambridgeSlug": "conference",
+        "ipa": "/ˈkɑːn.fɚ.əns/",
+        "pos": "n",
+        "meaning": "hội nghị, hội thảo chuyên đề",
+        "note": "Người Mỹ thường nuốt âm giữa, nghe gần như 2 âm tiết (con-frence).",
+        "usage": "Chỉ các buổi hội thảo quy mô chuyên nghiệp kéo dài nhiều giờ hoặc nhiều ngày, khác với \"meeting\" (cuộc họp nội bộ thường kỳ)."
+      },
+      {
+        "id": "v3",
+        "word": "attendees",
+        "cambridgeSlug": "attendee",
+        "ipa": "/əˌtenˈdiːz/",
+        "pos": "n",
+        "meaning": "người tham dự (sự kiện, hội nghị)",
+        "note": "Hậu tố -ee nhận trọng âm chính (-dee-), chú ý viết đủ hai chữ e (ee) và hai chữ t (tt).",
+        "usage": "Từ chuẩn mực trong tổ chức sự kiện và công sở để chỉ những người có mặt tham gia hội nghị/khóa học (phân biệt với \"attendant\" là nhân viên phục vụ)."
+      },
+      {
+        "id": "v4",
+        "word": "registrations",
+        "cambridgeSlug": "registration",
+        "ipa": "/ˌredʒ.əˈstreɪ.ʃənz/",
+        "pos": "n",
+        "meaning": "lượt đăng ký, đơn đăng ký",
+        "note": "Trọng âm rơi vào âm tiết 3 (-stra-), âm đầu /redʒ/ đọc là gi-e.",
+        "usage": ""
+      },
+      {
+        "id": "v5",
+        "word": "updated",
+        "cambridgeSlug": "updated",
+        "ipa": "/ˈʌp.deɪ.t̬ɪd/",
+        "pos": "adj",
+        "meaning": "đã được cập nhật mới nhất",
+        "note": "Chữ t thứ hai biến thành Flap T (/dɪd/), trong bài bổ nghĩa cho \"list\".",
+        "usage": "Dùng làm tính từ đứng trước danh từ (\"an updated list/version\") để nhấn mạnh dữ liệu đã bổ sung thông tin mới nhất tính đến hiện tại."
+      },
+      {
+        "id": "v6",
+        "word": "newsletter",
+        "cambridgeSlug": "newsletter",
+        "ipa": "/ˈnuːzˌlet̬.ɚ/",
+        "pos": "n",
+        "meaning": "bản tin định kỳ (gửi qua email cho khách hàng/thành viên)",
+        "note": "Từ ghép viết liền (news + letter), giọng Mỹ đọc news là /nuːz/.",
+        "usage": "Thuật ngữ quen thuộc trong marketing và truyền thông nội bộ, chỉ bản tin điện tử gửi định kỳ (hàng tuần/tháng) cập nhật tin tức, ưu đãi hoặc sự kiện."
+      },
+      {
+        "id": "v7",
+        "word": "highlight",
+        "cambridgeSlug": "highlight",
+        "ipa": "/ˈhaɪ.laɪt/",
+        "pos": "v",
+        "meaning": "tô sáng, đánh dấu nổi bật (tên trên danh sách)",
+        "note": "Cụm gh câm trong cả hai âm tiết, trọng âm rơi vào âm tiết đầu.",
+        "usage": "Trong công việc văn phòng với bảng tính/tài liệu, \"highlight\" vừa mang nghĩa dùng bút nhớ/màu nền làm nổi bật thông tin, vừa mang nghĩa nhấn mạnh điểm quan trọng."
+      },
+      {
+        "id": "v8",
+        "word": "personally",
+        "cambridgeSlug": "personally",
+        "ipa": "/ˈpɝː.sən.əl.i/",
+        "pos": "adv",
+        "meaning": "đích thân, trực tiếp (tự mình liên hệ)",
+        "note": "Chú ý hai chữ l ở đuôi -ally, âm giữa giảm nhẹ (per-sə-nə-li).",
+        "usage": "Trong câu \"reach out to them personally\", trạng từ này mang sắc thái tận tâm, chủ động: tự mình liên hệ riêng từng người thay vì chỉ gửi email hàng loạt."
+      },
+      {
+        "id": "v9",
+        "word": "email",
+        "cambridgeSlug": "email",
+        "ipa": "/ˈiː.meɪl/",
+        "pos": "v",
+        "meaning": "gửi thư điện tử cho ai đó",
+        "note": "Trong bài dùng như ngoại động từ: \"email me an updated list\".",
+        "usage": "Người bản xứ dùng \"email + [ai đó] + [cái gì]\" cực kỳ tự nhiên trong giao tiếp công sở (\"Will you email me the list?\") thay vì phải nói dài dòng là \"send an email to me with...\"."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p1",
+        "word": "sign up (for)",
+        "speakText": "sign up for",
+        "ipa": "/saɪn ʌp fɔːr/",
+        "pos": "phr.v",
+        "meaning": "đăng ký tham gia (sự kiện, bản tin, khóa học)",
+        "note": "Nối âm /n/ hoặc /d/ (signed up) sang /ʌp/, xuất hiện 3 lần trong bài.",
+        "usage": "Cụm động từ giao tiếp thông dụng nhất khi nói về việc ghi danh tham gia sự kiện, nhận bản tin hay mở tài khoản (tự nhiên và thân thiện hơn động từ trang trọng \"register\")."
+      },
+      {
+        "id": "p2",
+        "word": "so far",
+        "ipa": "/ˌsoʊ ˈfɑːr/",
+        "pos": "adv.phr",
+        "meaning": "cho đến thời điểm hiện tại, tính đến lúc này",
+        "note": "Hai từ tách rời (không viết liền), trọng âm rơi vào từ \"far\".",
+        "usage": "Dấu hiệu nhận biết kinh điển của thì hiện tại hoàn thành hoặc báo cáo tiến độ tạm thời (\"So far we have 50 attendees\"), hàm ý con số này vẫn có thể tăng thêm."
+      },
+      {
+        "id": "p3",
+        "word": "jump on a conference call",
+        "ipa": "/dʒʌmp ɑːn ə ˈkɑːn.fɚ.əns kɔːl/",
+        "pos": "v.phr",
+        "meaning": "tham gia ngay vào một cuộc họp trực tuyến / gọi hội nghị",
+        "note": "Nối âm liên hoàn jump‿on‿a, từ call đọc tròn âm /ɔː/.",
+        "usage": "Thành ngữ công sở hiện đại (tương tự \"hop on a call\"): \"jump on\" tạo cảm giác bắt đầu cuộc gọi/cuộc họp nhanh chóng, gấp rút ngay đúng giờ hẹn."
+      },
+      {
+        "id": "p4",
+        "word": "in five minutes",
+        "ipa": "/ɪn faɪv ˈmɪn.ɪts/",
+        "pos": "prep.phr",
+        "meaning": "trong 5 phút nữa (tính từ bây giờ)",
+        "note": "Giới từ \"in\" + khoảng thời gian dùng để chỉ mốc thời gian ở tương lai gần.",
+        "usage": "Lưu ý sự khác biệt ngữ dụng: \"in five minutes\" nghĩa là 5 phút nữa sự việc sẽ diễn ra (tương lai), khác với \"for five minutes\" (kéo dài suốt 5 phút)."
+      },
+      {
+        "id": "p5",
+        "word": "right now",
+        "ipa": "/ˌraɪt ˈnaʊ/",
+        "pos": "adv.phr",
+        "meaning": "ngay bây giờ, ngay lúc này",
+        "note": "Chữ t cuối từ right thường bị chặn hơi (unreleased /t/) trước âm /n/.",
+        "usage": ""
+      },
+      {
+        "id": "p6",
+        "word": "at the end of the day",
+        "ipa": "/æt ði ˈend əv ðə deɪ/",
+        "pos": "prep.phr",
+        "meaning": "vào cuối ngày làm việc hôm nay",
+        "note": "Nối âm end‿of (/ˈen.dəv/), mạo từ the trước end đọc là /ði/.",
+        "usage": "Trong bài mang nghĩa đen là cuối ngày làm việc; ngoài ra trong tiếng Anh công sở còn dùng như thành ngữ mở đầu câu mang nghĩa \"suy cho cùng / xét cho đến cùng\"."
+      },
+      {
+        "id": "p7",
+        "word": "keep a list (of)",
+        "speakText": "keep a list of",
+        "ipa": "/kiːp ə lɪst əv/",
+        "pos": "v.phr",
+        "meaning": "lưu giữ / theo dõi một danh sách (ai đó)",
+        "note": "Nối âm /p/ sang /ə/ (kee-pə) và /t/ sang /əv/ (lis-təv).",
+        "usage": "Động từ \"keep\" kết hợp với \"a list / a record / notes\" mang nghĩa lưu trữ và cập nhật thông tin có hệ thống để tiện tra cứu khi cần."
+      },
+      {
+        "id": "p8",
+        "word": "reach out (to someone)",
+        "speakText": "reach out to them",
+        "ipa": "/riːtʃ aʊt tuː/",
+        "pos": "phr.v",
+        "meaning": "chủ động liên hệ, kết nối với (ai đó)",
+        "note": "Nối âm /tʃ/ sang /aʊt/ (rea-chout), âm t cuối out chặn hơi trước to.",
+        "usage": "Cụm động từ cực kỳ phổ biến trong tiếng Anh-Mỹ công sở thay cho \"contact\"; mang sắc thái chủ động mở lời, hỏi thăm hoặc mời gọi một cách lịch sự, thiện chí."
+      }
+    ],
+    "tips": [
+      {
+        "title": "signed up for",
+        "ipa": "/saɪnd‿ʌp fɚ/",
+        "desc": "Nối âm /d/ sang up (sign-dup), giới từ for giảm âm nhanh thành /fɚ/."
+      },
+      {
+        "title": "list of people",
+        "ipa": "/ˈlɪs.təv ˈpiː.pəl/",
+        "desc": "Âm cuối /t/ của list nối thẳng sang of (đọc lướt như lis-tə), dễ nghe thiếu chữ of."
+      },
+      {
+        "title": "jump on a conference call",
+        "ipa": "/dʒʌmp‿ɑːn‿ə ˈkɑːn.fɚ.əns kɔːl/",
+        "desc": "Nối âm liên hoàn jump‿on‿a, từ conference thường nuốt âm giữa đọc gọn 2 âm tiết (con-frence)."
+      },
+      {
+        "title": "email me an updated list",
+        "ipa": "/ˈiː.meɪl mi‿jən ˈʌp.deɪ.t̬ɪd lɪst/",
+        "desc": "Mạo từ an đọc lướt rất nhẹ giữa me và updated; chữ t thứ hai trong updated biến thành Flap T."
+      },
+      {
+        "title": "at the end of the day",
+        "ipa": "/æt ði ˈen.dəv ðə deɪ/",
+        "desc": "Nối âm end‿of (en-də), mạo từ the trước nguyên âm end đọc là /ði/."
+      },
+      {
+        "title": "reach out to them",
+        "ipa": "/riːtʃ‿aʊt tə ðəm/",
+        "desc": "Nối âm /tʃ/ sang out (rea-chout), to them giảm âm nhanh thành /tə ðəm/."
+      }
+    ],
+    "analysis": [],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1796963532934_5z56",
     "title": "Short Talk 18: Managing University Application Stress",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
