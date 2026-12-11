@@ -2,13 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>DailyDictation Hub — Đồng bộ GitHub Đa Thiết Bị</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
   <script>
     tailwind.config = {
       theme: {
@@ -21,6 +24,32 @@
       }
     }
   </script>
+  <style>
+    /* iPhone 12 Pro Max (428px) & iOS Safari optimizations */
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    /* Prevent iOS Safari auto-zoom when focusing inputs < 16px */
+    @media (max-width: 640px) {
+      input[type="text"],
+      input[type="url"],
+      input[type="password"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+    /* Hide horizontal scrollbar on mobile action strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -39,65 +68,81 @@
   </div>
 
   <!-- Top Navigation -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('dashboard')">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-          DD
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">DailyDictation Hub</h1>
-            <span id="github-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-              <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-              <span id="sync-status-label">Chưa cấu hình GitHub</span>
-            </span>
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchView('dashboard')">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base sm:text-lg shadow-sm">
+            DD
           </div>
-          <p class="text-xs text-slate-500">Quản lý link học &amp; tự động đồng bộ đa thiết bị qua lessons.json</p>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-base sm:text-xl font-bold text-slate-900 leading-tight truncate">DailyDictation Hub</h1>
+              <span id="github-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                <span id="sync-status-label">Chưa cấu hình GitHub</span>
+              </span>
+            </div>
+            <p class="hidden sm:block text-xs text-slate-500">Quản lý link học &amp; tự động đồng bộ đa thiết bị qua lessons.json</p>
+          </div>
+        </div>
+
+        <!-- Mobile-only quick GitHub Settings & JSON buttons in top row -->
+        <div class="flex sm:hidden items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openGithubSettingsModal()" class="w-9 h-9 rounded-xl bg-slate-900 text-white inline-flex items-center justify-center active:scale-95 transition" title="Cấu hình GitHub">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="relative inline-block">
+            <button type="button" onclick="toggleBackupMenu()" class="h-9 px-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold inline-flex items-center gap-0.5 active:scale-95 transition">
+              <span>JSON</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="openQuickAddModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+      <!-- Action Buttons: 2x2 grid on iPhone 12 Pro Max (428px) for easy thumb tapping, flex row on desktop -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="openQuickAddModal()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
           <span>Thêm Link Học</span>
         </button>
 
-        <button type="button" onclick="openHtmlImportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        <button type="button" onclick="openHtmlImportModal()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-[0.98] text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           <span>Nhập trang HTML</span>
         </button>
 
-        <button type="button" id="btn-pull-github" onclick="pullFromGitHub(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Tải dữ liệu mới nhất từ lessons.json trên GitHub về máy này">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <button type="button" id="btn-pull-github" onclick="pullFromGitHub(true)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-sky-50 hover:bg-sky-100 active:scale-[0.98] text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Tải dữ liệu mới nhất từ lessons.json trên GitHub về máy này">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Tải từ GitHub</span>
         </button>
 
-        <button type="button" id="btn-push-github" onclick="pushToGitHub(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer" title="Ghi trực tiếp dữ liệu hiện tại lên tệp lessons.json trên GitHub">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        <button type="button" id="btn-push-github" onclick="pushToGitHub(true)" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer" title="Ghi trực tiếp dữ liệu hiện tại lên tệp lessons.json trên GitHub">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
           <span>Đẩy lên GitHub</span>
         </button>
 
-        <button type="button" onclick="openGithubSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" title="Cấu hình GitHub Repo & Token đồng bộ">
+        <button type="button" onclick="openGithubSettingsModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" title="Cấu hình GitHub Repo & Token đồng bộ">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-          <span class="hidden sm:inline">Cấu hình GitHub</span>
+          <span>Cấu hình GitHub</span>
         </button>
 
-        <div class="relative inline-block">
+        <div class="hidden sm:inline-block relative">
           <button type="button" onclick="toggleBackupMenu()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
             <span>JSON</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div id="backup-menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-40 text-xs">
-            <button type="button" onclick="exportJSON(); toggleBackupMenu();" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 font-medium text-slate-700">Tải tệp lessons.json</button>
-            <label class="block w-full text-left px-3.5 py-2 hover:bg-slate-50 font-medium text-slate-700 cursor-pointer">
-              Nhập từ tệp (.json)
-              <input type="file" accept=".json" onchange="importJSON(event); toggleBackupMenu();" class="hidden">
-            </label>
-          </div>
         </div>
       </div>
+    </div>
+    <!-- Shared Backup Dropdown Menu -->
+    <div id="backup-menu" class="hidden fixed right-4 top-14 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+      <button type="button" onclick="exportJSON(); toggleBackupMenu();" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 font-medium text-slate-700">Tải tệp lessons.json</button>
+      <label class="block w-full text-left px-3.5 py-2.5 hover:bg-slate-50 font-medium text-slate-700 cursor-pointer">
+        Nhập từ tệp (.json)
+        <input type="file" accept=".json" onchange="importJSON(event); toggleBackupMenu();" class="hidden">
+      </label>
     </div>
   </header>
 
@@ -107,22 +152,22 @@
 
 
     <!-- Stats & Filters -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">Tổng bài: <span id="stat-total" class="text-indigo-600">0</span></span>
-        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">Tổng từ/cụm từ: <span id="stat-words" class="text-emerald-600">0</span></span>
-        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">Đã thuộc/xong: <span id="stat-done" class="text-sky-600">0</span></span>
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+      <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg bg-white border border-slate-200 font-semibold text-slate-700 text-center sm:text-left">Tổng bài: <span id="stat-total" class="text-indigo-600 font-bold">0</span></span>
+        <span class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg bg-white border border-slate-200 font-semibold text-slate-700 text-center sm:text-left">Từ/cụm: <span id="stat-words" class="text-emerald-600 font-bold">0</span></span>
+        <span class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg bg-white border border-slate-200 font-semibold text-slate-700 text-center sm:text-left">Đã xong: <span id="stat-done" class="text-sky-600 font-bold">0</span></span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="filter-category" onchange="renderDashboard()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-700">
+      <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+        <select id="filter-category" onchange="renderDashboard()" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-700">
           <option value="ALL">Tất cả chuyên mục</option>
           <option value="TOEIC Listening">TOEIC Listening</option>
           <option value="IELTS Listening">IELTS Listening</option>
           <option value="Short Stories">Short Stories</option>
           <option value="Daily Conversations">Daily Conversations</option>
         </select>
-        <input id="dashboard-search" type="text" oninput="renderDashboard()" placeholder="Tìm tiêu đề bài học..." class="px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm w-48 sm:w-60 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input id="dashboard-search" type="text" oninput="renderDashboard()" placeholder="Tìm tiêu đề bài học..." class="w-full sm:w-60 px-3.5 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
     </div>
 
@@ -162,34 +207,36 @@
         <h2 id="study-title" class="text-xl sm:text-2xl font-bold text-slate-900">Tiêu đề bài học</h2>
       </div>
 
-      <!-- Audio Controls -->
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-play-all" type="button" onclick="startPlayAll()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+      <!-- Audio Controls: Clean stacked layout for iPhone 12 Pro Max (428px) -->
+      <div class="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <button id="btn-play-all" type="button" onclick="startPlayAll()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
             <span>Nghe tất cả</span>
           </button>
-          <button id="btn-stop" type="button" onclick="stopPlayback()" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs sm:text-sm font-semibold enabled:bg-rose-50 enabled:text-rose-600 enabled:border-rose-200 enabled:cursor-pointer">
+          <button id="btn-stop" type="button" onclick="stopPlayback()" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs sm:text-sm font-semibold enabled:bg-rose-50 enabled:text-rose-600 enabled:border-rose-200 enabled:cursor-pointer">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>
             <span>Dừng</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-between sm:justify-start gap-2">
           <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">Tốc độ:</span>
-          <button type="button" data-rate="0.75" onclick="setSpeechRate(0.75)" class="rate-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 cursor-pointer">0.75x Chậm</button>
-          <button type="button" data-rate="1.0" onclick="setSpeechRate(1.0)" class="rate-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer">1.0x Chuẩn</button>
+          <div class="grid grid-cols-2 sm:flex items-center gap-1.5 flex-1 sm:flex-initial">
+            <button type="button" data-rate="0.75" onclick="setSpeechRate(0.75)" class="rate-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 cursor-pointer text-center">0.75x Chậm</button>
+            <button type="button" data-rate="1.0" onclick="setSpeechRate(1.0)" class="rate-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer text-center">1.0x Chuẩn</button>
+          </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-between sm:justify-start gap-2">
           <label for="voice-select" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Giọng dự phòng:</label>
-          <select id="voice-select" onchange="handleVoiceChange(this.value)" class="px-3 py-1.5 bg-white border border-slate-300 rounded-full text-xs text-slate-700 font-medium max-w-[200px] sm:max-w-[230px] truncate focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <select id="voice-select" onchange="handleVoiceChange(this.value)" class="flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-xl sm:rounded-full text-xs text-slate-700 font-medium max-w-[240px] truncate focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
             <option value="">Tự động (en-US)</option>
           </select>
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="btn-dictation-mode" type="button" onclick="toggleDictationMode()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <button id="btn-dictation-mode" type="button" onclick="toggleDictationMode()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
             <span id="dictation-mode-label">Chế độ chép chính tả: Tắt</span>
           </button>
@@ -198,27 +245,30 @@
       </div>
 
       <!-- Active Audio Engine Status Bar -->
-      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <div class="flex items-center gap-2">
+      <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-slate-500">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="font-semibold text-slate-700">Nguồn phát gần nhất:</span>
           <span id="last-audio-source-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">Chưa phát</span>
         </div>
-        <span class="text-[11px] text-slate-400">Ưu tiên Audio từ điển chuẩn Mỹ (gstatic / dictionaryapi.dev) → Web Speech US (cụm từ dài)</span>
+        <span class="text-[11px] text-slate-400 leading-snug">Ưu tiên Audio từ điển chuẩn Mỹ (gstatic / dictionaryapi.dev) → Web Speech US</span>
       </div>
     </div>
 
     <!-- Filter Tabs & Search -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="inline-flex p-1 bg-slate-200/70 rounded-xl gap-1 self-start">
-        <button id="tab-all" onclick="switchStudyTab('all')" class="study-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer">Tất cả (<span id="count-all">0</span>)</button>
-        <button id="tab-vocab" onclick="switchStudyTab('vocab')" class="study-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Từ đơn • Dictionary US (<span id="count-vocab">0</span>)</button>
-        <button id="tab-phrases" onclick="switchStudyTab('phrases')" class="study-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Cụm từ • Web Speech US (<span id="count-phrases">0</span>)</button>
+      <div class="grid grid-cols-3 sm:inline-flex p-1 bg-slate-200/70 rounded-xl gap-1 w-full sm:w-auto">
+        <button id="tab-all" onclick="switchStudyTab('all')" class="study-tab px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer text-center">Tất cả (<span id="count-all">0</span>)</button>
+        <button id="tab-vocab" onclick="switchStudyTab('vocab')" class="study-tab px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer text-center">Từ đơn (<span id="count-vocab">0</span>)</button>
+        <button id="tab-phrases" onclick="switchStudyTab('phrases')" class="study-tab px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer text-center">Cụm từ (<span id="count-phrases">0</span>)</button>
       </div>
-      <input id="study-search" type="text" oninput="renderStudyTable()" placeholder="Lọc từ vựng trong bài..." class="px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <input id="study-search" type="text" oninput="renderStudyTable()" placeholder="Lọc từ vựng trong bài..." class="px-3.5 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
     </div>
 
-    <!-- Vocabulary Table -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <!-- Mobile Card List (Optimized for iPhone 12 Pro Max 428px - zero horizontal scrolling!) -->
+    <section id="vocab-mobile-cards" class="md:hidden space-y-3"></section>
+
+    <!-- Desktop Vocabulary Table -->
+    <section class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -281,8 +331,8 @@
   </main>
 
   <!-- MODAL CẤU HÌNH ĐỒNG BỘ GITHUB -->
-  <div id="github-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+  <div id="github-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 pb-8 sm:pb-6 shadow-2xl border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="text-lg font-bold text-slate-900">Đồng bộ tự động qua GitHub (lessons.json)</h3>
@@ -337,8 +387,8 @@
   </div>
 
   <!-- MODAL THÊM LINK HỌC -->
-  <div id="quick-add-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+  <div id="quick-add-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 pb-8 sm:pb-6 shadow-2xl border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="text-lg font-bold text-slate-900">Thêm Link Bài Học</h3>
@@ -378,8 +428,8 @@
   </div>
 
   <!-- MODAL NHẬP TRANG HTML -->
-  <div id="html-import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+  <div id="html-import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-6 pb-8 sm:pb-6 shadow-2xl border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="text-lg font-bold text-slate-900">Nhập trang học từ vựng (.HTML)</h3>
@@ -1645,9 +1695,94 @@
 
       const items = getCurrentLessonItems();
       const tbody = document.getElementById('vocab-table-body');
+      const mobileCards = document.getElementById('vocab-mobile-cards');
       if (items.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-sm">Chưa có từ vựng nào trong mục này.</td></tr>`;
+        if (mobileCards) mobileCards.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">Chưa có từ vựng nào trong mục này.</div>`;
         return;
+      }
+
+      if (mobileCards) {
+        mobileCards.innerHTML = items.map(item => {
+          const isSingle = isSingleWordItem(item);
+          const dict = studyState.dictationInputs[item.id] || { value: '', status: '' };
+          const solved = dict.status === 'correct' || dict.status === 'revealed';
+          const speakerBtnClass = isSingle
+            ? 'bg-sky-50 hover:bg-sky-100 text-sky-600 border-sky-200/70'
+            : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border-indigo-200/70';
+          const engineBadgeHTML = isSingle
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">Dict US</span>`
+            : `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80">Speech US</span>`;
+
+          const wordHeader = (studyState.dictationMode && !solved)
+            ? `<div class="flex flex-col gap-2 w-full">
+                <input type="text" value="${escapeHTML(dict.value)}" oninput="studyState.dictationInputs['${item.id}']={value:this.value,status:''}" onkeydown="if(event.key==='Enter')checkDictation('${item.id}')" placeholder="Nghe & gõ lại từ..." class="w-full px-3 py-2 border ${dict.status==='wrong'?'border-rose-400 bg-rose-50':'border-slate-300'} rounded-xl text-sm">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="checkDictation('${item.id}')" class="flex-1 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer">✓ Kiểm tra</button>
+                  <button type="button" onclick="revealDictation('${item.id}')" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Hiện đáp án</button>
+                </div>
+              </div>`
+            : `<div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" onclick="speakItemById('${item.id}')" class="font-bold text-lg text-slate-900 active:text-indigo-600 text-left leading-snug cursor-pointer">${escapeHTML(item.word)}</button>
+                  ${getPosBadgeHTML(item.pos)}
+                  ${engineBadgeHTML}
+                  ${studyState.dictationMode && solved ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${dict.status==='correct'?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700'}">${dict.status==='correct'?'✓ Đúng':'Đã hiện'}</span>` : ''}
+                </div>
+                <div class="font-mono text-xs text-indigo-700 mt-0.5">${escapeHTML(item.ipa || '—')}</div>
+              </div>`;
+
+          return `
+            <article id="m-card-${item.id}" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0 flex-1">
+                  <button type="button" onclick="speakItemById('${item.id}')" aria-label="Nghe phát âm ${escapeHTML(item.word)}"
+                    class="w-12 h-12 shrink-0 rounded-2xl border ${speakerBtnClass} active:scale-95 inline-flex items-center justify-center transition cursor-pointer shadow-2xs">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                  </button>
+                  ${wordHeader}
+                </div>
+                <button type="button" onclick="deleteWordFromLesson('${item.id}')" aria-label="Xóa ${escapeHTML(item.word)}"
+                  class="p-2 rounded-xl text-slate-300 hover:text-rose-600 active:bg-rose-50 transition cursor-pointer shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="text-sm font-semibold text-slate-800 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                ${escapeHTML(item.meaning || '—')}
+              </div>
+
+              ${(!studyState.dictationMode || solved) && item.note ? `
+                <div class="text-xs text-slate-600 leading-relaxed">
+                  <span class="font-semibold text-slate-700">🎧 Nghe &amp; nối âm:</span> ${escapeHTML(item.note)}
+                </div>
+              ` : ''}
+
+              ${(!studyState.dictationMode || solved) && item.usage ? `
+                <div class="text-xs text-slate-700 leading-relaxed bg-indigo-50/50 px-3 py-2 rounded-xl border border-indigo-100/80">
+                  <span class="font-semibold text-indigo-700">💡 Ngữ dụng:</span> ${escapeHTML(item.usage)}
+                </div>
+              ` : ''}
+
+              <div class="pt-1 flex items-center gap-2">
+                <a href="${buildCambridgeDictPageURL(item)}" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-sky-50 active:bg-sky-100 text-sky-700 border border-sky-200/80 inline-flex items-center justify-center gap-1">
+                  <span>Cambridge</span>
+                  <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+                <a href="${buildCollinsDictPageURL(item)}" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-rose-50 active:bg-rose-100 text-rose-700 border border-rose-200/80 inline-flex items-center justify-center gap-1">
+                  <span>Collins</span>
+                  <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
 
       tbody.innerHTML = items.map(item => {
