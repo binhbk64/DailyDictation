@@ -227,8 +227,9 @@
               <th class="py-3.5 px-4 min-w-[200px]">Từ / Cụm từ</th>
               <th class="py-3.5 px-4 min-w-[140px]">Phiên âm (US)</th>
               <th class="py-3.5 px-4 w-24">Từ loại</th>
-              <th class="py-3.5 px-4 min-w-[180px]">Nghĩa tiếng Việt</th>
-              <th class="py-3.5 px-4 min-w-[230px]">Ghi chú nghe &amp; nối âm</th>
+              <th class="py-3.5 px-4 min-w-[160px]">Nghĩa tiếng Việt</th>
+              <th class="py-3.5 px-4 min-w-[200px]">Ghi chú nghe &amp; nối âm</th>
+              <th class="py-3.5 px-4 min-w-[230px]">Sắc thái / Ngữ dụng</th>
               <th class="py-3.5 px-4 w-14 text-center">Xóa</th>
             </tr>
           </thead>
@@ -241,6 +242,18 @@
     <section id="study-tips-section" class="hidden bg-indigo-50/60 rounded-2xl border border-indigo-100 p-4 sm:p-5 space-y-3">
       <h3 class="text-sm sm:text-base font-bold text-slate-900">💡 Mẹo nghe nối âm &amp; biến âm trong bài</h3>
       <div id="study-tips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- Detailed Vocabulary & Phrase Analysis Section -->
+    <section id="study-analysis-section" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">📚 Phân tích Từ vựng &amp; Cụm từ hay (Chi tiết)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Giải thích chuyên sâu về phiên âm chuẩn Mỹ, loại từ, nghĩa tiếng Việt và sắc thái ngữ dụng trong ngữ cảnh thực tế</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold" id="study-analysis-count">0 mục</span>
+      </div>
+      <div id="study-analysis-list" class="space-y-3.5"></div>
     </section>
 
     <!-- Add Word Form -->
@@ -261,7 +274,8 @@
         </select>
         <input id="new-meaning" type="text" placeholder="Nghĩa tiếng Việt" class="lg:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
         <button type="submit" class="lg:col-span-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer">+ Thêm</button>
-        <input id="new-note" type="text" placeholder="Ghi chú nghe & chính tả (tùy chọn)..." class="sm:col-span-2 lg:col-span-12 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs">
+        <input id="new-note" type="text" placeholder="Ghi chú nghe & chính tả (tùy chọn)..." class="sm:col-span-1 lg:col-span-6 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs">
+        <input id="new-usage" type="text" placeholder="Sắc thái / Ngữ dụng (tùy chọn, VD: Dùng trong văn phong công sở...)" class="sm:col-span-1 lg:col-span-6 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs">
       </form>
     </section>
   </main>
@@ -405,6 +419,247 @@
   <script id="embedded-lessons-data" type="application/json">
 [
   {
+    "id": "lesson_conv_29",
+    "title": "Conversation 29: Projector Issue on Third Floor",
+    "url": "https://dailydictation.com/exercises/toeic/conversation-29.1083/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": true,
+    "createdAt": "2026-12-11",
+    "vocab": [
+      {
+        "id": "v29_1",
+        "word": "install",
+        "ipa": "/ɪnˈstɔːl/",
+        "pos": "v",
+        "meaning": "lắp đặt, cài đặt",
+        "note": "Trong bài dùng dạng V-ing installing (/ɪnˈstɔː.lɪŋ/), trọng âm rơi vào âm tiết thứ hai (-stall).",
+        "usage": "Từ vựng chuẩn xác trong kỹ thuật và xây dựng/cơ sở vật chất khi nói về việc gắn cố định các bộ phận như tay nắm cửa, camera hay thiết bị mạng vào vị trí hoạt động (tự nhiên và chuyên nghiệp hơn put in hay fix)."
+      },
+      {
+        "id": "v29_2",
+        "word": "doorknob",
+        "ipa": "/ˈdɔːr.nɑːb/",
+        "pos": "n",
+        "meaning": "tay nắm cửa (dạng tròn)",
+        "note": "Chữ k bị câm (/nɑːb/); trong bài dùng số nhiều doorknobs (/ˈdɔːr.nɑːbz/).",
+        "usage": ""
+      },
+      {
+        "id": "v29_3",
+        "word": "urgently",
+        "ipa": "/ˈɝː.dʒənt.li/",
+        "pos": "adv",
+        "meaning": "khẩn cấp, gấp rút",
+        "note": "Âm /t/ đứng trước /li/ thường bị chặn hơi nhẹ (unreleased /t/) khi nói nhanh.",
+        "usage": ""
+      },
+      {
+        "id": "v29_4",
+        "word": "actually",
+        "ipa": "/ˈæk.tʃu.ə.li/",
+        "pos": "adv",
+        "meaning": "thực ra, thật ra",
+        "note": "Thường đọc lướt thành 3 âm tiết (/ˈæk.tʃə.li/) trong hội thoại tự nhiên.",
+        "usage": "Từ đệm giao tiếp đắt giá của người bản xứ: dùng để bổ sung thông tin mới (\"Thật ra tôi vừa nhận được email...\"), đính chính nhẹ nhàng hoặc chuyển hướng câu chuyện một cách lịch sự mà không gây cảm giác phản bác gay gắt."
+      },
+      {
+        "id": "v29_5",
+        "word": "projector",
+        "ipa": "/prəˈdʒek.tɚ/",
+        "pos": "n",
+        "meaning": "máy chiếu",
+        "note": "Trọng âm rơi vào âm tiết thứ hai (-jec-), âm tiết đầu giảm thành /prə/.",
+        "usage": ""
+      },
+      {
+        "id": "v29_6",
+        "word": "mention",
+        "ipa": "/ˈmen.ʃən/",
+        "pos": "v",
+        "meaning": "đề cập, nhắc đến",
+        "note": "Trong bài dùng quá khứ mentioned (/ˈmen.ʃənd/), đuôi -ed đọc là /d/.",
+        "usage": "Dùng khi thuật lại ý người khác đã nói hoặc viết ngắn gọn trong email/cuộc trò chuyện (\"He mentioned that...\"). Sắc thái của mention mang tính khách quan, nhẹ nhàng và tự nhiên hơn nhiều so với insisted (khăng khăng) hay demanded (yêu cầu)."
+      },
+      {
+        "id": "v29_7",
+        "word": "project",
+        "ipa": "/ˈprɑː.dʒekt/",
+        "pos": "n",
+        "meaning": "dự án, bài tập dự án",
+        "note": "Danh từ nhấn âm đầu (/ˈprɑː-/), phân biệt với động từ project (/prəˈdʒekt/).",
+        "usage": ""
+      },
+      {
+        "id": "v29_8",
+        "word": "building",
+        "ipa": "/ˈbɪl.dɪŋ/",
+        "pos": "n",
+        "meaning": "tòa nhà",
+        "note": "Chữ ui đọc là nguyên âm ngắn /ɪ/ (/ˈbɪl-/), không đọc là /bjuː/.",
+        "usage": ""
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p29_1",
+        "word": "go ahead",
+        "ipa": "/ɡoʊ əˈhed/",
+        "pos": "phr.v",
+        "meaning": "tiến hành, bắt đầu làm ngay",
+        "note": "Nối âm bán nguyên âm /w/ giữa go và ahead (/ɡoʊ‿wəˈhed/).",
+        "usage": "Trong tiếng Anh-Mỹ công sở và đời sống hàng ngày, go ahead and... là một trong những cụm từ đệm phổ biến nhất của người bản xứ khi thông báo mình chuẩn bị thực hiện một hành động đã thống nhất từ trước."
+      },
+      {
+        "id": "p29_2",
+        "word": "on the third floor",
+        "ipa": "/ɑːn ðə θɝːd flɔːr/",
+        "pos": "prep.phr",
+        "meaning": "ở tầng ba",
+        "note": "Âm /d/ cuối third thường hòa nhẹ vào âm /f/ của floor khi nói tự nhiên.",
+        "usage": "Tiếng Anh luôn dùng giới từ on khi nói về các tầng của một tòa nhà (on the first floor, on the third floor), tuyệt đối không dùng in hay at. Khi nói đi lên/xuống tầng cụ thể có thể dùng to the third floor."
+      },
+      {
+        "id": "p29_3",
+        "word": "act up",
+        "ipa": "/ækt ʌp/",
+        "pos": "phr.v",
+        "meaning": "trục trặc, dở chứng, hoạt động không bình thường (máy móc)",
+        "note": "Trong bài dùng acting up (/ˈæk.tɪŋ‿ʌp/), nối âm /ŋ/ sang /ʌp/.",
+        "usage": "Cụm động từ giao tiếp cực kỳ tự nhiên của người bản xứ khi nói về thiết bị điện tử/máy móc bị lỗi chập chờn mà chưa rõ nguyên nhân (nghe tự nhiên và đời thường hơn malfunctioning, đồng thời cũng dùng được cho trẻ nhỏ khi quấy khóc)."
+      },
+      {
+        "id": "p29_4",
+        "word": "work on",
+        "ipa": "/wɝːk ɑːn/",
+        "pos": "phr.v",
+        "meaning": "xử lý, sửa chữa, làm việc với (cái gì)",
+        "note": "Nối âm /k/ sang /ɑːn/ nghe liền thành /wɝː‿kɑːn/.",
+        "usage": "Mang sắc thái rộng và chuyên nghiệp hơn repair hay fix: dùng khi kỹ thuật viên hoặc nhân viên dành thời gian xử lý, lắp đặt hoặc khắc phục một hạng mục/thiết bị cụ thể (\"work on the doorknobs\", \"work on the projector\")."
+      },
+      {
+        "id": "p29_5",
+        "word": "out of the building",
+        "ipa": "/aʊt əv ðə ˈbɪl.dɪŋ/",
+        "pos": "prep.phr",
+        "meaning": "ra khỏi tòa nhà",
+        "note": "Flap T giữa out và of: /aʊ.t̬əv/ nghe gần giống 'ou-duv'.",
+        "usage": "Giới từ kép out of kết hợp động từ to be (are out of the building) diễn tả trạng thái mọi người đã rời khỏi khuôn viên tòa nhà, giúp không gian trống trải để kỹ thuật viên thao tác thuận tiện."
+      },
+      {
+        "id": "p29_6",
+        "word": "in an hour",
+        "ipa": "/ɪn ən ˈaʊ.ɚ/",
+        "pos": "prep.phr",
+        "meaning": "trong vòng một tiếng nữa",
+        "note": "Chữ h trong hour bị câm nên dùng mạo từ an; nối âm liên hoàn /ɪ‿nə‿ˈnaʊ.ɚ/.",
+        "usage": "Giới từ in + khoảng thời gian dùng để chỉ mốc thời gian trong tương lai tính từ thời điểm nói (\"sau một tiếng nữa\" sẽ bắt đầu dùng), khác với within an hour (trong giới hạn không quá 1 tiếng)."
+      },
+      {
+        "id": "p29_7",
+        "word": "at lunch",
+        "ipa": "/æt lʌntʃ/",
+        "pos": "prep.phr",
+        "meaning": "đang nghỉ ăn trưa",
+        "note": "Âm /t/ cuối at bị chặn hơi nhẹ trước âm /l/ của lunch.",
+        "usage": "Lưu ý cụm cố định \"be at lunch\" tuyệt đối không dùng mạo từ (the/a), diễn tả trạng thái đang trong giờ nghỉ ăn trưa ở trường hoặc công sở (tương tự cấu trúc at work, at school)."
+      },
+      {
+        "id": "p29_8",
+        "word": "have a quick look",
+        "ipa": "/hæv ə kwɪk lʊk/",
+        "pos": "v.phr",
+        "meaning": "xem qua nhanh, kiểm tra nhanh",
+        "note": "Nối âm /v/ sang /ə/ (/hæ‿və/), chữ k cuối quick bật nhẹ trước look.",
+        "usage": "Cụm diễn đạt lịch sự, giảm nhẹ áp lực nhờ vả trong giao tiếp công sở (\"Would you be able to go have a quick look now, please?\"): hàm ý chỉ cần ghé kiểm tra sơ bộ nhanh chứ chưa bắt buộc phải sửa xong ngay lập tức."
+      }
+    ],
+    "tips": [
+      {
+        "title": "is acting up",
+        "ipa": "/ɪz ˈæk.tɪŋ‿ʌp/",
+        "desc": "Âm /z/ cuối is nối sang acting, âm /ŋ/ nối tiếp sang up tạo nhịp liên tục."
+      },
+      {
+        "title": "out of the building",
+        "ipa": "/aʊ.t̬əv ðə ˈbɪl.dɪŋ/",
+        "desc": "Âm /t/ cuối out kẹp giữa hai nguyên âm biến thành Flap T (/t̬/) nối thẳng vào of (/əv/)."
+      },
+      {
+        "title": "in an hour",
+        "ipa": "/ɪ‿nə‿ˈnaʊ.ɚ/",
+        "desc": "Chữ h trong hour câm hoàn toàn, ba từ nối liền nhau nghe như 'i-nuh-now-er'."
+      }
+    ],
+    "analysis": [
+      {
+        "term": "go ahead",
+        "speakText": "go ahead",
+        "ipa": "/ɡoʊ əˈhed/",
+        "pos": "cụm động từ / phrasal verb",
+        "meaning": "Tiến hành, bắt đầu làm ngay (như dự định).",
+        "nuance": "Trong câu 'I am going ahead and starting installing...', cấu trúc go ahead and + V diễn tả sự chủ động bắt tay vào thực hiện một kế hoạch đã định sẵn. Khi nói nhanh, bán nguyên âm /w/ tự động nối giữa go và ahead (/ɡoʊ‿wəˈhed/)."
+      },
+      {
+        "term": "act up",
+        "speakText": "act up",
+        "ipa": "/ækt ʌp/",
+        "pos": "cụm động từ / phrasal verb",
+        "meaning": "Trục trặc, dở chứng, hoạt động không bình thường (máy móc, thiết bị).",
+        "nuance": "Cách nói cực kỳ tự nhiên và phổ biến trong tiếng Anh-Mỹ khi thiết bị văn phòng (máy chiếu, máy in, máy tính) gặp lỗi chập chờn. Trong bài dùng thì hiện tại tiếp diễn 'is acting up' (/ɪz ˈæk.tɪŋ‿ʌp/) với nối âm mượt từ /ŋ/ sang /ʌp/."
+      },
+      {
+        "term": "and then",
+        "speakText": "and then",
+        "ipa": "/ən ˈðen/",
+        "pos": "cụm liên từ chỉ trình tự thời gian",
+        "meaning": "Và sau đó / Rồi tiếp theo thì.",
+        "nuance": "Dùng để nối tiếp hành động thứ hai trong một chuỗi kế hoạch rõ ràng (làm tay nắm cửa trước → xử lý máy chiếu sau). Trong văn nói tiếng Anh-Mỹ, từ and thường giảm âm nhẹ thành /ən/."
+      },
+      {
+        "term": "work on [the projector]",
+        "speakText": "work on the projector",
+        "ipa": "/ˈwɜːrk ɑːn/",
+        "pos": "cụm động từ / phrasal verb",
+        "meaning": "Sửa chữa, kiểm tra, xử lý (chiếc máy chiếu).",
+        "nuance": "Ở vế trước 'work on the doorknobs' mang nghĩa 'lắp đặt', sang vế này 'work on the projector' lại mang nghĩa 'kiểm tra, khắc phục sự cố' — cho thấy tính linh hoạt cực cao của cụm động từ work on trong giao tiếp kỹ thuật."
+      },
+      {
+        "term": "out of the building",
+        "speakText": "out of the building",
+        "ipa": "/ˈaʊ.t̬əv ðə ˈbɪl.dɪŋ/",
+        "pos": "cụm giới từ chỉ vị trí",
+        "meaning": "Ra khỏi tòa nhà / không còn ở trong tòa nhà nữa.",
+        "nuance": "Giới từ kép out of kết hợp động từ to be (are out of the building) diễn tả trạng thái mọi người đã rời khỏi khuôn viên tòa nhà, giúp không gian trống trải để kỹ thuật viên thao tác thuận tiện. Âm /t/ cuối out biến thành Flap T (/t̬/) nối sang of."
+      },
+      {
+        "term": "later this afternoon",
+        "speakText": "later this afternoon",
+        "ipa": "/ˈleɪ.t̬ər ðɪs ˌæf.tərˈnuːn/",
+        "pos": "cụm trạng từ chỉ thời gian",
+        "meaning": "Vào cuối buổi chiều nay / lát nữa trong chiều nay.",
+        "nuance": "Rất tự nhiên trong tiếng Anh-Mỹ để chỉ khoảng thời gian sau giờ học/giờ làm việc chính trong cùng một buổi chiều (thường từ khoảng 4–5 giờ chiều trở đi)."
+      },
+      {
+        "term": "in an hour",
+        "speakText": "in an hour",
+        "ipa": "/ɪn ən ˈaʊ.ɚ/",
+        "pos": "cụm giới từ chỉ thời gian",
+        "meaning": "Trong vòng một tiếng nữa / sau một giờ nữa.",
+        "nuance": "Giới từ in + khoảng thời gian dùng để chỉ mốc thời gian tính từ hiện tại đến tương lai. Vì chữ h trong hour bị câm nên mạo từ an được dùng và nối âm liên hoàn thành /ɪ‿nə‿ˈnaʊ.ɚ/."
+      },
+      {
+        "term": "have a quick look",
+        "speakText": "have a quick look",
+        "ipa": "/hæv ə kwɪk lʊk/",
+        "pos": "cụm động từ / collocation",
+        "meaning": "Xem qua nhanh, kiểm tra sơ bộ ngay.",
+        "nuance": "Dùng với cấu trúc nhờ vả lịch sự 'Would you be able to go have a quick look now, please?' nhằm giảm áp lực cho người nghe, ngụ ý việc kiểm tra máy chiếu chỉ mất vài phút tranh thủ lúc sinh viên đang nghỉ trưa."
+      }
+    ]
+  },
+  {
     "id": "lesson_conv_28",
     "title": "Conversation 28: Marketing Conference Attendance Update",
     "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
@@ -414,30 +669,214 @@
     "pinned": true,
     "createdAt": "2026-12-10",
     "vocab": [
-      { "id": "v1", "word": "marketing", "ipa": "/ˈmɑːr.kɪ.t̬ɪŋ/", "pos": "n", "meaning": "tiếp thị, marketing", "note": "Trọng âm rơi vào âm tiết đầu (mar-), chữ t giữa hai nguyên âm đọc thành Flap T (/t̬ɪŋ/)." },
-      { "id": "v2", "word": "conference", "ipa": "/ˈkɑːn.fɚ.əns/", "pos": "n", "meaning": "hội nghị, hội thảo", "note": "Thường đọc lướt thành 2 âm tiết (/ˈkɑːn.frəns/) trong tốc độ nói tự nhiên." },
-      { "id": "v3", "word": "attendee", "ipa": "/ˌæt.enˈdiː/", "pos": "n", "meaning": "người tham dự", "note": "Trong bài dùng số nhiều attendees (/ˌæt.enˈdiːz/), trọng âm rơi vào âm tiết cuối (-dee)." },
-      { "id": "v4", "word": "registration", "ipa": "/ˌredʒ.əˈstreɪ.ʃən/", "pos": "n", "meaning": "lượt đăng ký, sự ghi danh", "note": "Trong bài dùng số nhiều registrations (/ˌredʒ.əˈstreɪ.ʃənz/)." },
-      { "id": "v5", "word": "updated", "ipa": "/ʌpˈdeɪ.t̬ɪd/", "pos": "adj", "meaning": "được cập nhật, mới nhất", "note": "Chữ t thứ hai nằm giữa hai nguyên âm nên đọc thành Flap T (/t̬ɪd/)." },
-      { "id": "v6", "word": "monthly", "ipa": "/ˈmʌnθ.li/", "pos": "adj", "meaning": "hằng tháng", "note": "Có âm vô thanh /θ/ (th) ở cuối âm tiết đầu, nối nhẹ sang -ly." },
-      { "id": "v7", "word": "newsletter", "ipa": "/ˈnuːzˌlet̬.ɚ/", "pos": "n", "meaning": "bản tin (gửi định kỳ qua email)", "note": "Giọng Mỹ đọc news- là /nuːz/ (không đọc /njuːz/), chữ tt đọc thành Flap T." },
-      { "id": "v8", "word": "highlight", "ipa": "/ˈhaɪ.laɪt/", "pos": "v", "meaning": "tô sáng, làm nổi bật", "note": "Trọng âm rơi vào âm tiết đầu, âm cuối /t/ thường bị chặn hơi nhẹ khi nối từ." },
-      { "id": "v9", "word": "personally", "ipa": "/ˈpɝː.sən.əl.i/", "pos": "adv", "meaning": "trực tiếp, đích thân, cá nhân", "note": "Thường đọc lướt thành 3 âm tiết (/ˈpɝː.snə.li/) khi nói nhanh." }
+      {
+        "id": "v1",
+        "word": "marketing",
+        "ipa": "/ˈmɑːr.kɪ.t̬ɪŋ/",
+        "pos": "n",
+        "meaning": "tiếp thị, marketing",
+        "note": "Trọng âm rơi vào âm tiết đầu (mar-), chữ t giữa hai nguyên âm đọc thành Flap T (/t̬ɪŋ/).",
+        "usage": ""
+      },
+      {
+        "id": "v2",
+        "word": "conference",
+        "ipa": "/ˈkɑːn.fɚ.əns/",
+        "pos": "n",
+        "meaning": "hội nghị, hội thảo",
+        "note": "Thường đọc lướt thành 2 âm tiết (/ˈkɑːn.frəns/) trong tốc độ nói tự nhiên.",
+        "usage": "Dùng cho các hội nghị, hội thảo quy mô lớn có tính chuyên môn hoặc doanh nghiệp (trang trọng hơn meeting)."
+      },
+      {
+        "id": "v3",
+        "word": "attendee",
+        "ipa": "/ˌæt.enˈdiː/",
+        "pos": "n",
+        "meaning": "người tham dự",
+        "note": "Trong bài dùng số nhiều attendees (/ˌæt.enˈdiːz/), trọng âm rơi vào âm tiết cuối (-dee).",
+        "usage": "Danh từ chỉ người tham dự hội nghị, sự kiện (khác với attendant là nhân viên phục vụ)."
+      },
+      {
+        "id": "v4",
+        "word": "registration",
+        "ipa": "/ˌredʒ.əˈstreɪ.ʃən/",
+        "pos": "n",
+        "meaning": "lượt đăng ký, sự ghi danh",
+        "note": "Trong bài dùng số nhiều registrations (/ˌredʒ.əˈstreɪ.ʃənz/).",
+        "usage": ""
+      },
+      {
+        "id": "v5",
+        "word": "updated",
+        "ipa": "/ʌpˈdeɪ.t̬ɪd/",
+        "pos": "adj",
+        "meaning": "được cập nhật, mới nhất",
+        "note": "Chữ t thứ hai nằm giữa hai nguyên âm nên đọc thành Flap T (/t̬ɪd/).",
+        "usage": "Thường dùng trước danh từ như list, schedule, report để nhấn mạnh bản mới nhất đã được bổ sung số liệu."
+      },
+      {
+        "id": "v6",
+        "word": "monthly",
+        "ipa": "/ˈmʌnθ.li/",
+        "pos": "adj",
+        "meaning": "hằng tháng",
+        "note": "Có âm vô thanh /θ/ (th) ở cuối âm tiết đầu, nối nhẹ sang -ly.",
+        "usage": ""
+      },
+      {
+        "id": "v7",
+        "word": "newsletter",
+        "ipa": "/ˈnuːzˌlet̬.ɚ/",
+        "pos": "n",
+        "meaning": "bản tin (gửi định kỳ qua email)",
+        "note": "Giọng Mỹ đọc news- là /nuːz/ (không đọc /njuːz/), chữ tt đọc thành Flap T.",
+        "usage": "Bản tin nội bộ hoặc gửi khách hàng định kỳ qua email trong môi trường công sở."
+      },
+      {
+        "id": "v8",
+        "word": "highlight",
+        "ipa": "/ˈhaɪ.laɪt/",
+        "pos": "v",
+        "meaning": "tô sáng, làm nổi bật",
+        "note": "Trọng âm rơi vào âm tiết đầu, âm cuối /t/ thường bị chặn hơi nhẹ khi nối từ.",
+        "usage": "Dùng trong ngữ cảnh biên tập, truyền thông để chỉ việc đưa thông tin nổi bật lên đầu bản tin."
+      },
+      {
+        "id": "v9",
+        "word": "personally",
+        "ipa": "/ˈpɝː.sən.əl.i/",
+        "pos": "adv",
+        "meaning": "trực tiếp, đích thân, cá nhân",
+        "note": "Thường đọc lướt thành 3 âm tiết (/ˈpɝː.snə.li/) khi nói nhanh.",
+        "usage": "Nhấn mạnh việc tự tay thực hiện hoặc quan điểm cá nhân, tạo cảm giác tận tâm trong công việc."
+      }
     ],
     "phrases": [
-      { "id": "p1", "word": "sign up (for)", "speakText": "sign up for", "ipa": "/saɪn ʌp/", "pos": "phr.v", "meaning": "đăng ký tham gia", "note": "Nối âm /n/ sang /ʌp/ (/saɪ‿nʌp/); trong bài có cả dạng signed up (/saɪnd‿ʌp/)." },
-      { "id": "p2", "word": "so far", "ipa": "/soʊ fɑːr/", "pos": "prep.phr", "meaning": "tính đến thời điểm hiện tại, cho đến nay", "note": "Cụm trạng từ chỉ thời gian rất hay gặp trong hội thoại công việc TOEIC." },
-      { "id": "p3", "word": "jump on a conference call", "ipa": "/dʒʌmp ɑːn ə ˈkɑːn.fɚ.əns kɔːl/", "pos": "v.phr", "meaning": "tham gia nhanh một cuộc gọi hội nghị", "note": "Nối âm liên hoàn: jump-on-a (/dʒʌm‿pɑːn‿ə/)." },
-      { "id": "p4", "word": "in five minutes", "ipa": "/ɪn faɪv ˈmɪn.ɪts/", "pos": "prep.phr", "meaning": "trong vòng 5 phút nữa", "note": "Lưu ý âm cuối /s/ của minutes khi nghe số nhiều." },
-      { "id": "p5", "word": "right now", "ipa": "/raɪt naʊ/", "pos": "prep.phr", "meaning": "ngay bây giờ, lúc này", "note": "Âm /t/ cuối right bị chặn hơi (unreleased /t/) trước âm /n/ của now." },
-      { "id": "p6", "word": "at the end of the day", "ipa": "/æt ði end əv ðə deɪ/", "pos": "prep.phr", "meaning": "vào cuối ngày", "note": "Nối âm liên hoàn: at-the (/æt‿ðə/), end-of (/en‿dəv/)." },
-      { "id": "p7", "word": "no problem", "ipa": "/noʊ ˈprɑː.bləm/", "pos": "n.phr", "meaning": "không vấn đề gì, sẵn lòng thôi", "note": "Câu phản hồi đồng ý cực kỳ thông dụng trong giao tiếp công sở." },
-      { "id": "p8", "word": "reach out (to someone)", "speakText": "reach out to someone", "ipa": "/riːtʃ aʊt/", "pos": "phr.v", "meaning": "chủ động liên hệ, tiếp cận (ai đó)", "note": "Nối âm /tʃ/ sang /aʊt/ (/riː‿tʃaʊt/)." }
+      {
+        "id": "p1",
+        "word": "sign up (for)",
+        "speakText": "sign up for",
+        "ipa": "/saɪn ʌp/",
+        "pos": "phr.v",
+        "meaning": "đăng ký tham gia",
+        "note": "Nối âm /n/ sang /ʌp/ (/saɪ‿nʌp/); trong bài có cả dạng signed up (/saɪnd‿ʌp/).",
+        "usage": "Thân mật và tự nhiên hơn động từ trang trọng register khi nói về việc ghi danh tham gia sự kiện, hội thảo."
+      },
+      {
+        "id": "p2",
+        "word": "so far",
+        "ipa": "/soʊ fɑːr/",
+        "pos": "prep.phr",
+        "meaning": "tính đến thời điểm hiện tại, cho đến nay",
+        "note": "Cụm trạng từ chỉ thời gian rất hay gặp trong hội thoại công việc TOEIC.",
+        "usage": "Nhấn mạnh số liệu tạm tính đến thời điểm nói và vẫn còn có thể tăng thêm."
+      },
+      {
+        "id": "p3",
+        "word": "jump on a conference call",
+        "ipa": "/dʒʌmp ɑːn ə ˈkɑːn.fɚ.əns kɔːl/",
+        "pos": "v.phr",
+        "meaning": "tham gia nhanh một cuộc gọi hội nghị",
+        "note": "Nối âm liên hoàn: jump-on-a (/dʒʌm‿pɑːn‿ə/).",
+        "usage": "Động từ jump on mang sắc thái nhanh gọn, khẩn trương trong công sở Mỹ, diễn tả việc vào họp trực tuyến ngay lập tức."
+      },
+      {
+        "id": "p4",
+        "word": "in five minutes",
+        "ipa": "/ɪn faɪv ˈmɪn.ɪts/",
+        "pos": "prep.phr",
+        "meaning": "trong vòng 5 phút nữa",
+        "note": "Lưu ý âm cuối /s/ của minutes khi nghe số nhiều.",
+        "usage": "Chỉ mốc thời gian sau 5 phút nữa tính từ hiện tại."
+      },
+      {
+        "id": "p5",
+        "word": "right now",
+        "ipa": "/raɪt naʊ/",
+        "pos": "prep.phr",
+        "meaning": "ngay bây giờ, lúc này",
+        "note": "Âm /t/ cuối right bị chặn hơi (unreleased /t/) trước âm /n/ của now.",
+        "usage": "Nhấn mạnh tính tức thời tại đúng thời điểm đang nói."
+      },
+      {
+        "id": "p6",
+        "word": "at the end of the day",
+        "ipa": "/æt ði end əv ðə deɪ/",
+        "pos": "prep.phr",
+        "meaning": "vào cuối ngày",
+        "note": "Nối âm liên hoàn: at-the (/æt‿ðə/), end-of (/en‿dəv/).",
+        "usage": "Trong ngữ cảnh công việc cụ thể, cụm này chỉ mốc hết giờ làm buổi chiều (khác với nghĩa bóng 'suy cho cùng thì')."
+      },
+      {
+        "id": "p7",
+        "word": "no problem",
+        "ipa": "/noʊ ˈprɑː.bləm/",
+        "pos": "n.phr",
+        "meaning": "không vấn đề gì, sẵn lòng thôi",
+        "note": "Câu phản hồi đồng ý cực kỳ thông dụng trong giao tiếp công sở.",
+        "usage": "Cách đáp lại lời nhờ vả hoặc lời cảm ơn thân thiện, thoải mái trong giao tiếp hằng ngày."
+      },
+      {
+        "id": "p8",
+        "word": "reach out (to someone)",
+        "speakText": "reach out to someone",
+        "ipa": "/riːtʃ aʊt/",
+        "pos": "phr.v",
+        "meaning": "chủ động liên hệ, tiếp cận (ai đó)",
+        "note": "Nối âm /tʃ/ sang /aʊt/ (/riː‿tʃaʊt/).",
+        "usage": "Cách diễn đạt rất phổ biến và lịch sự trong giao tiếp chuyên nghiệp tại Mỹ thay cho contact, mang sắc thái chủ động hỗ trợ."
+      }
     ],
     "tips": [
-      { "title": "have signed up", "ipa": "/hæv saɪnd‿ʌp/", "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như "sign-dup"." },
-      { "title": "jump on a", "ipa": "/dʒʌm‿pɑːn‿ə/", "desc": "Nối âm liên hoàn từ phụ âm /p/ sang /ɑːn/ và /n/ sang /ə/." },
-      { "title": "at the end of the day", "ipa": "/æt ði en‿dəv ðə deɪ/", "desc": "Chữ "the" trước "end" đọc là /ði/, âm /d/ cuối "end" nối sang "of" giảm âm /əv/." }
+      {
+        "title": "have signed up",
+        "ipa": "/hæv saɪnd‿ʌp/",
+        "desc": "Âm /d/ cuối signed nối thẳng sang up nghe như \"sign-dup\"."
+      },
+      {
+        "title": "jump on a",
+        "ipa": "/dʒʌm‿pɑːn‿ə/",
+        "desc": "Nối âm liên hoàn từ phụ âm /p/ sang /ɑːn/ và /n/ sang /ə/."
+      },
+      {
+        "title": "at the end of the day",
+        "ipa": "/æt ði en‿dəv ðə deɪ/",
+        "desc": "Chữ \"the\" trước \"end\" đọc là /ði/, âm /d/ cuối \"end\" nối sang \"of\" giảm âm /əv/."
+      }
+    ],
+    "analysis": [
+      {
+        "term": "sign up (for)",
+        "speakText": "sign up for",
+        "ipa": "/saɪn ʌp/",
+        "pos": "cụm động từ / phrasal verb",
+        "meaning": "Đăng ký tham gia (sự kiện, khóa học, hội thảo).",
+        "nuance": "Thân mật và tự nhiên hơn động từ trang trọng 'register'. Trong văn nói nối âm /n/ sang /ʌp/ (/saɪ‿nʌp/) hoặc /d/ sang /ʌp/ ở dạng quá khứ 'signed up' (/saɪnd‿ʌp/)."
+      },
+      {
+        "term": "jump on a conference call",
+        "speakText": "jump on a conference call",
+        "ipa": "/dʒʌmp ɑːn ə ˈkɑːn.fɚ.əns kɔːl/",
+        "pos": "cụm động từ / collocation công sở",
+        "meaning": "Tham gia nhanh một cuộc gọi hội nghị trực tuyến.",
+        "nuance": "Động từ 'jump on' mang sắc thái nhanh gọn, khẩn trương trong môi trường công sở Mỹ, diễn tả việc phải vào họp ngay lập tức trong vài phút tới."
+      },
+      {
+        "term": "at the end of the day",
+        "speakText": "at the end of the day",
+        "ipa": "/æt ði end əv ðə deɪ/",
+        "pos": "cụm trạng từ chỉ thời gian",
+        "meaning": "Vào cuối ngày làm việc.",
+        "nuance": "Trong ngữ cảnh công việc cụ thể, cụm này chỉ mốc thời gian hết giờ làm buổi chiều (khác với nghĩa bóng 'suy cho cùng thì'). Nối âm liên hoàn: /æt ði en‿dəv ðə deɪ/."
+      },
+      {
+        "term": "reach out (to someone)",
+        "speakText": "reach out to someone",
+        "ipa": "/riːtʃ aʊt/",
+        "pos": "cụm động từ / phrasal verb",
+        "meaning": "Chủ động liên hệ, nhắn tin hoặc gọi điện cho ai đó.",
+        "nuance": "Cách diễn đạt rất phổ biến và lịch sự trong giao tiếp chuyên nghiệp tại Mỹ thay cho 'contact', mang sắc thái sẵn sàng hỗ trợ và kết nối."
+      }
     ]
   }
 ]
@@ -976,8 +1415,10 @@
             const pos = cells[3]?.textContent?.trim() || 'n';
             const meaning = cells[4]?.textContent?.trim() || '';
             const note = cells[5]?.textContent?.trim() || '';
+            const rawUsage = cells[6]?.textContent?.trim() || '';
+            const usage = rawUsage === '—' ? '' : rawUsage;
             if (word) {
-              const item = { id: 'imp_' + Date.now() + '_' + idx, word, ipa, pos, meaning, note };
+              const item = { id: 'imp_' + Date.now() + '_' + idx, word, ipa, pos, meaning, note, usage };
               if (word.includes(' ') || pos.includes('phr')) phrases.push(item);
               else vocab.push(item);
             }
@@ -1007,6 +1448,15 @@
         vocab,
         phrases,
         tips,
+        analysis: Array.from(doc.querySelectorAll('#study-analysis-list > div')).map(card => {
+          const term = card.querySelector('.font-bold.text-slate-900')?.textContent?.trim() || '';
+          const ipa = card.querySelector('.font-mono')?.textContent?.trim() || '';
+          const pos = card.querySelector('.bg-white')?.textContent?.trim() || '';
+          const rows = card.querySelectorAll('.pl-7');
+          const meaning = rows[0]?.textContent?.replace(/^Nghĩa:\s*/i, '').trim() || '';
+          const nuance = rows[1]?.textContent?.replace(/^Sắc thái \/ Ngữ dụng:\s*/i, '').trim() || '';
+          return term ? { term, speakText: term.replace(/\[[^\]]*\]/g, '').trim(), ipa, pos, meaning, nuance } : null;
+        }).filter(Boolean),
         rawHtml: keepRawHtml ? htmlString : null
       };
     }
@@ -1023,9 +1473,9 @@
         return;
       }
       const rows = [...(lesson.vocab || []), ...(lesson.phrases || [])].map(i =>
-        `<tr><td>${escapeHTML(i.word)}</td><td>${escapeHTML(i.ipa)}</td><td>${escapeHTML(i.pos)}</td><td>${escapeHTML(i.meaning)}</td><td>${escapeHTML(i.note)}</td></tr>`
+        `<tr><td>${escapeHTML(i.word)}</td><td>${escapeHTML(i.ipa)}</td><td>${escapeHTML(i.pos)}</td><td>${escapeHTML(i.meaning)}</td><td>${escapeHTML(i.note)}</td><td>${escapeHTML(i.usage || '')}</td></tr>`
       ).join('');
-      const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${escapeHTML(lesson.title)}</title></head><body><h1>${escapeHTML(lesson.title)}</h1><table border="1"><thead><tr><th>Từ</th><th>IPA</th><th>Loại</th><th>Nghĩa</th><th>Ghi chú</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+      const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${escapeHTML(lesson.title)}</title></head><body><h1>${escapeHTML(lesson.title)}</h1><table border="1"><thead><tr><th>Từ</th><th>IPA</th><th>Loại</th><th>Nghĩa</th><th>Ghi chú</th><th>Sắc thái / Ngữ dụng</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1110,6 +1560,40 @@
         tipsSec.classList.add('hidden');
       }
 
+      const analysisSec = document.getElementById('study-analysis-section');
+      const analysisList = document.getElementById('study-analysis-list');
+      const analysisCount = document.getElementById('study-analysis-count');
+      if (lesson.analysis && lesson.analysis.length > 0) {
+        analysisSec.classList.remove('hidden');
+        analysisCount.textContent = `${lesson.analysis.length} mục`;
+        analysisList.innerHTML = lesson.analysis.map((item, idx) => {
+          const speakVal = escapeHTML(item.speakText || item.term).replace(/'/g, "\\'");
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-50 p-4 transition space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">${idx + 1}</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(item.term)}</span>
+                  <span class="font-mono text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">${escapeHTML(item.ipa)}</span>
+                  <span class="text-xs font-medium text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHTML(item.pos)}</span>
+                </div>
+                <button type="button" onclick="speakTextDirect('${speakVal}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs font-semibold transition cursor-pointer">
+                  <span>🔊 Nghe</span>
+                </button>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 pl-7">
+                <span class="font-semibold text-slate-900">Nghĩa:</span> ${escapeHTML(item.meaning)}
+              </div>
+              <div class="text-xs sm:text-sm text-slate-600 pl-7 leading-relaxed">
+                <span class="font-semibold text-indigo-700">Sắc thái / Ngữ dụng:</span> ${escapeHTML(item.nuance)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        analysisSec.classList.add('hidden');
+      }
+
       switchView('study');
       renderStudyTable();
     }
@@ -1149,7 +1633,7 @@
       const items = getCurrentLessonItems();
       const tbody = document.getElementById('vocab-table-body');
       if (items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-sm">Chưa có từ vựng nào trong mục này.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-sm">Chưa có từ vựng nào trong mục này.</td></tr>`;
         return;
       }
 
@@ -1224,6 +1708,7 @@
             <td class="py-3.5 px-4">${getPosBadgeHTML(item.pos)}</td>
             <td class="py-3.5 px-4 text-slate-800 font-medium">${escapeHTML(item.meaning || '')}</td>
             <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-600 leading-relaxed">${studyState.dictationMode && !solved ? '...' : escapeHTML(item.note || '')}</td>
+            <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/40">${studyState.dictationMode && !solved ? '...' : (item.usage ? escapeHTML(item.usage) : '<span class="text-slate-300">—</span>')}</td>
             <td class="py-3.5 px-4 text-center">
               <button type="button" onclick="deleteWordFromLesson('${item.id}')" title="Xóa từ này" aria-label="Xóa ${escapeHTML(item.word)}"
                 class="p-2 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer inline-flex items-center justify-center">
@@ -1246,9 +1731,10 @@
       const pos = document.getElementById('new-pos').value;
       const meaning = document.getElementById('new-meaning').value.trim();
       const note = document.getElementById('new-note').value.trim();
+      const usage = document.getElementById('new-usage').value.trim();
       if (!word) return;
 
-      const item = { id: 'w_' + Date.now(), word, ipa, pos, meaning, note };
+      const item = { id: 'w_' + Date.now(), word, ipa, pos, meaning, note, usage };
       if (word.includes(' ') || pos.includes('phr')) {
         lesson.phrases = lesson.phrases || [];
         lesson.phrases.push(item);
