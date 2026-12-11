@@ -1,5 +1,227 @@
 [
   {
+    "id": "lesson_1796985643916_cq24",
+    "title": "Conversation 2: Production Manager Transition Plans",
+    "url": "https://dailydictation.com/exercises/toeic/conversation-2.1037/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1796985643916,
+    "createdAt": "2026-12-11",
+    "vocab": [
+      {
+        "id": "v1",
+        "word": "production",
+        "cambridgeSlug": "production",
+        "ipa": "/prəˈdʌk.ʃən/",
+        "pos": "n",
+        "meaning": "sự sản xuất, bộ phận sản xuất",
+        "note": "Trọng âm rơi vào âm tiết 2 (-duc-), âm đầu giảm nhẹ thành /prə/.",
+        "usage": ""
+      },
+      {
+        "id": "v2",
+        "word": "post",
+        "cambridgeSlug": "post",
+        "ipa": "/poʊst/",
+        "pos": "n",
+        "meaning": "chức vụ, vị trí công tác (thường mang tính nhiệm kỳ/điều động)",
+        "note": "Có cụm phụ âm cuối -st (/st/), đọc rõ âm /s/ và /t/ ở cuối.",
+        "usage": "Trong văn phong quản trị & nhân sự (B2), \"post\" mang sắc thái trang trọng hơn \"job\", thường chỉ vị trí quản lý hoặc nhiệm kỳ điều động tạm thời (\"The post lasts six months\")."
+      },
+      {
+        "id": "v3",
+        "word": "assuming",
+        "cambridgeSlug": "assume",
+        "ipa": "/əˈsuː.mɪŋ/",
+        "pos": "v",
+        "meaning": "cho rằng, phỏng đoán (khi chưa có xác nhận chính thức)",
+        "note": "Gấp đôi chữ s (ss), giọng Mỹ đọc /əˈsuː.mɪŋ/ (không đọc /sjuː/).",
+        "usage": "Dùng khi người nói đưa ra suy luận hợp lý dựa trên tình huống thực tế nhưng vẫn giữ sự thận trọng vì chưa có thông báo chính thức (\"I'm assuming they haven't made that decision\")."
+      },
+      {
+        "id": "v4",
+        "word": "personally",
+        "cambridgeSlug": "personally",
+        "ipa": "/ˈpɝː.sən.əl.i/",
+        "pos": "adv",
+        "meaning": "cá nhân tôi (theo quan điểm riêng của tôi)",
+        "note": "Chú ý viết đủ hai chữ l ở đuôi -ally, âm giữa đọc lướt nhanh.",
+        "usage": "Từ đệm lịch sự (\"I personally think...\") giúp làm mềm quan điểm cá nhân khi đánh giá đồng nghiệp hoặc đề xuất nhân sự trong môi trường công sở."
+      },
+      {
+        "id": "v5",
+        "word": "excel",
+        "cambridgeSlug": "excel",
+        "ipa": "/ɪkˈsel/",
+        "pos": "v",
+        "meaning": "làm xuất sắc, vượt trội (ở một lĩnh vực/vị trí nào đó)",
+        "note": "Trọng âm rơi vào âm tiết 2 (-cel), chỉ có một chữ l (khác với \"excellent\").",
+        "usage": "Động từ đắt giá trình độ B2 dùng để khen ngợi năng lực chuyên môn nổi bật (\"excel in that position / excel at managing teams\"), trang trọng hơn \"do very well\"."
+      },
+      {
+        "id": "v6",
+        "word": "situation",
+        "cambridgeSlug": "situation",
+        "ipa": "/ˌsɪtʃ.uˈeɪ.ʃən/",
+        "pos": "n",
+        "meaning": "tình huống, hoàn cảnh thực tế",
+        "note": "Âm đầu đọc là /sɪtʃ/ (chờ nặng), trọng âm chính rơi vào -a-.",
+        "usage": ""
+      },
+      {
+        "id": "v7",
+        "word": "challenge",
+        "cambridgeSlug": "challenge",
+        "ipa": "/ˈtʃæl.ɪndʒ/",
+        "pos": "n",
+        "meaning": "thử thách, nhiệm vụ đòi hỏi nỗ lực cao",
+        "note": "Gấp đôi chữ l (ll), âm cuối là /dʒ/ (giờ nặng).",
+        "usage": "Trong công việc, \"challenge\" mang sắc thái tích cực: một nhiệm vụ khó nhưng là cơ hội để chứng tỏ bản thân và thăng tiến."
+      },
+      {
+        "id": "v8",
+        "word": "progress",
+        "cambridgeSlug": "progress",
+        "ipa": "/prəˈɡres/",
+        "pos": "v",
+        "meaning": "tiến triển, diễn biến tiếp theo",
+        "note": "Trong bài là động từ nên trọng âm rơi vào âm tiết 2 (-gress); danh từ nhấn âm 1.",
+        "usage": "Cụm \"see how things progress\" là cách nói tự nhiên của người bản xứ khi muốn chờ quan sát diễn biến thực tế trước khi đưa ra kết luận."
+      },
+      {
+        "id": "v9",
+        "word": "RSVP",
+        "cambridgeSlug": "rsvp",
+        "ipa": "/ˌɑːr.es.viːˈpiː/",
+        "pos": "v",
+        "meaning": "phản hồi xác nhận tham dự (lời mời họp/sự kiện)",
+        "note": "Viết hoa toàn bộ 4 chữ cái (viết tắt tiếng Pháp: Répondez s'il vous plaît).",
+        "usage": "Thuật ngữ chuẩn mực trong thư mời công sở và sự kiện; người tổ chức dùng \"ask you to RSVP\" để yêu cầu khách mời báo trước có tham dự hay không nhằm sắp xếp hậu cần."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p1",
+        "word": "take over (as)",
+        "speakText": "take over as",
+        "ipa": "/teɪk ˈoʊ.vɚ æz/",
+        "pos": "phr.v",
+        "meaning": "tiếp quản, đảm nhận vị trí thay thế (với vai trò là...)",
+        "note": "Nối âm liên hoàn take‿over‿as; đi với \"as + chức danh\" để chỉ vai trò mới.",
+        "usage": "Cụm động từ cốt lõi trong chủ đề chuyển giao nhân sự (\"take over as production manager\"), diễn tả việc tiếp nhận quyền điều hành hoặc trách nhiệm từ người tiền nhiệm."
+      },
+      {
+        "id": "p2",
+        "word": "out on maternity leave",
+        "ipa": "/ˌaʊt ɑːn məˈtɝː.nə.t̬i liːv/",
+        "pos": "prep.phr",
+        "meaning": "đang trong thời gian nghỉ thai sản",
+        "note": "Nối âm out‿on (ou-dɑːn), lưu ý danh từ \"leave\" (nghỉ phép) không có -s.",
+        "usage": "Cách diễn đạt chuẩn xác trong nhân sự Mỹ: \"be out on + [loại nghỉ phép]\" (ví dụ: on maternity leave, on sick leave, on vacation) để báo đồng nghiệp tạm vắng mặt có lý do chính đáng."
+      },
+      {
+        "id": "p3",
+        "word": "fly out",
+        "ipa": "/flaɪ aʊt/",
+        "pos": "phr.v",
+        "meaning": "bay đi công tác / khởi hành bằng đường hàng không tới nơi khác",
+        "note": "Tiểu từ \"out\" nhấn mạnh hành động rời khỏi trụ sở hiện tại để tới chi nhánh xa.",
+        "usage": "Trong giao tiếp công sở quốc tế, \"fly out\" tự nhiên hơn \"fly\" đơn thuần khi nói về chuyến bay đi công tác sang văn phòng hoặc nhà máy ở quốc gia/thành phố khác."
+      },
+      {
+        "id": "p4",
+        "word": "at the beginning of",
+        "ipa": "/æt ðə bɪˈɡɪn.ɪŋ əv/",
+        "pos": "prep.phr",
+        "meaning": "vào đầu (tháng, năm, tuần...)",
+        "note": "Luôn đi với giới từ \"at\" (khác với \"in the beginning\" đứng độc lập đầu câu).",
+        "usage": "Cấu trúc cố định để xác định mốc thời gian mở đầu một giai đoạn (\"at the beginning of January\"), đối lập với \"at the end of...\"."
+      },
+      {
+        "id": "p5",
+        "word": "fill his position",
+        "ipa": "/fɪl hɪz pəˈzɪʃ.ən/",
+        "pos": "v.phr",
+        "meaning": "lấp chỗ trống / tìm người thay thế vị trí của anh ấy",
+        "note": "Âm /h/ của \"his\" đọc rất nhẹ khi nối sau chữ l của \"fill\".",
+        "usage": "Collocation chuẩn trong tuyển dụng & nhân sự: \"fill a position / fill a role\" mang nghĩa tìm được nhân sự phù hợp đảm nhiệm vị trí đang bỏ trống."
+      },
+      {
+        "id": "p6",
+        "word": "jump in a situation",
+        "ipa": "/dʒʌmp ɪn ə ˌsɪtʃ.uˈeɪ.ʃən/",
+        "pos": "v.phr",
+        "meaning": "nhanh chóng bắt nhịp, xông xáo tham gia xử lý một tình huống mới",
+        "note": "Nối âm liên hoàn jumping‿in‿a; bài dùng giới từ \"in\" (không phải \"into\").",
+        "usage": "Mang sắc thái khen ngợi sự nhanh nhạy, thích nghi tốt và không ngại việc mới của nhân viên khi được giao nhiệm vụ đột xuất."
+      },
+      {
+        "id": "p7",
+        "word": "make it her own",
+        "speakText": "making it her own",
+        "ipa": "/meɪk ɪt hɝ oʊn/",
+        "pos": "idiom",
+        "meaning": "làm chủ công việc / tạo dấu ấn riêng và biến nó thành thế mạnh của mình",
+        "note": "Âm /h/ trong \"her\" bị nuốt khi nối âm (ma-king-i-dər-own).",
+        "usage": "Thành ngữ tiếng Anh-Mỹ rất hay (\"make something one's own\"): diễn tả việc ai đó tiếp nhận một vai trò/dự án mới và xử lý xuất sắc theo phong cách riêng đầy tự tin."
+      },
+      {
+        "id": "p8",
+        "word": "of this size",
+        "ipa": "/əv ðɪs saɪz/",
+        "pos": "prep.phr",
+        "meaning": "có quy mô lớn như thế này",
+        "note": "Cụm bổ ngữ đứng sau danh từ (\"a project of this size\").",
+        "usage": "Cách diễn đạt súc tích, tự nhiên hơn \"a project that is this big\", thường dùng trong văn phong chuyên nghiệp để nhấn mạnh quy mô tầm cỡ của dự án."
+      },
+      {
+        "id": "p9",
+        "word": "upper management",
+        "ipa": "/ˌʌp.ɚ ˈmæn.ɪdʒ.mənt/",
+        "pos": "n.phr",
+        "meaning": "ban lãnh đạo cấp cao, cấp quản lý trên",
+        "note": "Không dùng mạo từ \"the\" phía trước khi nói chung về cấp lãnh đạo công ty.",
+        "usage": "Thuật ngữ công sở Mỹ chỉ tầng lớp giám đốc điều hành/quản lý cấp cao ra quyết định chiến lược (tương đương \"senior management\" hay \"top management\")."
+      }
+    ],
+    "tips": [
+      {
+        "title": "is going to take over as",
+        "ipa": "/ɪz ˈɡʌn.ə teɪk‿ˈoʊ.vɚ‿əz/",
+        "desc": "Going to rút gọn thành gonna (trong transcript viết thẳng là gonna), nối âm liên hoàn take‿over‿as."
+      },
+      {
+        "title": "out on maternity leave",
+        "ipa": "/ˌaʊt̬‿ɑːn məˈtɝː.nə.t̬i liːv/",
+        "desc": "Chữ t cuối out biến thành Flap T nối sang on (ou-dɑːn), hai chữ t trong maternity cũng đọc lướt nhẹ."
+      },
+      {
+        "title": "at the beginning of January",
+        "ipa": "/æt ðə bɪˈɡɪn.ɪŋ‿əv ˈdʒæn.ju.er.i/",
+        "desc": "Âm mũi /ŋ/ nối nhẹ sang of (giảm âm thành /ə/), chú ý chính tả gấp đôi chữ n trong beginning."
+      },
+      {
+        "title": "jumping in a situation",
+        "ipa": "/ˈdʒʌm.pɪŋ‿ɪn‿ə ˌsɪtʃ.uˈeɪ.ʃən/",
+        "desc": "Nối âm liên hoàn jumping‿in‿a; trong bài dùng giới từ in (thay vì into) nên cần nghe kỹ để chép đúng."
+      },
+      {
+        "title": "making it her own",
+        "ipa": "/ˈmeɪ.kɪŋ‿ɪt‿ɚ‿oʊn/",
+        "desc": "Âm /h/ của her bị nuốt hoàn toàn khi nói nhanh, tạo thành chuỗi nối âm ma-king-i-dər-own."
+      },
+      {
+        "title": "ask you to RSVP",
+        "ipa": "/æsk juː t̬ə ˌɑːr.es.viːˈpiː/",
+        "desc": "To giảm âm thành Flap T /t̬ə/ ngay trước chữ viết tắt viết hoa RSVP (đánh vần từng chữ cái)."
+      }
+    ],
+    "analysis": [],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1796979734873_c08h",
     "title": "Conversation 28: Marketing Conference Attendance Update",
     "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
