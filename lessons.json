@@ -1,5 +1,94 @@
 [
   {
+    "id": "lesson_1797234713721_5c7d",
+    "title": "Short Talk 21: Company Holiday Retreat Announcement",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-21.1085/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797234713721,
+    "createdAt": "2026-12-14",
+    "vocab": [],
+    "phrases": [],
+    "tips": [
+      {
+        "title": "excited about",
+        "ipa": "/ɪkˈsaɪ.dɪ.dəˈbaʊt/",
+        "desc": "Chữ t cuối excited biến thành Flap T nối thẳng sang nguyên âm đầu của about."
+      },
+      {
+        "title": "great way for us all",
+        "ipa": "/ɡreɪt weɪ fɚ‿rʌs‿ɔːl/",
+        "desc": "for giảm âm thành /fɚ/, nối âm /r/ sang us và âm /s/ của us nối liền sang all."
+      },
+      {
+        "title": "held in",
+        "ipa": "/hel.dɪn/",
+        "desc": "Âm cuối /d/ của held nối mượt sang nguyên âm /ɪ/ của in."
+      },
+      {
+        "title": "paid for by",
+        "ipa": "/peɪd fɚ baɪ/",
+        "desc": "Giới từ for không nhận trọng âm nên đọc lướt nhanh thành /fɚ/."
+      },
+      {
+        "title": "fill out",
+        "ipa": "/fɪl‿aʊt/",
+        "desc": "Phụ âm /l/ cuối từ fill nối thẳng sang nguyên âm đôi /aʊ/ của out."
+      },
+      {
+        "title": "conclusion of the",
+        "ipa": "/kənˈkluː.ʒə.nəv ðə/",
+        "desc": "Âm /n/ cuối conclusion nối sang of đọc giảm âm /əv/."
+      }
+    ],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Tính từ cảm xúc đuôi -ED + Giới từ \"About\"",
+        "title": "Diễn tả cảm xúc hào hứng của con người về sự kiện",
+        "formula": "S + be + excited about + N / V-ing",
+        "example": "\"I know that we are all very excited about the company holiday next month.\"",
+        "speakText": "I know that we are all very excited about the company holiday next month.",
+        "explanation": "Dùng đuôi -ed (excited) để chỉ cảm xúc của con người (we), phân biệt với đuôi -ing (exciting) dùng để mô tả tính chất của sự vật/sự việc."
+      },
+      {
+        "badge": "2. Câu bị động thì Tương lai đơn",
+        "title": "Thông báo địa điểm tổ chức và bên chi trả ngân sách",
+        "formula": "S + will be + V3/ed (+ in/at/by...)",
+        "example": "\"The event this year will be held in Salt Lake City, Utah, and all flights, food, and activities will be paid for by corporate.\"",
+        "speakText": "The event this year will be held in Salt Lake City, Utah, and all flights, food, and activities will be paid for by corporate.",
+        "explanation": "Cực kỳ phổ biến trong các thông báo sự kiện TOEIC. Lưu ý cụm động từ pay for khi chuyển sang bị động vẫn phải giữ lại giới từ for trước by (will be paid for by)."
+      },
+      {
+        "badge": "3. Bị động diễn tả nghĩa vụ / tự nguyện",
+        "title": "Cấu trúc \"Be (not) required + to V-inf\"",
+        "formula": "S + be (not) + required + to V-inf",
+        "example": "\"Of course, you are not required to attend the retreat, but it is a great time.\"",
+        "speakText": "Of course, you are not required to attend the retreat, but it is a great time.",
+        "explanation": "Sau be required luôn là to V-inf. Trong đề thi TOEIC Part 5 hay bẫy bằng dạng V-ing (attending) hoặc động từ nguyên thể không to."
+      },
+      {
+        "badge": "4. Động từ \"Recommend\" + V-ing",
+        "title": "Đưa ra lời khuyên chung không kèm tân ngữ",
+        "formula": "recommend + V-ing / recommend + (that) + S + V-inf",
+        "example": "\"I can personally recommend going.\"",
+        "speakText": "I can personally recommend going.",
+        "explanation": "Khi không có tân ngữ chỉ người phía sau, recommend cộng trực tiếp với danh động từ V-ing (tuyệt đối không dùng recommend to go)."
+      },
+      {
+        "badge": "5. Mệnh đề quan hệ không xác định với \"Which\"",
+        "title": "Bổ sung thông tin cho danh từ đã xác định sau dấu phẩy",
+        "formula": "..., which + S + V (bổ sung thông tin cho danh từ đứng trước)",
+        "example": "\"To attend, you just need to fill out the registration form, which I will email out to everyone at the conclusion of the meeting.\"",
+        "speakText": "To attend, you just need to fill out the registration form, which I will email out to everyone at the conclusion of the meeting.",
+        "explanation": "Which thay thế cho the registration form và đóng vai trò làm tân ngữ cho động từ email out (nên không lặp lại it ở cuối). Không bao giờ được dùng that trong mệnh đề quan hệ có dấu phẩy."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797212938564_sjg1",
     "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
@@ -266,7 +355,7 @@
     "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
     "category": "TOEIC Listening",
     "level": "B1",
-    "status": "done",
+    "status": "in_progress",
     "pinned": false,
     "addedAt": 1797212236291,
     "createdAt": "2026-12-14",
@@ -495,7 +584,7 @@
     "url": "https://dailydictation.com/exercises/toeic/conversation-2.1037/listen-and-type",
     "category": "TOEIC Listening",
     "level": "B1",
-    "status": "done",
+    "status": "in_progress",
     "pinned": false,
     "addedAt": 1796985643916,
     "createdAt": "2026-12-11",
@@ -717,7 +806,7 @@
     "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
     "category": "TOEIC Listening",
     "level": "B1",
-    "status": "done",
+    "status": "in_progress",
     "pinned": false,
     "addedAt": 1796979734873,
     "createdAt": "2026-12-11",
@@ -931,7 +1020,7 @@
     "url": "https://dailydictation.com/exercises/toeic/conversation-29.1083/listen-and-type",
     "category": "TOEIC Listening",
     "level": "B1",
-    "status": "done",
+    "status": "in_progress",
     "pinned": false,
     "createdAt": "2026-12-11",
     "vocab": [
