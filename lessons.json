@@ -1,5 +1,174 @@
 [
   {
+    "id": "lesson_1797238495492_gg1j",
+    "title": "Short Talk 18: Managing University Application Stress",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797238495493,
+    "createdAt": "2026-12-14",
+    "vocab": [],
+    "phrases": [],
+    "tips": [
+      {
+        "title": "talk to you about",
+        "ipa": "/tɔːk tə juː əˈbaʊt/",
+        "desc": "to giảm âm thành /tə/, còn you nối âm bán nguyên âm /w/ sang about (nghe như you-wə-bout)."
+      },
+      {
+        "title": "contribute to your stress",
+        "ipa": "/kənˈtrɪb.juːt tə jɚ stres/",
+        "desc": "Âm /t/ cuối contribute gộp vào /t/ của to (Gemination), còn your giảm âm nhanh thành /jɚ/."
+      },
+      {
+        "title": "overall feel of the",
+        "ipa": "/ˌoʊ.vɚˈrɔːl fiː.ləv ðə/",
+        "desc": "Âm /r/ cuối over nối sang all, và âm /l/ cuối feel nối sang of tạo thành /fiː.ləv/."
+      },
+      {
+        "title": "help you with your",
+        "ipa": "/help juː wɪθ jɚ/",
+        "desc": "Cụm từ chức năng you with your đọc lướt nhanh, giảm trọng âm để làm nổi bật danh từ chính application process."
+      },
+      {
+        "title": "don't procrastinate your",
+        "ipa": "/doʊnt prəˈkræs.tə.neɪ.tʃɚ/",
+        "desc": "Âm /t/ cuối don't chặn hơi (Stop T), còn âm /t/ cuối procrastinate đồng hóa nhẹ với your thành /tʃɚ/."
+      },
+      {
+        "title": "quality of your entry",
+        "ipa": "/ˈkwɑː.lə.t̬i.əv jɚ ˈen.tri/",
+        "desc": "Chữ t trong quality biến thành Flap T (/t̬/) và nối bán nguyên âm /j/ sang of."
+      }
+    ],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Giới từ + V-ing & Mệnh đề rút gọn \"While\"",
+        "title": "Danh động từ sau giới từ & liên từ thời gian",
+        "formula": "about + V-ing  |  while + V-ing (cùng chủ ngữ)",
+        "example": "\"...I am here to talk to you about dealing with stress while applying for university.\"",
+        "speakText": "I am here to talk to you about dealing with stress while applying for university.",
+        "explanation": "Bẫy TOEIC: Sau giới từ (about) luôn dùng V-ing; sau while nếu lược bỏ chủ ngữ thì động từ cũng phải chia dạng V-ing (không dùng while apply)."
+      },
+      {
+        "badge": "2. Mệnh đề quan hệ xác định với \"That\"",
+        "title": "Làm chủ ngữ cho động từ khuyết thiếu",
+        "formula": "N (số nhiều) + that + modal verb (can / will) + V-inf",
+        "example": "\"...there are many factors that can contribute to your stress... I will give you strategies that will help you...\"",
+        "speakText": "I know there are many factors that can contribute to your stress. This afternoon, I will give you strategies that will help you with your application process.",
+        "explanation": "Bẫy TOEIC: Đại từ quan hệ that đóng vai trò chủ ngữ nên không được lược bỏ; động từ contribute luôn đi kèm giới từ to + N/V-ing."
+      },
+      {
+        "badge": "3. Cấu trúc song song (Parallelism) sau \"Including\"",
+        "title": "Liệt kê đồng dạng các cụm danh từ",
+        "formula": "..., including + Noun Phrase 1, Noun Phrase 2, and Noun Phrase 3",
+        "example": "\"..., including tuition costs, distance from your home, and the overall feel of the campus.\"",
+        "speakText": "There are many factors that can contribute to your stress, including tuition costs, distance from your home, and the overall feel of the campus.",
+        "explanation": "Bẫy TOEIC: Sau giới từ including (bao gồm), tất cả thành phần liệt kê phải đồng nhất từ loại (cùng là cụm danh từ), không trộn lẫn mệnh đề có động từ chia thì."
+      },
+      {
+        "badge": "4. Mệnh lệnh phủ định & Liên từ \"As\" chỉ nguyên nhân",
+        "title": "Cảnh báo hệ quả với động từ song song sau \"Will\"",
+        "formula": "Don't + V-inf + O, as + S + will + V1 + and + V2",
+        "example": "\"Don't procrastinate your applications, as this will enhance your stress and affect the quality of your entry.\"",
+        "speakText": "Don't procrastinate your applications, as this will enhance your stress and affect the quality of your entry.",
+        "explanation": "Bẫy TOEIC: Phân biệt động từ affect (ảnh hưởng đến) với danh từ effect (tác động); sau will cả hai động từ enhance và affect đều nguyên thể."
+      },
+      {
+        "badge": "5. Trạng từ tổng kết đầu câu \"Overall,\" & Cụm danh từ ghép",
+        "title": "Nhấn mạnh lời khuyên cốt lõi trong bài thuyết trình",
+        "formula": "Overall, + Possessive Adj + Superlative Adj + N + to sb + is + Compound Noun",
+        "example": "\"Overall, my biggest recommendation to you is time management.\"",
+        "speakText": "Overall, my biggest recommendation to you is time management.",
+        "explanation": "Bẫy TOEIC: Trạng từ Overall đứng đầu câu và ngăn cách bằng dấu phẩy mang nghĩa \"Nhìn chung / Tóm lại\"; danh từ recommendation đi với giới từ to (lời khuyên dành cho ai)."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Chủ đề bài nói",
+        "question": "1. What is the main topic of the speaker’s talk?",
+        "options": [
+          "(A) How to apply for university scholarships",
+          "(B) How to manage stress during the university application process",
+          "(C) How to reduce tuition costs at private universities",
+          "(D) How to choose a suitable dormitory on campus"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án đúng: (B)</strong> — Ngay đầu bài, diễn giả Marcella Spokes giới thiệu mục đích buổi nói chuyện: \"I am here to talk to you about dealing with stress while applying for university.\""
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết được đề cập",
+        "question": "2. Which of the following is NOT mentioned as a factor causing stress?",
+        "options": [
+          "(A) Tuition expenses",
+          "(B) Distance from home",
+          "(C) The general atmosphere of the campus",
+          "(D) Standardized test scores"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án đúng: (D)</strong> — Bài nói liệt kê 3 yếu tố gây căng thẳng gồm: <em>tuition costs</em> (học phí), <em>distance from your home</em> (khoảng cách từ nhà) và <em>the overall feel of the campus</em> (cảm giác tổng thể của khuôn viên trường)."
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Lời khuyên của diễn giả",
+        "question": "3. What is the speaker’s primary recommendation to the listeners?",
+        "options": [
+          "(A) Apply to only one university at a time",
+          "(B) Visit every campus before submitting an entry",
+          "(C) Manage their time effectively and avoid procrastinating",
+          "(D) Ask family members to complete the forms"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án đúng: (C)</strong> — Diễn giả nhấn mạnh lời khuyên lớn nhất là quản lý thời gian và không trì hoãn: \"Overall, my biggest recommendation to you is time management. Don't procrastinate your applications...\""
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Ngữ pháp (Giới từ + V-ing)",
+        "question": "4. The workshop focuses on practical strategies for _______ with tight deadlines in the workplace.",
+        "options": [
+          "(A) deal",
+          "(B) dealt",
+          "(C) dealing",
+          "(D) to deal"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án đúng: (C) dealing</strong> — Sau giới từ <strong>for</strong>, động từ bắt buộc chia ở dạng danh động từ (<strong>V-ing</strong>): <em>for dealing with</em>."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh",
+        "question": "5. Several external _______, including rising transportation expenses, contributed to the budget increase.",
+        "options": [
+          "(A) factors",
+          "(B) entries",
+          "(C) campuses",
+          "(D) tuitions"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án đúng: (A) factors</strong> — Dựa vào ngữ cảnh \"nhiều yếu tố bên ngoài... đã góp phần làm tăng ngân sách\", <strong>factors</strong> (các yếu tố) là lựa chọn chính xác nhất."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ loại (Word Form)",
+        "question": "6. Based on the committee’s _______, the company decided to adopt a new scheduling software.",
+        "options": [
+          "(A) recommend",
+          "(B) recommended",
+          "(C) recommending",
+          "(D) recommendation"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án đúng: (D) recommendation</strong> — Sau dạng sở hữu cách <em>the committee’s</em> cần một danh từ: <strong>recommendation</strong> (lời đề xuất/khuyến nghị)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1796985643916_cq24",
     "title": "Conversation 2: Production Manager Transition Plans",
     "url": "https://dailydictation.com/exercises/toeic/conversation-2.1037/listen-and-type",
