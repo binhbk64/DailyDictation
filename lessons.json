@@ -1,5 +1,346 @@
 [
   {
+    "id": "lesson_1797238561825_r2nr",
+    "title": "Short Talk 21: Company Holiday Retreat Announcement",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-21.1085/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797238561825,
+    "createdAt": "2026-12-14",
+    "vocab": [
+      {
+        "id": "imp_w1_0",
+        "word": "excited",
+        "speakText": "excited",
+        "ipa": "/ɪkˈsaɪ.t̬ɪd/",
+        "pos": "adj",
+        "meaning": "hào hứng, phấn khởi",
+        "note": "Trọng âm rơi vào âm tiết 2 (-CI-); chữ t ở giữa đọc thành Flap T /t̬/.",
+        "usage": "Diễn tả tâm trạng háo hức mong chờ của tập thể nhân viên trước một sự kiện hoặc chuyến đi sắp tới.",
+        "cambridgeSlug": "excited"
+      },
+      {
+        "id": "imp_w2_1",
+        "word": "holiday",
+        "speakText": "holiday",
+        "ipa": "/ˈhɑː.lə.deɪ/",
+        "pos": "n",
+        "meaning": "kỳ nghỉ, ngày lễ",
+        "note": "Trọng âm âm tiết đầu (HOL-i-day); âm /ɑː/ mở rộng miệng trong tiếng Anh-Mỹ.",
+        "usage": "Trong ngữ cảnh công ty (\"company holiday\"), từ này chỉ kỳ nghỉ chung hoặc chuyến du lịch nghỉ dưỡng do doanh nghiệp tổ chức.",
+        "cambridgeSlug": "holiday"
+      },
+      {
+        "id": "imp_w3_2",
+        "word": "relax",
+        "speakText": "relax",
+        "ipa": "/rɪˈlæks/",
+        "pos": "v",
+        "meaning": "thư giãn, nghỉ ngơi",
+        "note": "Trọng âm rơi vào âm tiết 2 (-LAX); âm /æ/ mở rộng kết thúc bằng cụm phụ âm /ks/.",
+        "usage": "Động từ phổ biến chỉ việc giải tỏa căng thẳng sau thời gian làm việc vất vả.",
+        "cambridgeSlug": "relax"
+      },
+      {
+        "id": "imp_w4_3",
+        "word": "exercises",
+        "speakText": "exercises",
+        "ipa": "/ˈek.sɚ.saɪ.zɪz/",
+        "pos": "n",
+        "meaning": "các hoạt động, bài tập rèn luyện",
+        "note": "4 âm tiết, trọng âm âm tiết đầu; chữ s giữa đọc hữu thanh /z/.",
+        "usage": "Trong môi trường nhân sự (\"team-building exercises\"), từ này không mang nghĩa thể dục mà chỉ các trò chơi/hoạt động gắn kết nhóm.",
+        "cambridgeSlug": "exercise"
+      },
+      {
+        "id": "imp_w5_4",
+        "word": "activities",
+        "speakText": "activities",
+        "ipa": "/ækˈtɪv.ə.t̬iz/",
+        "pos": "n",
+        "meaning": "các hoạt động, sinh hoạt",
+        "note": "4 âm tiết, trọng âm âm tiết 2 (-TIV-); chữ t cuối biến thành Flap T /t̬/.",
+        "usage": "Danh từ bao quát mọi chương trình vui chơi, tham quan hoặc sự kiện trong lịch trình chuyến đi.",
+        "cambridgeSlug": "activity"
+      },
+      {
+        "id": "imp_w6_5",
+        "word": "corporate",
+        "speakText": "corporate",
+        "ipa": "/ˈkɔːr.pɚ.ət/",
+        "pos": "n / adj",
+        "meaning": "trụ sở chính, cấp tập đoàn / công ty",
+        "note": "Giọng Mỹ thường nuốt âm giữa thành 2–3 âm tiết nhẹ (CORP-rit), trọng âm ở âm đầu.",
+        "usage": "Trong tiếng Anh thương mại Mỹ, \"corporate\" dùng như danh từ không mạo từ (\"paid for by corporate\") để chỉ ban lãnh đạo hoặc trụ sở tổng công ty.",
+        "cambridgeSlug": "corporate"
+      },
+      {
+        "id": "imp_w7_6",
+        "word": "required",
+        "speakText": "required",
+        "ipa": "/rɪˈkwaɪrd/",
+        "pos": "adj / v",
+        "meaning": "bắt buộc, được yêu cầu",
+        "note": "Trọng âm rơi vào âm tiết 2 (-QUIRED); chú ý âm /r/ kép và âm cuối /d/.",
+        "usage": "Từ khóa cực kỳ hay gặp trong TOEIC để phân biệt hoạt động bắt buộc (\"required\") và tự nguyện (\"optional / not required\").",
+        "cambridgeSlug": "required"
+      },
+      {
+        "id": "imp_w8_7",
+        "word": "attend",
+        "speakText": "attend",
+        "ipa": "/əˈtend/",
+        "pos": "v",
+        "meaning": "tham dự, có mặt",
+        "note": "Trọng âm rơi vào âm tiết 2 (-TEND); âm đầu giảm nhẹ thành /ə/.",
+        "usage": "Ngoại động từ trang trọng đi trực tiếp với tân ngữ sự kiện (attend the retreat / meeting) mà không cần giới từ \"to\" hay \"at\".",
+        "cambridgeSlug": "attend"
+      },
+      {
+        "id": "imp_w9_8",
+        "word": "retreat",
+        "speakText": "retreat",
+        "ipa": "/rɪˈtriːt/",
+        "pos": "n",
+        "meaning": "kỳ nghỉ dưỡng, chuyến dã ngoại tập thể",
+        "note": "Trọng âm rơi vào âm tiết 2 (-TREAT) với nguyên âm dài /iː/.",
+        "usage": "Thuật ngữ công sở chuẩn chỉ chuyến đi nghỉ kết hợp gắn kết nội bộ hoặc hoạch định chiến lược xa văn phòng (\"company retreat\").",
+        "cambridgeSlug": "retreat"
+      },
+      {
+        "id": "imp_w10_9",
+        "word": "personally",
+        "speakText": "personally",
+        "ipa": "/ˈpɝː.sən.əl.i/",
+        "pos": "adv",
+        "meaning": "đích thân, về phía cá nhân tôi",
+        "note": "Trọng âm âm tiết đầu (PER-son-al-ly); âm /ɝː/ uốn lưỡi đặc trưng giọng Mỹ.",
+        "usage": "Dùng để nhấn mạnh trải nghiệm thực tế và sự bảo chứng chân thành của người nói (\"I can personally recommend...\").",
+        "cambridgeSlug": "personally"
+      },
+      {
+        "id": "imp_w11_10",
+        "word": "conclusion",
+        "speakText": "conclusion",
+        "ipa": "/kənˈkluː.ʒən/",
+        "pos": "n",
+        "meaning": "sự kết thúc, phần bế mạc",
+        "note": "Trọng âm rơi vào âm tiết 2 (-CLU-); đuôi -sion đọc hữu thanh là /ʒən/.",
+        "usage": "Danh từ trang trọng chỉ thời điểm kết thúc một cuộc họp hoặc sự kiện (\"at the conclusion of the meeting\").",
+        "cambridgeSlug": "conclusion"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "imp_p1_11",
+        "word": "be excited about",
+        "speakText": "be excited about",
+        "ipa": "/bi ɪkˈsaɪ.t̬ɪ.dəˈbaʊt/",
+        "pos": "adj.phr",
+        "meaning": "hào hứng, phấn khởi về điều gì",
+        "note": "Chữ t trong \"excited\" đọc thành Flap T và âm /d/ nối thẳng sang \"about\".",
+        "usage": "Cấu trúc tự nhiên nhất để bày tỏ sự mong đợi tích cực về một kế hoạch hoặc sự kiện sắp diễn ra."
+      },
+      {
+        "id": "imp_p2_12",
+        "word": "team-building exercises",
+        "speakText": "team-building exercises",
+        "ipa": "/ˈtiːm ˌbɪl.dɪŋ ˈek.sɚ.saɪ.zɪz/",
+        "pos": "n.phr",
+        "meaning": "các hoạt động gắn kết đội nhóm",
+        "note": "Trọng âm chính rơi vào \"TEAM\" và \"EX-\"; đọc liền mạch như một cụm danh từ.",
+        "usage": "Thuật ngữ nhân sự (HR) quen thuộc chỉ các trò chơi, thử thách tập thể giúp tăng tinh thần đoàn kết."
+      },
+      {
+        "id": "imp_p3_13",
+        "word": "be held in",
+        "speakText": "be held in",
+        "ipa": "/bi hel.dɪn/",
+        "pos": "v.phr",
+        "meaning": "được tổ chức tại (địa điểm)",
+        "note": "Âm cuối /d/ của \"held\" nối mượt sang nguyên âm /ɪ/ của \"in\".",
+        "usage": "Cụm bị động chuẩn mực dùng trong thông báo để nêu địa điểm (thành phố, quốc gia, tòa nhà) diễn ra sự kiện."
+      },
+      {
+        "id": "imp_p4_14",
+        "word": "be paid for by",
+        "speakText": "be paid for by",
+        "ipa": "/bi peɪd fɚ baɪ/",
+        "pos": "v.phr",
+        "meaning": "được chi trả bởi (ai / đơn vị nào)",
+        "note": "Giới từ \"for\" giảm âm thành /fɚ/ giữa hai từ mang trọng âm \"paid\" và \"by\".",
+        "usage": "Nhấn mạnh toàn bộ chi phí được công ty hoặc nhà tài trợ đài thọ hoàn toàn."
+      },
+      {
+        "id": "imp_p5_15",
+        "word": "be required to attend",
+        "speakText": "be required to attend",
+        "ipa": "/bi rɪˈkwaɪrd tu əˈtend/",
+        "pos": "v.phr",
+        "meaning": "được yêu cầu / bắt buộc tham dự",
+        "note": "\"to\" nối mượt sang \"attend\"; khi phủ định (\"not required to\") mang nghĩa không bắt buộc.",
+        "usage": ""
+      },
+      {
+        "id": "imp_p6_16",
+        "word": "fill out the registration form",
+        "speakText": "fill out the registration form",
+        "ipa": "/fɪl‿aʊt ðə ˌredʒ.əˈstreɪ.ʃən fɔːrm/",
+        "pos": "v.phr",
+        "meaning": "điền vào mẫu đơn đăng ký",
+        "note": "Âm /l/ cuối \"fill\" nối thẳng sang \"out\" (/fɪl‿aʊt/); \"registration\" nhấn âm 3.",
+        "usage": "Collocation hành chính thiết yếu trong tiếng Anh-Mỹ (\"fill out\" = điền đầy đủ thông tin vào biểu mẫu)."
+      },
+      {
+        "id": "imp_p7_17",
+        "word": "email out to everyone",
+        "speakText": "email out to everyone",
+        "ipa": "/ˈiː.meɪl‿aʊt tə ˈev.ri.wʌn/",
+        "pos": "v.phr",
+        "meaning": "gửi email hàng loạt tới mọi người",
+        "note": "Âm /l/ nối sang \"out\"; \"to\" giảm âm thành /tə/.",
+        "usage": "Tiểu từ \"out\" nhấn mạnh hành động phân phát thông tin hoặc tài liệu từ một đầu mối tới toàn bộ tập thể."
+      },
+      {
+        "id": "imp_p8_18",
+        "word": "at the conclusion of the meeting",
+        "speakText": "at the conclusion of the meeting",
+        "ipa": "/æt ðə kənˈkluː.ʒən əv ðə ˈmiː.t̬ɪŋ/",
+        "pos": "prep.phr",
+        "meaning": "vào lúc kết thúc cuộc họp",
+        "note": "\"of\" giảm âm nhẹ thành /əv/; chữ t trong \"meeting\" đọc thành Flap T.",
+        "usage": "Cách nói trang trọng thay cho \"at the end of the meeting\", rất hay gặp trong phần thông báo công sở TOEIC."
+      }
+    ],
+    "tips": [],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Câu bị động Tương lai đơn & Hiện tại đơn",
+        "title": "Thông báo tổ chức, chi trả & quy định tham gia",
+        "formula": "will be + V3/ed  |  be (not) required to + V-inf",
+        "example": "\"The event will be held in Salt Lake City... and all flights will be paid for by corporate. You are not required to attend...\"",
+        "speakText": "The event this year will be held in Salt Lake City, Utah, and all flights, food, and activities will be paid for by corporate. Of course, you are not required to attend the retreat.",
+        "explanation": "Cụm động từ pay for khi chuyển sang bị động phải giữ nguyên giới từ for trước by; sau be required luôn là to V-inf (không dùng V-ing)."
+      },
+      {
+        "badge": "2. Recommend + V-ing vs. Mệnh đề That",
+        "title": "Cấu trúc đưa ra lời khuyên chuẩn mực",
+        "formula": "recommend + V-ing  |  recommend + (that) + S + (should) + V-inf",
+        "example": "\"I can personally recommend going.\"",
+        "speakText": "I can personally recommend going.",
+        "explanation": "Không bao giờ dùng recommend to V. Nếu không có chủ ngữ mới theo sau thì cộng trực tiếp V-ing; nếu có chủ ngữ mới thì dùng giả định cách (should) + V nguyên thể."
+      },
+      {
+        "badge": "3. To-infinitive chỉ mục đích đầu câu",
+        "title": "Mở đầu hướng dẫn bằng cụm chỉ mục đích",
+        "formula": "(In order) To + V-inf, S + V...",
+        "example": "\"To attend, you just need to fill out the registration form...\"",
+        "speakText": "To attend, you just need to fill out the registration form.",
+        "explanation": "Đứng đầu câu trước dấu phẩy để chỉ mục đích (\"Để tham dự...\") phải dùng To + V-inf, phân biệt với For + N hoặc V-ing làm chủ ngữ."
+      },
+      {
+        "badge": "4. Mệnh đề quan hệ với \"Which\"",
+        "title": "Bổ sung thông tin cho cụm danh từ đứng trước",
+        "formula": "N (vật/sự việc) + which + S + V",
+        "example": "\"...fill out the registration form which I will email out to everyone...\"",
+        "speakText": "To attend, you just need to fill out the registration form which I will email out to everyone at the conclusion of the meeting.",
+        "explanation": "Which thay thế cho the registration form và làm tân ngữ cho email out (không thêm đại từ it ở sau; không dùng what sau danh từ)."
+      },
+      {
+        "badge": "5. Cụm giới từ trang trọng chỉ thời điểm kết thúc",
+        "title": "Diễn đạt \"vào lúc kết thúc...\" trong văn phong công sở",
+        "formula": "at the conclusion of + N (sự kiện / cuộc họp)  =  at the end of + N",
+        "example": "\"...which I will email out to everyone at the conclusion of the meeting.\"",
+        "speakText": "at the conclusion of the meeting",
+        "explanation": "Phân biệt at the conclusion of... (vào lúc kết thúc — chỉ thời điểm) với in conclusion (tóm lại — trạng từ liên kết đầu câu kết luận bài viết/bài phát biểu)."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Chủ đề bài nói",
+        "question": "1. What is the speaker mainly announcing?",
+        "options": [
+          "(A) A new branch opening in Salt Lake City",
+          "(B) An upcoming company holiday retreat",
+          "(C) A change in employee travel reimbursement rules",
+          "(D) A mandatory training workshop for new hires"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Ngay câu mở đầu, người nói đề cập đến kỳ nghỉ dưỡng sắp tới của công ty (\"the company holiday next month\") với các hoạt động thư giãn và gắn kết nhóm."
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết cụ thể",
+        "question": "2. What is mentioned about the expenses for the trip?",
+        "options": [
+          "(A) Employees must pay for their own meals.",
+          "(B) Only flight tickets will be covered by the company.",
+          "(C) Corporate will pay for flights, food, and activities.",
+          "(D) Employees will receive a partial travel discount."
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Bài nói nêu rõ: \"all flights, food, and activities will be paid for by corporate\" (tất cả vé máy bay, ăn uống và hoạt động đều do công ty chi trả)."
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Hành động tiếp theo",
+        "question": "3. How can employees sign up for the event?",
+        "options": [
+          "(A) By calling the human resources department",
+          "(B) By completing an emailed registration form",
+          "(C) By signing a sheet before leaving the room",
+          "(D) By booking their own flights online"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Người nói hướng dẫn: \"To attend, you just need to fill out the registration form which I will email out to everyone at the conclusion of the meeting.\""
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Ngữ pháp (Recommend + V-ing)",
+        "question": "4. Having attended last year’s conference, Ms. Lee strongly recommends _______ early to secure a spot.",
+        "options": [
+          "(A) register",
+          "(B) to register",
+          "(C) registering",
+          "(D) registered"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) registering — Động từ recommend khi không có tân ngữ/chủ ngữ mới theo sau thì cộng trực tiếp với danh động từ V-ing (không dùng to V)."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh",
+        "question": "5. Attendance at the weekend retreat is optional, so staff members are not _______ to participate.",
+        "options": [
+          "(A) required",
+          "(B) concluded",
+          "(C) relaxed",
+          "(D) held"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) required — Dựa vào ngữ cảnh \"việc tham dự là tự chọn (optional), nên nhân viên không bắt buộc phải tham gia\", cấu trúc be not required to V là chính xác nhất."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ loại (Word Form)",
+        "question": "6. Please submit your completed _______ form to the coordinator by Friday afternoon.",
+        "options": [
+          "(A) register",
+          "(B) registered",
+          "(C) registering",
+          "(D) registration"
+        ],
+        "correctIndex": 3,
+        "explanation": "Đáp án đúng: (D) registration — Danh từ registration đứng trước danh từ form tạo thành cụm danh từ ghép chuẩn mực: registration form (mẫu đơn đăng ký)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797238544094_y4op",
     "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
