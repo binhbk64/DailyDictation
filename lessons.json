@@ -1,5 +1,174 @@
 [
   {
+    "id": "lesson_1797237888162_acal",
+    "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797237888162,
+    "createdAt": "2026-12-14",
+    "vocab": [],
+    "phrases": [],
+    "tips": [
+      {
+        "title": "remind you",
+        "ipa": "/rɪˈmaɪn.dʒuː/",
+        "desc": "Âm cuối /d/ của remind đồng hóa với âm /j/ của you tạo thành âm /dʒ/ (nghe như re-mine-joo)."
+      },
+      {
+        "title": "September 19th",
+        "ipa": "/sepˈtem.bɚ ˌnaɪnˈtiːnθ/",
+        "desc": "Chú ý trọng âm rơi vào âm tiết thứ 2 của 19th (-TEENth) kèm âm gió /θ/ ở cuối để phân biệt với 90th."
+      },
+      {
+        "title": "shut down",
+        "ipa": "/ʃʌt daʊn/",
+        "desc": "Âm /t/ cuối shut bị chặn hơi (Stop T) và nối thẳng sang âm /d/ của down, không bật hơi tách rời."
+      },
+      {
+        "title": "from 7 am to 10 am",
+        "ipa": "/frəm ˈsev.ə.neɪˈem tə ˈte.neɪˈem/",
+        "desc": "Âm cuối /n/ của seven và ten nối trực tiếp sang a.m. (nghe như se-və-nay-em và te-nay-em), còn to giảm thành /tə/."
+      },
+      {
+        "title": "located to the south of",
+        "ipa": "/ˈloʊ.keɪ.t̬ɪd tə ðə saʊ.θəv/",
+        "desc": "Chữ t trong located đọc thành Flap T (/t̬/), còn âm gió /θ/ cuối south nối mượt sang of (/saʊ.θəv/)."
+      },
+      {
+        "title": "within walking distance",
+        "ipa": "/wɪˈðɪn ˈwɑː.kɪŋ ˈdɪs.təns/",
+        "desc": "Trọng âm within rơi vào âm tiết 2 (-THIN); cụm walking distance đọc liền mạch với trọng âm chính ở WALK- và DIS-."
+      }
+    ],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Thì Tương lai tiếp diễn (Future Continuous)",
+        "title": "Thông báo sự kiện chắc chắn diễn ra theo lịch trình",
+        "formula": "S + will be + V-ing + on + Month + Ordinal Date",
+        "example": "\"The City of Chicago would like to remind you that the annual marathon race will be taking place on September 19th.\"",
+        "speakText": "The City of Chicago would like to remind you that the annual marathon race will be taking place on September 19th.",
+        "explanation": "Bẫy TOEIC: Cụm động từ take place (diễn ra) là nội động từ nên không bao giờ chia bị động (không dùng will be taken place); giới từ đi với ngày cụ thể luôn là on."
+      },
+      {
+        "badge": "2. Câu bị động Tương lai đơn & Hiện tại phân từ",
+        "title": "Thông báo phong tỏa tuyến đường quanh tòa nhà",
+        "formula": "N + surrounding + O + will be + V3/ed (shut down)",
+        "example": "\"Park, Range, and Smith roads surrounding this apartment building will be shut down for vehicle use from 7 am to 10 am.\"",
+        "speakText": "Park, Range, and Smith roads surrounding this apartment building will be shut down for vehicle use from 7 am to 10 am.",
+        "explanation": "Bẫy TOEIC: surrounding là rút gọn mệnh đề quan hệ chủ động (which surround...), còn shut có 3 cột giống nhau (shut - shut - shut)."
+      },
+      {
+        "badge": "3. Mệnh đề quan hệ không xác định với \"Which\"",
+        "title": "Bổ sung vị trí địa lý cho tên đường xác định",
+        "formula": "Proper Noun, which is located to the + direction + of + N, V...",
+        "example": "\"Penn Avenue, which is located to the south of the apartment complex will still be open...\"",
+        "speakText": "Penn Avenue, which is located to the south of the apartment complex will still be open, and have free parking for residents of this complex.",
+        "explanation": "Bẫy TOEIC: Sau dấu phẩy không được dùng that mà bắt buộc dùng which; cụm chỉ phương hướng bên ngoài một địa điểm dùng to the south of."
+      },
+      {
+        "badge": "4. Cấu trúc \"Suggest + (that) + S + V-inf\" & Mệnh đề rút gọn",
+        "title": "Đưa ra khuyến nghị & rút gọn \"if necessary\"",
+        "formula": "suggest + (that) + S + V-inf (giả định)  |  if (it is) necessary",
+        "example": "\"Please only use this parking if necessary. We suggest you stay in your apartment or go somewhere within walking distance...\"",
+        "speakText": "Please only use this parking if necessary. We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.",
+        "explanation": "Bẫy TOEIC: Không dùng suggest someone to V; sau suggest + S động từ luôn chia nguyên thể không to (stay / go)."
+      },
+      {
+        "badge": "5. Cấu trúc \"Thank you for + N + in + V-ing\" & \"Make + O + N\"",
+        "title": "Lời cảm ơn trang trọng kết thúc thông báo cộng đồng",
+        "formula": "Thank you for + N + in + V-ing  |  make + Object + Noun (bổ ngữ tân ngữ)",
+        "example": "\"Thank you for your cooperation in making the Chicago Marathon a success.\"",
+        "speakText": "Thank you for your cooperation in making the Chicago Marathon a success.",
+        "explanation": "Bẫy TOEIC: Sau giới từ in dùng danh động từ making; cấu trúc make + O + a success dùng danh từ đếm được số ít a success thay vì tính từ successful để nhấn mạnh thành tựu trọn vẹn."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Mục đích thông báo",
+        "question": "1. What is the main purpose of the announcement?",
+        "options": [
+          "(A) To invite residents to register for a marathon",
+          "(B) To inform residents about temporary road closures and parking options",
+          "(C) To announce construction work on Penn Avenue",
+          "(D) To explain new parking permit fees for the complex"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án đúng: (B)</strong> — Thông báo nhắc nhở cư dân về giải chạy marathon ngày 19/9 khiến các tuyến đường xung quanh bị phong tỏa từ 7h–10h sáng, đồng thời hướng dẫn chỗ đỗ xe miễn phí trên đại lộ Penn."
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết cụ thể",
+        "question": "2. What are residents advised to do between 7:00 A.M. and 10:00 A.M.?",
+        "options": [
+          "(A) Move their vehicles to Park or Smith roads",
+          "(B) Volunteer along the marathon route",
+          "(C) Stay home or walk to nearby destinations",
+          "(D) Contact the City of Chicago for a parking pass"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án đúng: (C)</strong> — Bài nói nêu rõ lời khuyên để tránh kẹt xe: \"We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.\""
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Thông tin địa điểm",
+        "question": "3. What is mentioned about Penn Avenue?",
+        "options": [
+          "(A) It will be closed to all vehicles until 10:00 A.M.",
+          "(B) It is situated north of the apartment building.",
+          "(C) It will remain open with free parking for residents.",
+          "(D) It serves as the starting line for the marathon."
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án đúng: (C)</strong> — Thông báo cho biết: \"Penn Avenue, which is located to the south of the apartment complex will still be open, and have free parking for residents of this complex.\""
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Ngữ pháp (Nội động từ Take place)",
+        "question": "4. The city’s annual technology expo will _______ at the downtown convention center next Friday.",
+        "options": [
+          "(A) take place",
+          "(B) be taken place",
+          "(C) taking place",
+          "(D) took place"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án đúng: (A) take place</strong> — Sau trợ động từ <em>will</em> là động từ nguyên thể <strong>take place</strong> (diễn ra). Cụm này là nội động từ nên không chia dạng bị động (B)."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh",
+        "question": "5. Several roads _______ the stadium will be closed to traffic during the championship game.",
+        "options": [
+          "(A) cooperating",
+          "(B) surrounding",
+          "(C) avoiding",
+          "(D) residing"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án đúng: (B) surrounding</strong> — Dựa vào ngữ cảnh \"nhiều tuyến đường bao quanh sân vận động sẽ bị đóng\", <strong>surrounding</strong> (bao quanh) là đáp án chính xác nhất."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ loại (Word Form)",
+        "question": "6. Management appreciates the _______ of all building tenants during the elevator maintenance.",
+        "options": [
+          "(A) cooperate",
+          "(B) cooperative",
+          "(C) cooperatively",
+          "(D) cooperation"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án đúng: (D) cooperation</strong> — Sau mạo từ <em>the</em> và trước giới từ <em>of</em> cần một danh từ: <strong>cooperation</strong> (sự hợp tác)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797237690238_3icg",
     "title": "Short Talk 18: Managing University Application Stress",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
