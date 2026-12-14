@@ -2138,6 +2138,121 @@
       }
     }
 
+    function extractBalancedLiteral(source, startIndex) {
+      const openChar = source[startIndex];
+      const closeChar = openChar === '[' ? ']' : openChar === '{' ? '}' : '';
+      if (!closeChar) return null;
+
+      let depth = 0;
+      let quote = null;
+      let inLineComment = false;
+      let inBlockComment = false;
+      let escaped = false;
+
+      for (let i = startIndex; i < source.length; i++) {
+        const ch = source[i];
+        const next = source[i + 1];
+
+        if (inLineComment) {
+          if (ch === '\n') inLineComment = false;
+          continue;
+        }
+        if (inBlockComment) {
+          if (ch === '*' && next === '/') {
+            inBlockComment = false;
+            i++;
+          }
+          continue;
+        }
+        if (quote) {
+          if (escaped) {
+            escaped = false;
+          } else if (ch === '\\') {
+            escaped = true;
+          } else if (ch === quote) {
+            quote = null;
+          }
+          continue;
+        }
+
+        if (ch === '/' && next === '/') {
+          inLineComment = true;
+          i++;
+          continue;
+        }
+        if (ch === '/' && next === '*') {
+          inBlockComment = true;
+          i++;
+          continue;
+        }
+        if (ch === '"' || ch === "'" || ch === '`') {
+          quote = ch;
+          continue;
+        }
+
+        if (ch === openChar) depth++;
+        else if (ch === closeChar) {
+          depth--;
+          if (depth === 0) return source.slice(startIndex, i + 1);
+        }
+      }
+      return null;
+    }
+
+    function extractJsConstLiteral(source, varNames) {
+      for (const name of varNames) {
+        const regex = new RegExp('(?:const|let|var)\\s+' + name + '\\s*=\\s*([\\[\\{])');
+        const match = regex.exec(source);
+        if (match) {
+          const openIdx = match.index + match[0].length - 1;
+          const literal = extractBalancedLiteral(source, openIdx);
+          if (literal) {
+            try {
+              return Function('"use strict";return (' + literal + ')')();
+            } catch (_) {}
+          }
+        }
+      }
+      return null;
+    }
+
+    function stripHtmlTags(str) {
+      if (!str) return '';
+      const tmp = document.createElement('div');
+      tmp.innerHTML = str;
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function normalizeImportedItem(raw, idx, prefix = 'imp') {
+      const word = String(raw.word || '').trim();
+      const ipa = String(raw.ipa || raw.phonetic || '').trim();
+      const pos = String(raw.pos || 'n').trim();
+      const meaning = String(raw.meaning || '').trim();
+      const note = String(raw.note || '').trim();
+      const rawUsage = String(raw.usage || raw.pragmatics || '').trim();
+      const usage = rawUsage === '—' ? '' : rawUsage;
+      const speakText = String(raw.speakText || word).trim();
+
+      let cambridgeSlug = raw.cambridgeSlug || '';
+      if (!cambridgeSlug && typeof raw.audioUrl === 'string') {
+        const m = raw.audioUrl.match(/\/([a-z0-9-]+)\.mp3(?:\?.*)?$/i);
+        if (m) cambridgeSlug = m[1].toLowerCase();
+      }
+
+      const item = {
+        id: raw.id ? `${prefix}_${raw.id}_${idx}` : `${prefix}_${Date.now()}_${idx}`,
+        word,
+        speakText,
+        ipa,
+        pos,
+        meaning,
+        note,
+        usage
+      };
+      if (cambridgeSlug) item.cambridgeSlug = cambridgeSlug;
+      return item;
+    }
+
     function parseHtmlToLesson(htmlString, fallbackName, keepRawHtml) {
       const doc = new DOMParser().parseFromString(htmlString, 'text/html');
       const h1 = doc.querySelector('h1')?.textContent?.trim();
@@ -2147,8 +2262,12 @@
       const ddLinkEl = Array.from(doc.querySelectorAll('a[href*="dailydictation.com"]'))[0];
       const url = ddLinkEl ? ddLinkEl.getAttribute('href') : '';
 
+      const metaBadgeText = doc.querySelector('header .rounded-full')?.textContent?.trim() || '';
+      const levelMatch = metaBadgeText.match(/Trình độ\s+([A-C][1-2])/i);
+      const level = levelMatch ? levelMatch[1].toUpperCase() : 'B1';
+
       let category = 'TOEIC Listening';
-      const fullText = (title + ' ' + url).toLowerCase();
+      const fullText = (title + ' ' + url + ' ' + metaBadgeText).toLowerCase();
       if (fullText.includes('ielts')) category = 'IELTS Listening';
       else if (fullText.includes('short stor')) category = 'Short Stories';
       else if (!fullText.includes('toeic')) category = 'Daily Conversations';
@@ -2157,21 +2276,49 @@
       let phrases = [];
       let tips = [];
 
-      const scriptMatch = htmlString.match(/const\s+initialData\s*=\s*(\{[\s\S]*?\});\s*\/\*\*/);
-      if (scriptMatch) {
-        try {
-          const parsed = Function('"use strict";return (' + scriptMatch[1] + ')')();
-          if (Array.isArray(parsed.vocab)) vocab = parsed.vocab;
-          if (Array.isArray(parsed.phrases)) phrases = parsed.phrases;
-          if (Array.isArray(parsed.tips)) tips = parsed.tips;
-        } catch (_) {}
+      // 1. Hỗ trợ định dạng mới: const VOCAB_DATA = [...] (trong file mẫu Short Talk 19 mới)
+      const parsedVocabArray = extractJsConstLiteral(htmlString, ['VOCAB_DATA']);
+      if (Array.isArray(parsedVocabArray)) {
+        parsedVocabArray.forEach((raw, idx) => {
+          if (!raw || !raw.word) return;
+          const item = normalizeImportedItem(raw, idx, 'imp');
+          const cat = String(raw.category || '').toLowerCase();
+          if (cat === 'phrases' || cat === 'phrase') {
+            phrases.push(item);
+          } else if (cat === 'vocab') {
+            vocab.push(item);
+          } else if (item.word.includes(' ') || item.pos.includes('phr')) {
+            phrases.push(item);
+          } else {
+            vocab.push(item);
+          }
+        });
       }
 
+      // 2. Hỗ trợ định dạng cũ: const initialData = { vocab, phrases, tips }
+      if (vocab.length === 0 && phrases.length === 0) {
+        const parsedInitial = extractJsConstLiteral(htmlString, ['initialData']);
+        if (parsedInitial && typeof parsedInitial === 'object') {
+          if (Array.isArray(parsedInitial.vocab)) {
+            vocab = parsedInitial.vocab.map((raw, idx) => normalizeImportedItem(raw, idx, 'imp_v'));
+          }
+          if (Array.isArray(parsedInitial.phrases)) {
+            phrases = parsedInitial.phrases.map((raw, idx) => normalizeImportedItem(raw, idx, 'imp_p'));
+          }
+          if (Array.isArray(parsedInitial.tips)) {
+            tips = parsedInitial.tips;
+          }
+        }
+      }
+
+      // 3. Fallback đọc trực tiếp từ DOM bảng <tbody> nếu file không nhúng JS array
       if (vocab.length === 0 && phrases.length === 0) {
         doc.querySelectorAll('tbody tr').forEach((tr, idx) => {
           const cells = tr.querySelectorAll('td');
           if (cells.length >= 4) {
-            const word = cells[1]?.querySelector('button')?.textContent?.trim() || cells[1]?.textContent?.trim().split('\n')[0]?.trim();
+            const word = cells[1]?.querySelector('button')?.textContent?.trim()
+              || cells[1]?.querySelector('.font-bold')?.textContent?.trim()
+              || cells[1]?.textContent?.trim().split('\n')[0]?.trim();
             const ipa = cells[2]?.textContent?.trim() || '';
             const pos = cells[3]?.textContent?.trim() || 'n';
             const meaning = cells[4]?.textContent?.trim() || '';
@@ -2179,7 +2326,7 @@
             const rawUsage = cells[6]?.textContent?.trim() || '';
             const usage = rawUsage === '—' ? '' : rawUsage;
             if (word) {
-              const item = { id: 'imp_' + Date.now() + '_' + idx, word, ipa, pos, meaning, note, usage };
+              const item = normalizeImportedItem({ word, ipa, pos, meaning, note, usage }, idx, 'dom');
               if (word.includes(' ') || pos.includes('phr')) phrases.push(item);
               else vocab.push(item);
             }
@@ -2187,22 +2334,64 @@
         });
       }
 
-      doc.querySelectorAll('#connected-speech-section [data-speak-snippet]').forEach(btn => {
-        const card = btn.closest('div.bg-white\\/90') || btn.closest('div');
-        if (card) {
-          const snippet = btn.getAttribute('data-speak-snippet');
-          const ipa = card.querySelector('.font-mono')?.textContent?.trim() || '';
-          const desc = card.querySelector('p')?.textContent?.trim() || '';
-          if (snippet) tips.push({ title: snippet, ipa, desc });
-        }
-      });
+      // 4. Trích xuất Mẹo nghe nối âm & biến âm (#connected-speech-section)
+      if (tips.length === 0) {
+        doc.querySelectorAll('#connected-speech-section [data-speak-snippet]').forEach(btn => {
+          const card = btn.closest('div.bg-white\\/90') || btn.closest('div')?.parentElement || btn.closest('div');
+          if (card) {
+            const snippet = btn.getAttribute('data-speak-snippet');
+            const ipa = card.querySelector('.font-mono')?.textContent?.trim() || '';
+            const desc = card.querySelector('p')?.textContent?.trim() || '';
+            if (snippet) tips.push({ title: snippet, ipa, desc });
+          }
+        });
+      }
+
+      // 5. Trích xuất Phân tích từ vựng & cụm từ hay (#study-analysis-list)
+      const analysis = Array.from(doc.querySelectorAll('#study-analysis-list > div')).map(card => {
+        const term = card.querySelector('.font-bold.text-slate-900')?.textContent?.trim() || '';
+        const ipa = card.querySelector('.font-mono')?.textContent?.trim() || '';
+        const pos = card.querySelector('.bg-white')?.textContent?.trim() || '';
+        const rows = card.querySelectorAll('.pl-7');
+        const meaning = rows[0]?.textContent?.replace(/^Nghĩa:\s*/i, '').trim() || '';
+        const nuance = rows[1]?.textContent?.replace(/^Sắc thái \/ Ngữ dụng:\s*/i, '').trim() || '';
+        return term ? { term, speakText: term.replace(/\[[^\]]*\]/g, '').trim(), ipa, pos, meaning, nuance } : null;
+      }).filter(Boolean);
+
+      // 6. Trích xuất Tổng hợp chủ đề ngữ pháp (#grammar-highlights-section / #study-grammar-grid)
+      const grammar = Array.from(doc.querySelectorAll('#grammar-highlights-section article, #study-grammar-grid article')).map((art, idx) => {
+        const badge = art.querySelector('span')?.textContent?.trim() || `${idx + 1}. Ngữ pháp`;
+        const gTitle = (art.querySelector('h3') || art.querySelector('h4'))?.textContent?.trim() || '';
+        const formula = art.querySelector('.font-mono')?.textContent?.trim() || '';
+        const allP = art.querySelectorAll('p');
+        const example = allP[0]?.textContent?.trim() || '';
+        const btn = art.querySelector('[data-speak-snippet]');
+        const speakText = btn?.getAttribute('data-speak-snippet') || example.replace(/^"|"$/g, '');
+        const rawExp = allP[allP.length - 1]?.textContent?.trim() || '';
+        const explanation = rawExp.replace(/^(?:Phân tích\s*&\s*)?Bẫy TOEIC:\s*/i, '').trim();
+        return gTitle ? { badge, title: gTitle, formula, example, speakText, explanation } : null;
+      }).filter(Boolean);
+
+      // 7. Trích xuất Bài tập trắc nghiệm TOEIC (const QUIZ_DATA = [...])
+      let quiz = [];
+      const parsedQuiz = extractJsConstLiteral(htmlString, ['QUIZ_DATA']);
+      if (Array.isArray(parsedQuiz)) {
+        quiz = parsedQuiz.map((q, idx) => ({
+          id: q.id || `imp_q_${Date.now()}_${idx}`,
+          part: String(q.part || 'TOEIC Practice').trim(),
+          question: String(q.question || '').trim(),
+          options: Array.isArray(q.options) ? q.options.map(o => String(o).trim()) : [],
+          correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0,
+          explanation: stripHtmlTags(q.explanation || '')
+        }));
+      }
 
       return {
         id: 'lesson_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         title,
         url,
         category,
-        level: 'B1',
+        level,
         status: 'in_progress',
         pinned: false,
         addedAt: Date.now(),
@@ -2210,37 +2399,9 @@
         vocab,
         phrases,
         tips,
-        analysis: Array.from(doc.querySelectorAll('#study-analysis-list > div')).map(card => {
-          const term = card.querySelector('.font-bold.text-slate-900')?.textContent?.trim() || '';
-          const ipa = card.querySelector('.font-mono')?.textContent?.trim() || '';
-          const pos = card.querySelector('.bg-white')?.textContent?.trim() || '';
-          const rows = card.querySelectorAll('.pl-7');
-          const meaning = rows[0]?.textContent?.replace(/^Nghĩa:\s*/i, '').trim() || '';
-          const nuance = rows[1]?.textContent?.replace(/^Sắc thái \/ Ngữ dụng:\s*/i, '').trim() || '';
-          return term ? { term, speakText: term.replace(/\[[^\]]*\]/g, '').trim(), ipa, pos, meaning, nuance } : null;
-        }).filter(Boolean),
-        grammar: Array.from(doc.querySelectorAll('#grammar-highlights-section article, #study-grammar-grid article')).map((art, idx) => {
-          const badge = art.querySelector('span')?.textContent?.trim() || `${idx + 1}. Ngữ pháp`;
-          const title = (art.querySelector('h3') || art.querySelector('h4'))?.textContent?.trim() || '';
-          const formula = art.querySelector('.font-mono')?.textContent?.trim() || '';
-          const allP = art.querySelectorAll('p');
-          const example = allP[0]?.textContent?.trim() || '';
-          const btn = art.querySelector('[data-speak-snippet]');
-          const speakText = btn?.getAttribute('data-speak-snippet') || example.replace(/^"|"$/g, '');
-          const rawExp = allP[allP.length - 1]?.textContent?.trim() || '';
-          const explanation = rawExp.replace(/^Phân tích\s*&\s*Bẫy TOEIC:\s*/i, '').trim();
-          return title ? { badge, title, formula, example, speakText, explanation } : null;
-        }).filter(Boolean),
-        quiz: (() => {
-          const qMatch = htmlString.match(/const\s+QUIZ_DATA\s*=\s*(\[[\s\S]*?\]);/);
-          if (qMatch) {
-            try {
-              const parsedQuiz = Function('"use strict";return (' + qMatch[1] + ')')();
-              if (Array.isArray(parsedQuiz)) return parsedQuiz;
-            } catch (_) {}
-          }
-          return [];
-        })(),
+        analysis,
+        grammar,
+        quiz,
         rawHtml: keepRawHtml ? htmlString : null
       };
     }
