@@ -1,5 +1,367 @@
 [
   {
+    "id": "lesson_1797238538351_uhpg",
+    "title": "Short Talk 18: Managing University Application Stress",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797238538351,
+    "createdAt": "2026-12-14",
+    "vocab": [
+      {
+        "id": "imp_w1_0",
+        "word": "multiple",
+        "speakText": "multiple",
+        "ipa": "/ˈmʌl.tə.pəl/",
+        "pos": "adj",
+        "meaning": "nhiều, đa dạng",
+        "note": "Trọng âm rơi vào âm tiết đầu (MUL-ti-ple); âm t ở giữa đọc nhẹ khi nói nhanh.",
+        "usage": "Trang trọng và chính xác hơn \"many\" khi nói về việc nộp hồ sơ vào nhiều trường hay xử lý nhiều đầu việc cùng lúc.",
+        "cambridgeSlug": "multiple"
+      },
+      {
+        "id": "imp_w2_1",
+        "word": "factors",
+        "speakText": "factors",
+        "ipa": "/ˈfæk.tɚz/",
+        "pos": "n",
+        "meaning": "các yếu tố, nhân tố",
+        "note": "Trọng âm âm tiết đầu (FAC-tors); nguyên âm /æ/ mở rộng miệng, âm cuối đọc /z/.",
+        "usage": "Từ khóa học thuật và công sở dùng để phân tích nguyên nhân dẫn đến một kết quả hoặc áp lực (\"factors that contribute to...\").",
+        "cambridgeSlug": "factor"
+      },
+      {
+        "id": "imp_w3_2",
+        "word": "contribute",
+        "speakText": "contribute",
+        "ipa": "/kənˈtrɪb.juːt/",
+        "pos": "v",
+        "meaning": "góp phần vào, dẫn đến",
+        "note": "Trọng âm rơi vào âm tiết thứ hai (-TRIB-); âm đầu giảm nhẹ thành /kən/.",
+        "usage": "Không chỉ mang nghĩa tích cực (\"đóng góp\"), từ này còn dùng để chỉ một trong nhiều nguyên nhân gây ra vấn đề (như căng thẳng).",
+        "cambridgeSlug": "contribute"
+      },
+      {
+        "id": "imp_w4_3",
+        "word": "tuition",
+        "speakText": "tuition",
+        "ipa": "/tuːˈɪʃ.ən/",
+        "pos": "n",
+        "meaning": "học phí",
+        "note": "Trọng âm rơi vào âm tiết thứ hai (-I-tion); đuôi -tion đọc chuẩn là /ʃən/.",
+        "usage": "Danh từ không đếm được chỉ tiền học phí ở bậc đại học/cao đẳng (thường đi theo cụm \"tuition costs\" hoặc \"tuition fees\").",
+        "cambridgeSlug": "tuition"
+      },
+      {
+        "id": "imp_w5_4",
+        "word": "campus",
+        "speakText": "campus",
+        "ipa": "/ˈkæm.pəs/",
+        "pos": "n",
+        "meaning": "khuôn viên trường đại học",
+        "note": "Trọng âm âm tiết đầu (CAM-pus); âm tiết sau giảm thành /pəs/.",
+        "usage": "Chỉ toàn bộ khu đất, giảng đường và ký túc xá của một trường đại học/cao đẳng (giới từ đi kèm: \"on campus\" / \"off campus\").",
+        "cambridgeSlug": "campus"
+      },
+      {
+        "id": "imp_w6_5",
+        "word": "strategies",
+        "speakText": "strategies",
+        "ipa": "/ˈstræt̬.ə.dʒiz/",
+        "pos": "n",
+        "meaning": "các chiến lược, phương pháp",
+        "note": "Trọng âm âm tiết đầu (STRA-); trong giọng Mỹ chữ t đọc thành Flap T (/t̬/).",
+        "usage": "Mang sắc thái bài bản, có kế hoạch dài hạn hơn từ \"ways\" hay \"tips\" trong bối cảnh tư vấn hoặc kinh doanh.",
+        "cambridgeSlug": "strategy"
+      },
+      {
+        "id": "imp_w7_6",
+        "word": "overall",
+        "speakText": "overall",
+        "ipa": "/ˌoʊ.vɚˈɑːl/",
+        "pos": "adj / adv",
+        "meaning": "tổng thể, nhìn chung",
+        "note": "Khi đứng đầu câu làm trạng từ nhấn mạnh vào âm tiết cuối (-ALL); khi làm tính từ nhấn âm đầu.",
+        "usage": "Từ chuyển ý đắt giá giúp người nói tóm tắt hoặc đưa ra đánh giá tổng quan nhất sau khi liệt kê nhiều chi tiết.",
+        "cambridgeSlug": "overall"
+      },
+      {
+        "id": "imp_w8_7",
+        "word": "recommendation",
+        "speakText": "recommendation",
+        "ipa": "/ˌrek.ə.menˈdeɪ.ʃən/",
+        "pos": "n",
+        "meaning": "lời khuyên, sự đề xuất",
+        "note": "5 âm tiết, trọng âm chính rơi vào -DA- (/ˈdeɪ/); chú ý viết hai chữ m (recommend).",
+        "usage": "Trang trọng và mang tính chuyên môn cao hơn \"advice\", thường dùng bởi cố vấn, chuyên gia hoặc quản lý.",
+        "cambridgeSlug": "recommendation"
+      },
+      {
+        "id": "imp_w9_8",
+        "word": "procrastinate",
+        "speakText": "procrastinate",
+        "ipa": "/prəˈkræs.tə.neɪt/",
+        "pos": "v",
+        "meaning": "trì hoãn, chần chừ (nước đến chân mới nhảy)",
+        "note": "4 âm tiết, trọng âm rơi vào -CRAS- (/ˈkræs/); âm cuối /t/ bật rõ.",
+        "usage": "Khác với \"postpone\" (dời lịch chính thức), \"procrastinate\" mang sắc thái phê bình thói quen lười biếng, để sát hạn mới làm.",
+        "cambridgeSlug": "procrastinate"
+      },
+      {
+        "id": "imp_w10_9",
+        "word": "enhance",
+        "speakText": "enhance",
+        "ipa": "/ɪnˈhæns/",
+        "pos": "v",
+        "meaning": "làm tăng thêm, gia tăng",
+        "note": "Trọng âm rơi vào âm tiết thứ hai (-HANCE); kết thúc bằng âm gió /s/.",
+        "usage": "Thông thường mang nghĩa \"nâng cao chất lượng\", nhưng trong bài này dùng với nghĩa làm gia tăng mức độ căng thẳng.",
+        "cambridgeSlug": "enhance"
+      },
+      {
+        "id": "imp_w11_10",
+        "word": "entry",
+        "speakText": "entry",
+        "ipa": "/ˈen.tri/",
+        "pos": "n",
+        "meaning": "hồ sơ dự tuyển, bài nộp đăng ký",
+        "note": "Trọng âm âm tiết đầu (EN-try); cụm phụ âm /tr/ đọc tròn môi.",
+        "usage": "Trong bối cảnh tuyển sinh hoặc cuộc thi, \"entry\" chỉ bộ hồ sơ hoặc bài dự thi mà ứng viên nộp lên để xét duyệt.",
+        "cambridgeSlug": "entry"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "imp_p1_11",
+        "word": "deal with stress",
+        "speakText": "deal with stress",
+        "ipa": "/diːl wɪθ stres/",
+        "pos": "phr.v",
+        "meaning": "đối phó, xử lý căng thẳng",
+        "note": "\"deal\" nguyên âm dài /iː/; phụ âm cuối /l/ nối mượt sang \"with\".",
+        "usage": "Collocation cực kỳ phổ biến thay cho \"solve stress\", mang sắc thái chủ động kiểm soát và vượt qua áp lực tâm lý."
+      },
+      {
+        "id": "imp_p2_12",
+        "word": "apply for university",
+        "speakText": "apply for university",
+        "ipa": "/əˈplaɪ fɚ ˌjuː.nəˈvɝː.sə.t̬i/",
+        "pos": "phr.v",
+        "meaning": "nộp đơn xin vào đại học",
+        "note": "\"for\" giảm âm thành /fɚ/; chữ t trong \"university\" đọc thành Flap T.",
+        "usage": "Giới từ \"for\" đi sau \"apply\" khi chỉ mục tiêu muốn đạt được (apply for a job / scholarship / university)."
+      },
+      {
+        "id": "imp_p3_13",
+        "word": "tuition costs",
+        "speakText": "tuition costs",
+        "ipa": "/tuːˈɪʃ.ən kɑːsts/",
+        "pos": "n.phr",
+        "meaning": "chi phí học phí",
+        "note": "\"costs\" kết thúc bằng cụm phụ âm /sts/, dễ bị nuốt âm /t/ khi nghe nhanh.",
+        "usage": ""
+      },
+      {
+        "id": "imp_p4_14",
+        "word": "the overall feel of",
+        "speakText": "the overall feel of",
+        "ipa": "/ði ˌoʊ.vɚˈrɔːl fiːl əv/",
+        "pos": "n.phr",
+        "meaning": "cảm giác tổng thể / bầu không khí chung của",
+        "note": "\"the\" trước nguyên âm đọc là /ði/; âm /l/ cuối \"feel\" nối sang \"of\".",
+        "usage": "Cách diễn đạt tự nhiên của người bản xứ khi nói về ấn tượng, môi trường và nhịp sống chung tại một nơi nào đó."
+      },
+      {
+        "id": "imp_p5_15",
+        "word": "application process",
+        "speakText": "application process",
+        "ipa": "/ˌæp.ləˈkeɪ.ʃən ˈprɑː.ses/",
+        "pos": "n.phr",
+        "meaning": "quy trình nộp hồ sơ",
+        "note": "\"process\" giọng Mỹ đọc nguyên âm đầu là /ɑː/ (PRAH-cess).",
+        "usage": "Thuật ngữ chuẩn mực chỉ toàn bộ các bước từ chuẩn bị giấy tờ, viết luận đến nộp đơn xét tuyển."
+      },
+      {
+        "id": "imp_p6_16",
+        "word": "time management",
+        "speakText": "time management",
+        "ipa": "/taɪm ˈmæn.ɪdʒ.mənt/",
+        "pos": "n.phr",
+        "meaning": "kỹ năng quản lý thời gian",
+        "note": "\"management\" có 3 âm tiết (MAN-age-ment), âm giữa giảm nhẹ thành /ɪdʒ/.",
+        "usage": "Từ khóa kinh điển trong chủ đề kỹ năng mềm, học tập và năng suất làm việc TOEIC."
+      },
+      {
+        "id": "imp_p7_17",
+        "word": "affect the quality of",
+        "speakText": "affect the quality of",
+        "ipa": "/əˈfekt ðə ˈkwɑː.lə.t̬i əv/",
+        "pos": "v.phr",
+        "meaning": "ảnh hưởng đến chất lượng của",
+        "note": "Âm /t/ cuối \"affect\" chặn hơi nhẹ trước âm /ð/ của \"the\".",
+        "usage": ""
+      }
+    ],
+    "tips": [
+      {
+        "title": "talk to you about",
+        "ipa": "/tɔːk tə juː əˈbaʊt/",
+        "desc": "to giảm âm thành /tə/, còn you nối âm bán nguyên âm /w/ sang about (nghe như you-wə-bout)."
+      },
+      {
+        "title": "contribute to your stress",
+        "ipa": "/kənˈtrɪb.juːt tə jɚ stres/",
+        "desc": "Âm /t/ cuối contribute gộp vào /t/ của to (Gemination), còn your giảm âm nhanh thành /jɚ/."
+      },
+      {
+        "title": "overall feel of the",
+        "ipa": "/ˌoʊ.vɚˈrɔːl fiː.ləv ðə/",
+        "desc": "Âm /r/ cuối over nối sang all, và âm /l/ cuối feel nối sang of tạo thành /fiː.ləv/."
+      },
+      {
+        "title": "help you with your",
+        "ipa": "/help juː wɪθ jɚ/",
+        "desc": "Cụm từ chức năng you with your đọc lướt nhanh, giảm trọng âm để làm nổi bật danh từ chính application process."
+      },
+      {
+        "title": "don't procrastinate your",
+        "ipa": "/doʊnt prəˈkræs.tə.neɪ.tʃɚ/",
+        "desc": "Âm /t/ cuối don't chặn hơi (Stop T), còn âm /t/ cuối procrastinate đồng hóa nhẹ với your thành /tʃɚ/."
+      },
+      {
+        "title": "quality of your entry",
+        "ipa": "/ˈkwɑː.lə.t̬i.əv jɚ ˈen.tri/",
+        "desc": "Chữ t trong quality biến thành Flap T (/t̬/) và nối bán nguyên âm /j/ sang of."
+      }
+    ],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Giới từ + V-ing & Mệnh đề rút gọn \"While\"",
+        "title": "Danh động từ sau giới từ & liên từ thời gian",
+        "formula": "about + V-ing  |  while + V-ing (cùng chủ ngữ)",
+        "example": "\"...I am here to talk to you about dealing with stress while applying for university.\"",
+        "speakText": "I am here to talk to you about dealing with stress while applying for university.",
+        "explanation": "Sau giới từ (about) luôn dùng V-ing; sau while nếu lược bỏ chủ ngữ thì động từ cũng phải chia dạng V-ing (không dùng while apply)."
+      },
+      {
+        "badge": "2. Mệnh đề quan hệ xác định với \"That\"",
+        "title": "Làm chủ ngữ cho động từ khuyết thiếu",
+        "formula": "N (số nhiều) + that + modal verb (can / will) + V-inf",
+        "example": "\"...there are many factors that can contribute to your stress... I will give you strategies that will help you...\"",
+        "speakText": "I know there are many factors that can contribute to your stress. This afternoon, I will give you strategies that will help you with your application process.",
+        "explanation": "Đại từ quan hệ that đóng vai trò chủ ngữ nên không được lược bỏ; động từ contribute luôn đi kèm giới từ to + N/V-ing."
+      },
+      {
+        "badge": "3. Cấu trúc song song (Parallelism) sau \"Including\"",
+        "title": "Liệt kê đồng dạng các cụm danh từ",
+        "formula": "..., including + Noun Phrase 1, Noun Phrase 2, and Noun Phrase 3",
+        "example": "\"..., including tuition costs, distance from your home, and the overall feel of the campus.\"",
+        "speakText": "There are many factors that can contribute to your stress, including tuition costs, distance from your home, and the overall feel of the campus.",
+        "explanation": "Sau giới từ including (bao gồm), tất cả thành phần liệt kê phải đồng nhất từ loại (cùng là cụm danh từ), không trộn lẫn mệnh đề có động từ chia thì."
+      },
+      {
+        "badge": "4. Mệnh lệnh phủ định & Liên từ \"As\" chỉ nguyên nhân",
+        "title": "Cảnh báo hệ quả với động từ song song sau \"Will\"",
+        "formula": "Don't + V-inf + O, as + S + will + V1 + and + V2",
+        "example": "\"Don't procrastinate your applications, as this will enhance your stress and affect the quality of your entry.\"",
+        "speakText": "Don't procrastinate your applications, as this will enhance your stress and affect the quality of your entry.",
+        "explanation": "Phân biệt động từ affect (ảnh hưởng đến) với danh từ effect (tác động); sau will cả hai động từ enhance và affect đều nguyên thể."
+      },
+      {
+        "badge": "5. Trạng từ tổng kết đầu câu \"Overall,\" & Cụm danh từ ghép",
+        "title": "Nhấn mạnh lời khuyên cốt lõi trong bài thuyết trình",
+        "formula": "Overall, + Possessive Adj + Superlative Adj + N + to sb + is + Compound Noun",
+        "example": "\"Overall, my biggest recommendation to you is time management.\"",
+        "speakText": "Overall, my biggest recommendation to you is time management.",
+        "explanation": "Trạng từ Overall đứng đầu câu và ngăn cách bằng dấu phẩy mang nghĩa \"Nhìn chung / Tóm lại\"; danh từ recommendation đi với giới từ to (lời khuyên dành cho ai)."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Chủ đề bài nói",
+        "question": "1. What is the main topic of the speaker’s talk?",
+        "options": [
+          "(A) How to apply for university scholarships",
+          "(B) How to manage stress during the university application process",
+          "(C) How to reduce tuition costs at private universities",
+          "(D) How to choose a suitable dormitory on campus"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Ngay đầu bài, diễn giả Marcella Spokes giới thiệu mục đích buổi nói chuyện: \"I am here to talk to you about dealing with stress while applying for university.\""
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết được đề cập",
+        "question": "2. Which of the following is NOT mentioned as a factor causing stress?",
+        "options": [
+          "(A) Tuition expenses",
+          "(B) Distance from home",
+          "(C) The general atmosphere of the campus",
+          "(D) Standardized test scores"
+        ],
+        "correctIndex": 3,
+        "explanation": "Đáp án đúng: (D) — Bài nói liệt kê 3 yếu tố gây căng thẳng gồm: tuition costs (học phí), distance from your home (khoảng cách từ nhà) và the overall feel of the campus (cảm giác tổng thể của khuôn viên trường)."
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Lời khuyên của diễn giả",
+        "question": "3. What is the speaker’s primary recommendation to the listeners?",
+        "options": [
+          "(A) Apply to only one university at a time",
+          "(B) Visit every campus before submitting an entry",
+          "(C) Manage their time effectively and avoid procrastinating",
+          "(D) Ask family members to complete the forms"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Diễn giả nhấn mạnh lời khuyên lớn nhất là quản lý thời gian và không trì hoãn: \"Overall, my biggest recommendation to you is time management. Don't procrastinate your applications...\""
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Ngữ pháp (Giới từ + V-ing)",
+        "question": "4. The workshop focuses on practical strategies for _______ with tight deadlines in the workplace.",
+        "options": [
+          "(A) deal",
+          "(B) dealt",
+          "(C) dealing",
+          "(D) to deal"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) dealing — Sau giới từ for, động từ bắt buộc chia ở dạng danh động từ (V-ing): for dealing with."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh",
+        "question": "5. Several external _______, including rising transportation expenses, contributed to the budget increase.",
+        "options": [
+          "(A) factors",
+          "(B) entries",
+          "(C) campuses",
+          "(D) tuitions"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) factors — Dựa vào ngữ cảnh \"nhiều yếu tố bên ngoài... đã góp phần làm tăng ngân sách\", factors (các yếu tố) là lựa chọn chính xác nhất."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ loại (Word Form)",
+        "question": "6. Based on the committee’s _______, the company decided to adopt a new scheduling software.",
+        "options": [
+          "(A) recommend",
+          "(B) recommended",
+          "(C) recommending",
+          "(D) recommendation"
+        ],
+        "correctIndex": 3,
+        "explanation": "Đáp án đúng: (D) recommendation — Sau dạng sở hữu cách the committee’s cần một danh từ: recommendation (lời đề xuất/khuyến nghị)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1796985643916_cq24",
     "title": "Conversation 2: Production Manager Transition Plans",
     "url": "https://dailydictation.com/exercises/toeic/conversation-2.1037/listen-and-type",
