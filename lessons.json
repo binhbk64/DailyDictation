@@ -1,5 +1,375 @@
 [
   {
+    "id": "lesson_1797250009619_gbiu",
+    "title": "Short Talk 22: Dishwasher Error and Service Request",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-22.1086/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797250009619,
+    "createdAt": "2026-12-14",
+    "vocab": [
+      {
+        "id": "imp_w1_0",
+        "word": "purchased",
+        "speakText": "purchased",
+        "ipa": "/ˈpɝː.tʃəst/",
+        "pos": "v",
+        "meaning": "đã mua (trang trọng)",
+        "note": "Trọng âm âm tiết đầu (PUR-chased); đuôi -ed sau âm /tʃ/ đọc là /t/.",
+        "usage": "Từ trang trọng thay cho \"bought\", rất phổ biến trong giao dịch mua bán thiết bị, hóa đơn và yêu cầu bảo hành.",
+        "cambridgeSlug": "purchase"
+      },
+      {
+        "id": "imp_w2_1",
+        "word": "dishwasher",
+        "speakText": "dishwasher",
+        "ipa": "/ˈdɪʃˌwɑː.ʃɚ/",
+        "pos": "n",
+        "meaning": "máy rửa bát",
+        "note": "Danh từ ghép, trọng âm chính rơi vào âm tiết đầu (DISH-wash-er).",
+        "usage": "Danh từ thiết bị gia dụng quen thuộc trong các bài nghe dịch vụ sửa chữa và chăm sóc khách hàng TOEIC.",
+        "cambridgeSlug": "dishwasher"
+      },
+      {
+        "id": "imp_w3_2",
+        "word": "correctly",
+        "speakText": "correctly",
+        "ipa": "/kəˈrekt.li/",
+        "pos": "adv",
+        "meaning": "một cách chính xác, đúng cách",
+        "note": "Trọng âm âm tiết 2 (-RECT-); âm /t/ giữa cụm phụ âm /ktl/ thường đọc lướt nhẹ.",
+        "usage": "Dùng để khẳng định quy trình lắp đặt hoặc vận hành đã tuân thủ đúng hướng dẫn của nhà sản xuất.",
+        "cambridgeSlug": "correctly"
+      },
+      {
+        "id": "imp_w4_3",
+        "word": "beeping",
+        "speakText": "beeping",
+        "ipa": "/ˈbiː.pɪŋ/",
+        "pos": "adj / v",
+        "meaning": "phát ra tiếng bíp cảnh báo",
+        "note": "Nguyên âm dài /iː/ ở âm tiết đầu (BEEP-ing); trọng âm âm tiết 1.",
+        "usage": "Mô tả âm thanh cảnh báo lỗi đặc trưng của các thiết bị điện tử và đồ gia dụng thông minh.",
+        "cambridgeSlug": "beep"
+      },
+      {
+        "id": "imp_w5_4",
+        "word": "displaying",
+        "speakText": "displaying",
+        "ipa": "/dɪˈspleɪ.ɪŋ/",
+        "pos": "v",
+        "meaning": "hiển thị (trên màn hình)",
+        "note": "Trọng âm rơi vào âm tiết 2 (-SPLAY-); giữ nguyên nguyên âm đôi /eɪ/ trước -ing.",
+        "usage": "Động từ chuẩn chỉ việc màn hình thiết bị hiện thông báo, ký hiệu hoặc mã lỗi kỹ thuật.",
+        "cambridgeSlug": "display"
+      },
+      {
+        "id": "imp_w6_5",
+        "word": "error",
+        "speakText": "error",
+        "ipa": "/ˈer.ɚ/",
+        "pos": "n",
+        "meaning": "lỗi, sai sót kỹ thuật",
+        "note": "Trọng âm âm tiết đầu (ER-ror); hai âm /r/ nối liền đặc trưng giọng Mỹ.",
+        "usage": "Thuật ngữ kỹ thuật chỉ sự cố hệ thống hoặc lỗi vận hành của máy móc (\"error code / system error\").",
+        "cambridgeSlug": "error"
+      },
+      {
+        "id": "imp_w7_6",
+        "word": "available",
+        "speakText": "available",
+        "ipa": "/əˈveɪ.lə.bəl/",
+        "pos": "adj",
+        "meaning": "có sẵn, rảnh để hỗ trợ",
+        "note": "4 âm tiết, trọng âm rơi vào âm tiết 2 (-VAIL-); âm đầu và cuối giảm nhẹ thành /ə/.",
+        "usage": "Trong ngữ cảnh đặt lịch sửa chữa (\"someone available\"), từ này chỉ kỹ thuật viên đang trống lịch để đến kiểm tra.",
+        "cambridgeSlug": "available"
+      },
+      {
+        "id": "imp_w8_7",
+        "word": "warranty",
+        "speakText": "warranty",
+        "ipa": "/ˈwɔːr.ən.t̬i/",
+        "pos": "n",
+        "meaning": "chế độ bảo hành, phiếu bảo hành",
+        "note": "Trọng âm âm tiết đầu (WAR-ran-ty); chữ t cuối biến thành Flap T /t̬/ trong giọng Mỹ.",
+        "usage": "Từ khóa kinh điển của TOEIC Part 3 & Part 4 liên quan đến quyền lợi sửa chữa hoặc đổi trả miễn phí sau khi mua hàng.",
+        "cambridgeSlug": "warranty"
+      },
+      {
+        "id": "imp_w9_8",
+        "word": "included",
+        "speakText": "included",
+        "ipa": "/ɪnˈkluː.dɪd/",
+        "pos": "v / adj",
+        "meaning": "được bao gồm, đi kèm theo",
+        "note": "Trọng âm rơi vào âm tiết 2 (-CLU-); đuôi -ed sau /d/ đọc thành âm tiết riêng /dɪd/.",
+        "usage": "Xác nhận một dịch vụ, phụ kiện hoặc gói bảo hành đã nằm sẵn trong giá mua ban đầu mà không tốn thêm phí.",
+        "cambridgeSlug": "included"
+      },
+      {
+        "id": "imp_w10_9",
+        "word": "hearing",
+        "speakText": "hearing",
+        "ipa": "/ˈhɪr.ɪŋ/",
+        "pos": "v / n",
+        "meaning": "nghe tin, nhận được phản hồi",
+        "note": "Trọng âm âm tiết đầu (HEAR-ing); nguyên âm /ɪr/ uốn lưỡi giọng Mỹ.",
+        "usage": "Trong cụm \"hearing from you\", từ này không chỉ việc nghe bằng tai mà mang nghĩa nhận được cuộc gọi hoặc hồi âm.",
+        "cambridgeSlug": "hearing"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "imp_p1_10",
+        "word": "hooked it up",
+        "speakText": "hooked it up",
+        "ipa": "/hʊk.tɪ.dʌp/",
+        "pos": "phr.v",
+        "meaning": "đã lắp đặt, đấu nối thiết bị",
+        "note": "Đuôi -ed đọc là /t/ nối sang \"it\", và t cuối \"it\" biến thành Flap T nối sang \"up\".",
+        "usage": "Cụm động từ tiếng Anh-Mỹ rất tự nhiên chỉ việc kết nối máy móc vào nguồn điện hoặc đường ống nước."
+      },
+      {
+        "id": "imp_p2_11",
+        "word": "turning it on",
+        "speakText": "turning it on",
+        "ipa": "/ˈtɝː.nɪŋ.ɪ.dɑːn/",
+        "pos": "phr.v",
+        "meaning": "bật thiết bị lên",
+        "note": "Âm /ŋ/ nối sang \"it\", và t cuối \"it\" biến thành Flap T nối mượt sang \"on\".",
+        "usage": "Cụm từ cơ bản chỉ thao tác khởi động nguồn điện của thiết bị."
+      },
+      {
+        "id": "imp_p3_12",
+        "word": "keeps making",
+        "speakText": "keeps making",
+        "ipa": "/kiːps ˈmeɪ.kɪŋ/",
+        "pos": "v.phr",
+        "meaning": "cứ liên tục tạo ra / phát ra",
+        "note": "Âm /s/ cuối \"keeps\" rõ nét; trọng âm rơi vào âm đầu của cả hai từ.",
+        "usage": "Nhấn mạnh hiện tượng trục trặc xảy ra lặp đi lặp lại không ngừng gây khó chịu."
+      },
+      {
+        "id": "imp_p4_13",
+        "word": "error code",
+        "speakText": "error code",
+        "ipa": "/ˈer.ɚ koʊd/",
+        "pos": "n.phr",
+        "meaning": "mã báo lỗi",
+        "note": "Trọng âm chính rơi vào \"ER-\"; âm /oʊ/ trong \"code\" tròn môi rõ ràng.",
+        "usage": "Thuật ngữ dịch vụ kỹ thuật chỉ chuỗi ký tự/số hiển thị trên màn hình để chẩn đoán hỏng hóc."
+      },
+      {
+        "id": "imp_p5_14",
+        "word": "come and look at it",
+        "speakText": "come and look at it",
+        "ipa": "/kʌm ən ˈlʊ.kə.dɪt/",
+        "pos": "v.phr",
+        "meaning": "đến và kiểm tra / xem xét thiết bị",
+        "note": "\"and\" giảm âm thành /ən/; \"look at it\" nối liền thành /ˈlʊ.kə.dɪt/.",
+        "usage": "Cách diễn đạt thân mật, tự nhiên của khách hàng khi nhờ kỹ thuật viên đến tận nhà kiểm tra sự cố."
+      },
+      {
+        "id": "imp_p6_15",
+        "word": "bring it back",
+        "speakText": "bring it back",
+        "ipa": "/brɪŋ.ɪt̚ bæk/",
+        "pos": "phr.v",
+        "meaning": "mang thiết bị trả lại cửa hàng",
+        "note": "Âm /ŋ/ nối sang \"it\"; âm /t/ cuối \"it\" chặn hơi nhẹ trước âm /b/ của \"back\".",
+        "usage": "Chỉ phương án khách hàng tự mang sản phẩm lỗi quay lại nơi mua để đổi trả hoặc bảo hành."
+      },
+      {
+        "id": "imp_p7_16",
+        "word": "call me back on",
+        "speakText": "call me back on",
+        "ipa": "/kɔːl mi bæ.kɑːn/",
+        "pos": "phr.v",
+        "meaning": "gọi lại cho tôi qua (số điện thoại)",
+        "note": "Phụ âm /k/ cuối \"back\" nối thẳng sang nguyên âm /ɑː/ của \"on\".",
+        "usage": "Câu đề nghị chuẩn mực cuối lời nhắn thoại, đi kèm giới từ \"on\" trước số điện thoại di động."
+      },
+      {
+        "id": "imp_p8_17",
+        "word": "look forward to hearing from you",
+        "speakText": "look forward to hearing from you",
+        "ipa": "/lʊk ˈfɔːr.wɚd tə ˈhɪr.ɪŋ frəm ju/",
+        "pos": "v.phr",
+        "meaning": "rất mong nhận được phản hồi từ bạn",
+        "note": "\"to\" giảm âm thành /tə/; \"from\" giảm âm thành /frəm/.",
+        "usage": "Câu kết lịch sự, chuyên nghiệp kinh điển trong email và lời nhắn thoại công việc tiếng Anh."
+      }
+    ],
+    "tips": [],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Cấu trúc Keep + V-ing & Song song V-ing",
+        "title": "Diễn tả sự cố lặp đi lặp lại liên tục",
+        "formula": "keep + V-ing (and + V-ing)",
+        "example": "\"It keeps making a beeping noise and displaying an error code.\"",
+        "speakText": "It keeps making a beeping noise and displaying an error code.",
+        "explanation": "Sau keep luôn dùng V-ing để chỉ hành động tiếp diễn không ngừng; động từ nối sau liên từ and cũng phải giữ nguyên dạng V-ing (displaying)."
+      },
+      {
+        "badge": "2. Đại từ bất định + Tính từ (Someone + Adj)",
+        "title": "Trật tự tính từ đứng sau đại từ bất định",
+        "formula": "someone / anyone / something + Adj (+ to V)",
+        "example": "\"Please let me know if you have someone available to come and look at it.\"",
+        "speakText": "Please let me know if you have someone available to come and look at it.",
+        "explanation": "Tính từ luôn đứng sau đại từ bất định (someone available, không nói available someone); đồng thời lưu ý cấu trúc let + O + V-inf (let me know)."
+      },
+      {
+        "badge": "3. One of the + N(số nhiều) + V(số ít)",
+        "title": "Hòa hợp chủ ngữ – động từ với cụm \"One of...\"",
+        "formula": "One of the + N(s/es) + V(số ít)",
+        "example": "\"One of the reasons I bought it was because of the warranty...\"",
+        "speakText": "One of the reasons I bought it was because of the warranty that was included.",
+        "explanation": "Danh từ sau One of the bắt buộc ở dạng số nhiều (reasons), nhưng chủ ngữ chính là One nên động từ chia số ít (was, không dùng were)."
+      },
+      {
+        "badge": "4. Mệnh đề quan hệ bị động với \"That\"",
+        "title": "Bổ nghĩa cho danh từ chỉ chế độ đi kèm",
+        "formula": "N (vật) + that / which + be + V3/ed",
+        "example": "\"...because of the warranty that was included.\"",
+        "speakText": "because of the warranty that was included.",
+        "explanation": "the warranty (chế độ bảo hành) là vật chịu tác động nên dùng bị động was included (hoặc rút gọn còn phân từ hai included)."
+      },
+      {
+        "badge": "5. Cấu trúc kinh điển TOEIC: Look forward to + V-ing",
+        "title": "Câu kết lịch sự trong thư từ & lời nhắn thoại công việc",
+        "formula": "look forward to + V-ing / N  (tuyệt đối KHÔNG cộng V-inf)",
+        "example": "\"Please call me back on my cell phone. I look forward to hearing from you.\"",
+        "speakText": "Please call me back on my cell phone. I look forward to hearing from you.",
+        "explanation": "Chữ to trong look forward to là giới từ (không phải to-infinitive), nên theo sau bắt buộc phải là danh động từ hearing (không bao giờ chọn hear)."
+      },
+      {
+        "badge": "1. Câu bị động Tương lai đơn & Hiện tại đơn",
+        "title": "Thông báo tổ chức, chi trả & quy định tham gia",
+        "formula": "will be + V3/ed  |  be (not) required to + V-inf",
+        "example": "\"The event will be held in Salt Lake City... and all flights will be paid for by corporate. You are not required to attend...\"",
+        "speakText": "The event this year will be held in Salt Lake City, Utah, and all flights, food, and activities will be paid for by corporate. Of course, you are not required to attend the retreat.",
+        "explanation": "Cụm động từ pay for khi chuyển sang bị động phải giữ nguyên giới từ for trước by; sau be required luôn là to V-inf (không dùng V-ing)."
+      },
+      {
+        "badge": "2. Recommend + V-ing vs. Mệnh đề That",
+        "title": "Cấu trúc đưa ra lời khuyên chuẩn mực",
+        "formula": "recommend + V-ing  |  recommend + (that) + S + (should) + V-inf",
+        "example": "\"I can personally recommend going.\"",
+        "speakText": "I can personally recommend going.",
+        "explanation": "Không bao giờ dùng recommend to V. Nếu không có chủ ngữ mới theo sau thì cộng trực tiếp V-ing; nếu có chủ ngữ mới thì dùng giả định cách (should) + V nguyên thể."
+      },
+      {
+        "badge": "3. To-infinitive chỉ mục đích đầu câu",
+        "title": "Mở đầu hướng dẫn bằng cụm chỉ mục đích",
+        "formula": "(In order) To + V-inf, S + V...",
+        "example": "\"To attend, you just need to fill out the registration form...\"",
+        "speakText": "To attend, you just need to fill out the registration form.",
+        "explanation": "Đứng đầu câu trước dấu phẩy để chỉ mục đích (\"Để tham dự...\") phải dùng To + V-inf, phân biệt với For + N hoặc V-ing làm chủ ngữ."
+      },
+      {
+        "badge": "4. Mệnh đề quan hệ với \"Which\"",
+        "title": "Bổ sung thông tin cho cụm danh từ đứng trước",
+        "formula": "N (vật/sự việc) + which + S + V",
+        "example": "\"...fill out the registration form which I will email out to everyone...\"",
+        "speakText": "To attend, you just need to fill out the registration form which I will email out to everyone at the conclusion of the meeting.",
+        "explanation": "Which thay thế cho the registration form và làm tân ngữ cho email out (không thêm đại từ it ở sau; không dùng what sau danh từ)."
+      },
+      {
+        "badge": "5. Cụm giới từ trang trọng chỉ thời điểm kết thúc",
+        "title": "Diễn đạt \"vào lúc kết thúc...\" trong văn phong công sở",
+        "formula": "at the conclusion of + N (sự kiện / cuộc họp)  =  at the end of + N",
+        "example": "\"...which I will email out to everyone at the conclusion of the meeting.\"",
+        "speakText": "at the conclusion of the meeting",
+        "explanation": "Phân biệt at the conclusion of... (vào lúc kết thúc — chỉ thời điểm) với in conclusion (tóm lại — trạng từ liên kết đầu câu kết luận bài viết/bài phát biểu)."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Mục đích lời nhắn thoại",
+        "question": "1. Why is the speaker calling?",
+        "options": [
+          "(A) To inquire about purchasing a new refrigerator",
+          "(B) To report a malfunction with a newly bought dishwasher",
+          "(C) To cancel a scheduled home installation appointment",
+          "(D) To extend an expired product warranty"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Người gọi thông báo chiếc máy rửa bát vừa mua (\"purchased a dishwasher\") sau khi lắp đặt và bật lên thì liên tục phát tiếng bíp và báo mã lỗi."
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết cụ thể",
+        "question": "2. Why did the speaker decide to buy the appliance from this store?",
+        "options": [
+          "(A) It offered free same-day delivery.",
+          "(B) It had the lowest price in the area.",
+          "(C) It came with a warranty included.",
+          "(D) A technician recommended the specific model."
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Người nói nêu rõ: \"One of the reasons I bought it was because of the warranty that was included\" (Một trong những lý do tôi mua nó là vì chế độ bảo hành đi kèm)."
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Yêu cầu của người nói",
+        "question": "3. What does the speaker ask the listener to do?",
+        "options": [
+          "(A) Send a replacement part by mail",
+          "(B) Return the speaker’s call on a cell phone",
+          "(C) Refund the purchase price immediately",
+          "(D) Email an instruction manual for the error code"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Cuối lời nhắn, khách hàng đề nghị: \"Please call me back on my cell phone. I look forward to hearing from you.\""
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Ngữ pháp (Look forward to + V-ing)",
+        "question": "4. Thank you for reporting the issue; our customer support team looks forward to _______ from you soon.",
+        "options": [
+          "(A) hear",
+          "(B) heard",
+          "(C) hearing",
+          "(D) be heard"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) hearing — Trong cụm look forward to, từ to là giới từ nên theo sau bắt buộc dùng danh động từ V-ing (hearing)."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Hòa hợp Chủ ngữ – Động từ",
+        "question": "5. One of the main reasons customers choose our appliances _______ the comprehensive five-year warranty.",
+        "options": [
+          "(A) is",
+          "(B) are",
+          "(C) were",
+          "(D) have been"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) is — Chủ ngữ chính của câu là One (số ít) chứ không phải reasons, nên động từ chính phải chia ở dạng số ít is."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh",
+        "question": "6. Please let us know when a technician will be _______ to inspect the malfunctioning dishwasher.",
+        "options": [
+          "(A) included",
+          "(B) purchased",
+          "(C) available",
+          "(D) displayed"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) available — Tính từ available (rảnh, có mặt để hỗ trợ) phù hợp hoàn hảo với ngữ cảnh hỏi thời điểm kỹ thuật viên có thể đến kiểm tra máy."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797238561825_r2nr",
     "title": "Short Talk 21: Company Holiday Retreat Announcement",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-21.1085/listen-and-type",
