@@ -325,6 +325,62 @@
       <div id="study-grammar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm"></div>
     </section>
 
+    <!-- TOEIC Practice Quiz Section (Collapsible, hidden by default) -->
+    <section id="study-quiz-section" aria-label="Bài tập trắc nghiệm chuẩn thi TOEIC" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-amber-50/70 via-white to-indigo-50/50">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm font-bold text-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Bài tập trắc nghiệm luyện tập theo chuẩn thi TOEIC</h3>
+              <span id="study-quiz-badge" class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-800 border border-amber-200 text-[11px] font-bold">
+                Part 4 &amp; Part 5 • 6 Câu
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Kiểm tra khả năng đọc/nghe hiểu thông báo và vận dụng từ vựng – ngữ pháp trọng tâm của bài học.</p>
+          </div>
+        </div>
+
+        <button id="btn-toggle-study-quiz" type="button" onclick="toggleStudyQuizPanel()" aria-expanded="false" aria-controls="study-quiz-panel" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <span id="toggle-study-quiz-label">Mở bài tập trắc nghiệm TOEIC</span>
+          <svg id="toggle-study-quiz-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="study-quiz-panel" class="hidden border-t border-slate-100 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <p class="text-xs text-slate-500">Chọn đáp án đúng nhất (A), (B), (C) hoặc (D) cho từng câu hỏi bên dưới:</p>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div id="study-quiz-score-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
+              <span>Kết quả:</span>
+              <span id="study-quiz-score-value">0 / 0</span>
+            </div>
+            <button type="button" onclick="gradeStudyQuiz()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Chấm điểm &amp; Xem giải thích</span>
+            </button>
+            <button type="button" onclick="resetStudyQuiz()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              <span>Làm lại</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="study-quiz-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+
     <!-- Add Word Form -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
       <h3 class="text-sm font-bold text-slate-900 mb-3">+ Thêm từ / cụm từ mới vào bài này</h3>
@@ -487,6 +543,344 @@
   <!-- DỮ LIỆU MẶC ĐỊNH BAN ĐẦU -->
   <script id="embedded-lessons-data" type="application/json">
 [
+  {
+    "id": "lesson_short_talk_19",
+    "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": true,
+    "createdAt": "2026-12-14",
+    "vocab": [
+      {
+        "id": "st19_w1",
+        "word": "residents",
+        "cambridgeSlug": "resident",
+        "ipa": "/ˈrez.ɪ.dənts/",
+        "pos": "n",
+        "meaning": "cư dân, người dân sinh sống",
+        "note": "Trọng âm rơi vào âm tiết đầu (REZ-i-dents); chữ s giữa hai nguyên âm đọc /z/.",
+        "usage": "Từ trang trọng dùng trong thông báo hành chính/ban quản lý tòa nhà để chỉ những người sinh sống cố định tại một khu vực hoặc khu chung cư."
+      },
+      {
+        "id": "st19_w2",
+        "word": "annual",
+        "cambridgeSlug": "annual",
+        "ipa": "/ˈæn.ju.əl/",
+        "pos": "adj",
+        "meaning": "thường niên, diễn ra hằng năm",
+        "note": "Trọng âm âm tiết đầu (AN-u-al), có âm bán nguyên âm /j/ ở giữa.",
+        "usage": "Từ vựng cốt lõi trong thông báo sự kiện/báo cáo TOEIC (\"annual marathon\", \"annual meeting\"), trang trọng hơn \"yearly\"."
+      },
+      {
+        "id": "st19_w3",
+        "word": "surrounding",
+        "cambridgeSlug": "surrounding",
+        "ipa": "/səˈraʊn.dɪŋ/",
+        "pos": "adj",
+        "meaning": "bao quanh, lân cận",
+        "note": "Trọng âm rơi vào âm tiết thứ hai (-ROUN-); âm đầu giảm nhẹ thành /sə/.",
+        "usage": ""
+      },
+      {
+        "id": "st19_w4",
+        "word": "vehicle",
+        "cambridgeSlug": "vehicle",
+        "ipa": "/ˈviː.ə.kəl/",
+        "pos": "n",
+        "meaning": "phương tiện giao thông (xe cộ)",
+        "note": "Chữ h hoàn toàn câm (/ˈviː.ə.kəl/, KHÔNG đọc /hɪ/); trọng âm rơi vào âm tiết đầu.",
+        "usage": "Danh từ bao quát dùng trong luật giao thông và biển báo (bao gồm ô tô, xe tải, xe máy...), trang trọng hơn \"car\"."
+      },
+      {
+        "id": "st19_w5",
+        "word": "located",
+        "cambridgeSlug": "located",
+        "ipa": "/ˈloʊ.keɪ.t̬ɪd/",
+        "pos": "adj / pp",
+        "meaning": "tọa lạc, nằm ở vị trí",
+        "note": "Trong tiếng Anh-Mỹ, trọng âm rơi vào âm đầu (LO-ca-ted), chữ t đọc thành Flap T (/t̬/).",
+        "usage": ""
+      },
+      {
+        "id": "st19_w6",
+        "word": "complex",
+        "cambridgeSlug": "complex",
+        "ipa": "/ˈkɑːm.pleks/",
+        "pos": "n",
+        "meaning": "khu phức hợp, khu chung cư",
+        "note": "Khi làm danh từ, trọng âm rơi vào âm tiết đầu (COM-plex) với nguyên âm /ɑː/ giọng Mỹ.",
+        "usage": "Chỉ một quần thể gồm nhiều tòa nhà chung cư hoặc văn phòng dùng chung khuôn viên và bãi đỗ xe (\"apartment complex\")."
+      },
+      {
+        "id": "st19_w7",
+        "word": "necessary",
+        "cambridgeSlug": "necessary",
+        "ipa": "/ˈnes.ə.ser.i/",
+        "pos": "adj",
+        "meaning": "cần thiết, thiết yếu",
+        "note": "Trọng âm chính âm đầu (NES-), trọng âm phụ âm ba (-ser-); chú ý chính tả 1 chữ c và 2 chữ s.",
+        "usage": ""
+      },
+      {
+        "id": "st19_w8",
+        "word": "avoid",
+        "cambridgeSlug": "avoid",
+        "ipa": "/əˈvɔɪd/",
+        "pos": "v",
+        "meaning": "tránh, né tránh",
+        "note": "Trọng âm âm tiết thứ hai (-VOID); nguyên âm đôi /ɔɪ/ rõ và âm cuối /d/.",
+        "usage": ""
+      },
+      {
+        "id": "st19_w9",
+        "word": "cooperation",
+        "cambridgeSlug": "cooperation",
+        "ipa": "/koʊˌɑː.pəˈreɪ.ʃən/",
+        "pos": "n",
+        "meaning": "sự hợp tác, phối hợp",
+        "note": "5 âm tiết, trọng âm chính rơi vào -RA- (/ˈreɪ/); chú ý viết liền hai chữ o (co-op).",
+        "usage": "Từ khóa kinh điển trong văn phong thông báo công cộng & thư tín doanh nghiệp khi nhờ người dân/khách hàng tuân thủ quy định tạm thời."
+      }
+    ],
+    "phrases": [
+      {
+        "id": "st19_p1",
+        "word": "would like to remind you",
+        "speakText": "would like to remind you",
+        "ipa": "/wʊd laɪk tə rɪˈmaɪnd ju/",
+        "pos": "phrase",
+        "meaning": "trân trọng nhắc nhở quý vị",
+        "note": "\"to\" giảm âm thành /tə/; âm /d/ cuối \"remind\" đồng hóa sang \"you\" thành /rɪˈmaɪn.dʒu/.",
+        "usage": "Cụm mở đầu thông báo lịch sự, chuẩn mực của cơ quan thành phố hoặc ban quản lý tòa nhà thay cho \"We want to tell you\"."
+      },
+      {
+        "id": "st19_p2",
+        "word": "take place",
+        "speakText": "take place",
+        "ipa": "/teɪk pleɪs/",
+        "pos": "phr.v",
+        "meaning": "diễn ra, được tổ chức",
+        "note": "Cả hai từ đều mang trọng âm; âm /k/ nối nhẹ sang phụ âm /p/ của \"place\".",
+        "usage": "Dùng cho các sự kiện đã lên kế hoạch trước (hội nghị, giải chạy, lễ hội); khác với \"happen\" thường dùng cho việc bất ngờ."
+      },
+      {
+        "id": "st19_p3",
+        "word": "shut down",
+        "speakText": "shut down",
+        "ipa": "/ʃʌt daʊn/",
+        "pos": "phr.v",
+        "meaning": "đóng cửa, phong tỏa, ngừng hoạt động",
+        "note": "Âm /t/ cuối \"shut\" bị chặn hơi (Stop T) trước âm /d/ của \"down\".",
+        "usage": "Trong bối cảnh giao thông, \"shut down a road\" mang sắc thái phong tỏa, cấm xe lưu thông hoàn toàn trong một khung giờ nhất định."
+      },
+      {
+        "id": "st19_p4",
+        "word": "for vehicle use",
+        "speakText": "for vehicle use",
+        "ipa": "/fɚ ˈviː.ə.kəl juːs/",
+        "pos": "prep.phr",
+        "meaning": "dành cho phương tiện lưu thông",
+        "note": "\"for\" giảm âm thành /fɚ/; \"use\" ở đây là danh từ nên đọc âm gió /s/ (không đọc /z/).",
+        "usage": ""
+      },
+      {
+        "id": "st19_p5",
+        "word": "to the south of",
+        "speakText": "to the south of",
+        "ipa": "/tə ðə saʊθ əv/",
+        "pos": "prep.phr",
+        "meaning": "ở phía nam của",
+        "note": "Âm /θ/ cuối \"south\" nối liền sang nguyên âm /ə/ của \"of\" (/saʊ.θəv/).",
+        "usage": "Cấu trúc chỉ phương hướng địa lý chuẩn xác trong tiếng Anh (\"to the north/south/east/west of + N\")."
+      },
+      {
+        "id": "st19_p6",
+        "word": "if necessary",
+        "speakText": "if necessary",
+        "ipa": "/ɪf ˈnes.ə.ser.i/",
+        "pos": "phrase",
+        "meaning": "nếu thực sự cần thiết",
+        "note": "Dạng rút gọn của \"if it is necessary\"; đọc liền mạch không ngắt nghỉ.",
+        "usage": "Cách nhắc nhở khéo léo, nhã nhặn trong thông báo cộng đồng nhằm hạn chế người dân lạm dụng bãi đỗ xe dự phòng."
+      },
+      {
+        "id": "st19_p7",
+        "word": "within walking distance",
+        "speakText": "within walking distance",
+        "ipa": "/wɪˈðɪn ˈwɔː.kɪŋ ˈdɪs.təns/",
+        "pos": "prep.phr",
+        "meaning": "trong khoảng cách có thể đi bộ được",
+        "note": "\"within\" nhấn âm tiết hai (-thin); chữ l trong \"walking\" hoàn toàn câm.",
+        "usage": "Collocation cực kỳ tự nhiên trong tiếng Anh giao tiếp và bất động sản để chỉ khoảng cách gần, tiện đi bộ mà không cần lái xe."
+      },
+      {
+        "id": "st19_p8",
+        "word": "make something a success",
+        "speakText": "make something a success",
+        "ipa": "/meɪk ˈsʌm.θɪŋ ə səkˈses/",
+        "pos": "collocation",
+        "meaning": "góp phần làm nên thành công cho...",
+        "note": "\"success\" nhấn âm tiết hai (-CESS), kết thúc bằng âm /s/.",
+        "usage": "Cấu trúc kết bài truyền cảm hứng, đề cao vai trò đóng góp của cư dân/người nghe vào thành công chung của sự kiện."
+      }
+    ],
+    "tips": [
+      {
+        "title": "remind you",
+        "ipa": "/rɪˈmaɪn.dʒuː/",
+        "desc": "Đồng hóa âm (Assimilation): Âm /d/ cuối remind hòa vào âm /j/ đầu you tạo thành âm /dʒ/ (nghe như re-mine-joo)."
+      },
+      {
+        "title": "September 19th",
+        "ipa": "/sepˈtem.bɚ naɪnˈtiːnθ/",
+        "desc": "Phân biệt trọng âm số đếm: 19th nhấn mạnh âm tiết hai (-teenth) kèm âm gió /θ/ ở cuối, tránh nhầm với 90th."
+      },
+      {
+        "title": "shut down",
+        "ipa": "/ʃʌt̚ daʊn/",
+        "desc": "Chặn âm cuối (Stop T): Âm /t/ cuối shut bị chặn hơi trước âm /d/ của down, không bật ra tiếng t rõ ràng."
+      },
+      {
+        "title": "from 7 am to 10 am",
+        "ipa": "/frəm ˈse.və.neɪˈem tə ˈte.neɪˈem/",
+        "desc": "Âm /n/ cuối seven và ten nối liền sang chữ cái A (/eɪ/) của am (nghe như se-və-nay-em, te-nay-em)."
+      },
+      {
+        "title": "located to the south of",
+        "ipa": "/ˈloʊ.keɪ.dɪd tə ðə saʊ.θəv/",
+        "desc": "to giảm âm thành /tə/, còn âm /θ/ cuối south nối thẳng sang of tạo thành /saʊ.θəv/."
+      },
+      {
+        "title": "within walking distance",
+        "ipa": "/wɪˈðɪn ˈwɔː.kɪŋ ˈdɪs.təns/",
+        "desc": "within nhấn âm tiết hai (-thin), đuôi -ing của walking nối mượt sang phụ âm /d/ của distance."
+      }
+    ],
+    "grammar": [
+      {
+        "badge": "1. Thì Tương lai tiếp diễn (Future Continuous)",
+        "title": "Thông báo sự kiện theo lịch trình trang trọng",
+        "formula": "will be + V-ing + on [Ngày cụ thể]",
+        "example": "\"The City of Chicago would like to remind you that the annual marathon race will be taking place on September 19th.\"",
+        "speakText": "The City of Chicago would like to remind you that the annual marathon race will be taking place on September 19th.",
+        "explanation": "Cụm động từ take place (diễn ra) là nội động từ nên không bao giờ chia bị động (không dùng will be taken place); đi với ngày tháng cụ thể luôn dùng giới từ on."
+      },
+      {
+        "badge": "2. Mệnh đề quan hệ không xác định với \"Which\"",
+        "title": "Bổ sung thông tin vị trí cho tên riêng",
+        "formula": "Tên riêng (địa danh), which + be located + hướng/vị trí...",
+        "example": "\"Penn Avenue, which is located to the south of the apartment complex will still be open...\"",
+        "speakText": "Penn Avenue, which is located to the south of the apartment complex, will still be open, and have free parking for residents of this complex.",
+        "explanation": "Sau danh từ riêng (Penn Avenue) có dấu phẩy thì bắt buộc dùng which, tuyệt đối không được thay bằng that hay where (vì phía sau thiếu chủ ngữ)."
+      },
+      {
+        "badge": "3. Câu bị động Tương lai đơn & Cụm động từ",
+        "title": "Thông báo phong tỏa tuyến đường tạm thời",
+        "formula": "S + V-ing (rút gọn) + will be + V3/ed (shut down)",
+        "example": "\"Park, Range, and Smith roads surrounding this apartment building will be shut down for vehicle use from 7 am to 10 am.\"",
+        "speakText": "Park, Range, and Smith roads surrounding this apartment building will be shut down for vehicle use from 7 am to 10 am.",
+        "explanation": "surrounding là phân từ hiện tại rút gọn mệnh đề quan hệ chủ động (which surround); động từ shut có 3 cột giống nhau (shut - shut - shut)."
+      },
+      {
+        "badge": "4. Cấu trúc khuyên nhủ \"Suggest + S + V-inf\"",
+        "title": "Đưa ra đề xuất với thức giả định (Subjunctive)",
+        "formula": "suggest + (that) + S + (should) + V-inf",
+        "example": "\"We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.\"",
+        "speakText": "We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.",
+        "explanation": "Không bao giờ dùng suggest someone to do. Khi có chủ ngữ theo sau (you, he, she...), động từ luôn để nguyên thể (stay / go)."
+      },
+      {
+        "badge": "5. Giới từ \"In + V-ing\" & Cấu trúc \"Make + O + N\"",
+        "title": "Lời cảm ơn chuẩn mực cuối thông báo công cộng",
+        "formula": "Thank you for your cooperation in + V-ing  |  make + O + a success",
+        "example": "\"Thank you for your cooperation in making the Chicago Marathon a success.\"",
+        "speakText": "Thank you for your cooperation in making the Chicago Marathon a success.",
+        "explanation": "Sau giới từ in động từ phải chia dạng V-ing (making); danh từ success khi mang nghĩa \"một sự kiện thành công\" là danh từ đếm được nên có mạo từ a (a success)."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "st19_q1",
+        "part": "Part 4 • Mục đích thông báo",
+        "question": "1. Why is the City of Chicago making this announcement?",
+        "options": [
+          "(A) To recruit volunteers for an upcoming sports event",
+          "(B) To inform residents about temporary road closures for a marathon",
+          "(C) To announce construction work on Penn Avenue",
+          "(D) To advertise paid parking spaces near an apartment building"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Thông báo nhằm nhắc cư dân về giải chạy marathon thường niên ngày 19/9 khiến một số tuyến đường xung quanh chung cư bị phong tỏa từ 7h đến 10h sáng."
+      },
+      {
+        "id": "st19_q2",
+        "part": "Part 4 • Chi tiết địa điểm & đỗ xe",
+        "question": "2. What is stated about Penn Avenue?",
+        "options": [
+          "(A) It will be closed to all vehicles until 10 A.M.",
+          "(B) It is located to the north of the apartment complex.",
+          "(C) It will remain open and offer free parking for residents.",
+          "(D) It is the starting point of the Chicago Marathon."
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Đại lộ Penn nằm ở phía nam khu chung cư vẫn mở cửa bình thường và có chỗ đỗ xe miễn phí cho cư dân: \"Penn Avenue... will still be open, and have free parking for residents of this complex.\""
+      },
+      {
+        "id": "st19_q3",
+        "part": "Part 4 • Khuyến nghị hành động",
+        "question": "3. What are residents advised to do between 7 A.M. and 10 A.M.?",
+        "options": [
+          "(A) Move their cars onto Park, Range, or Smith roads",
+          "(B) Remain at home or travel on foot to nearby places",
+          "(C) Contact the city office for a parking permit",
+          "(D) Take public buses along Penn Avenue"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Thành phố khuyên cư dân ở trong căn hộ hoặc đi bộ đến những nơi gần nhà để tránh kẹt xe: \"We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.\""
+      },
+      {
+        "id": "st19_q4",
+        "part": "Part 5 • Từ vựng & Phân từ rút gọn",
+        "question": "4. All streets _______ the downtown convention center will be closed to traffic during the festival.",
+        "options": [
+          "(A) surround",
+          "(B) surrounded",
+          "(C) surrounding",
+          "(D) surrounds"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) surrounding — Rút gọn mệnh đề quan hệ dạng chủ động (which surround the downtown convention center) ta dùng hiện tại phân từ surrounding."
+      },
+      {
+        "id": "st19_q5",
+        "part": "Part 5 • Từ loại (Word Form)",
+        "question": "5. Thank you for your continued _______ in keeping the residential parking area clean and safe.",
+        "options": [
+          "(A) cooperate",
+          "(B) cooperative",
+          "(C) cooperatively",
+          "(D) cooperation"
+        ],
+        "correctIndex": 3,
+        "explanation": "Đáp án đúng: (D) cooperation — Sau tính từ sở hữu your và tính từ continued cần một danh từ: cooperation (sự hợp tác)."
+      },
+      {
+        "id": "st19_q6",
+        "part": "Part 5 • Ngữ pháp (Thức giả định sau Suggest)",
+        "question": "6. Due to heavy morning traffic, city officials suggest that commuters _______ alternative routes.",
+        "options": [
+          "(A) take",
+          "(B) taking",
+          "(C) to take",
+          "(D) took"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) take — Sau động từ suggest + (that) + S, động từ luôn chia ở dạng nguyên thể không \"to\" (thức giả định): take."
+      }
+    ]
+  },
   {
     "id": "lesson_short_talk_18",
     "title": "Short Talk 18: Managing University Application Stress",
@@ -1237,7 +1631,10 @@
       isPlayingAll: false,
       playTimeout: null,
       currentAudio: null,
-      activePlayRunId: 0
+      activePlayRunId: 0,
+      quizExpanded: false,
+      quizAnswers: {},
+      quizGraded: false
     };
 
     /* ==================== GITHUB REST API SYNC (LESSONS.JSON) ==================== */
@@ -1453,8 +1850,13 @@
             const idx = lessons.findIndex(l => l.id === emb.id || (emb.url && l.url === emb.url));
             if (idx === -1) {
               lessons.unshift(emb);
-            } else if (emb.grammar && (!lessons[idx].grammar || lessons[idx].grammar.length === 0)) {
-              lessons[idx].grammar = emb.grammar;
+            } else {
+              if (emb.grammar && (!lessons[idx].grammar || lessons[idx].grammar.length === 0)) {
+                lessons[idx].grammar = emb.grammar;
+              }
+              if (emb.quiz && (!lessons[idx].quiz || lessons[idx].quiz.length === 0)) {
+                lessons[idx].quiz = emb.quiz;
+              }
             }
           });
         } catch (_) {
@@ -1579,6 +1981,7 @@
                 <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 font-medium">${vCount} từ đơn</span>
                 <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-medium">${pCount} cụm từ</span>
                 ${lesson.grammar?.length ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">${lesson.grammar.length} ngữ pháp</span>` : ''}
+                ${lesson.quiz?.length ? `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-medium">${lesson.quiz.length} câu TOEIC</span>` : ''}
                 ${lesson.rawHtml ? '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">Có HTML gốc</span>' : ''}
               </div>
             </div>
@@ -1828,6 +2231,16 @@
           const explanation = rawExp.replace(/^Phân tích\s*&\s*Bẫy TOEIC:\s*/i, '').trim();
           return title ? { badge, title, formula, example, speakText, explanation } : null;
         }).filter(Boolean),
+        quiz: (() => {
+          const qMatch = htmlString.match(/const\s+QUIZ_DATA\s*=\s*(\[[\s\S]*?\]);/);
+          if (qMatch) {
+            try {
+              const parsedQuiz = Function('"use strict";return (' + qMatch[1] + ')')();
+              if (Array.isArray(parsedQuiz)) return parsedQuiz;
+            } catch (_) {}
+          }
+          return [];
+        })(),
         rawHtml: keepRawHtml ? htmlString : null
       };
     }
@@ -2009,8 +2422,162 @@
         grammarSec.classList.add('hidden');
       }
 
+      studyState.quizExpanded = false;
+      studyState.quizAnswers = {};
+      studyState.quizGraded = false;
+      setupStudyQuizSection(lesson);
+
       switchView('study');
       renderStudyTable();
+    }
+
+    function setupStudyQuizSection(lesson) {
+      const quizSec = document.getElementById('study-quiz-section');
+      const quizBadge = document.getElementById('study-quiz-badge');
+      const toggleLabel = document.getElementById('toggle-study-quiz-label');
+      const toggleIcon = document.getElementById('toggle-study-quiz-icon');
+      const toggleBtn = document.getElementById('btn-toggle-study-quiz');
+      const panel = document.getElementById('study-quiz-panel');
+      const scoreBadge = document.getElementById('study-quiz-score-badge');
+
+      if (!lesson.quiz || lesson.quiz.length === 0) {
+        quizSec.classList.add('hidden');
+        return;
+      }
+
+      quizSec.classList.remove('hidden');
+      const count = lesson.quiz.length;
+      quizBadge.textContent = `Part 4 & Part 5 • ${count} Câu`;
+      panel.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleLabel.textContent = `Mở bài tập trắc nghiệm TOEIC (Part 4 & Part 5 • ${count} Câu)`;
+      toggleIcon.classList.remove('rotate-180');
+      toggleBtn.className = 'self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer';
+      scoreBadge.classList.add('hidden');
+      scoreBadge.classList.remove('inline-flex');
+      renderStudyQuiz();
+    }
+
+    function toggleStudyQuizPanel() {
+      const lesson = lessons.find(l => l.id === studyState.lessonId);
+      const count = lesson?.quiz?.length || 0;
+      studyState.quizExpanded = !studyState.quizExpanded;
+
+      const toggleBtn = document.getElementById('btn-toggle-study-quiz');
+      const toggleLabel = document.getElementById('toggle-study-quiz-label');
+      const toggleIcon = document.getElementById('toggle-study-quiz-icon');
+      const panel = document.getElementById('study-quiz-panel');
+
+      toggleBtn.setAttribute('aria-expanded', String(studyState.quizExpanded));
+      if (studyState.quizExpanded) {
+        panel.classList.remove('hidden');
+        toggleLabel.textContent = 'Thu gọn bài tập trắc nghiệm TOEIC';
+        toggleIcon.classList.add('rotate-180');
+        toggleBtn.className = 'self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer';
+      } else {
+        panel.classList.add('hidden');
+        toggleLabel.textContent = `Mở bài tập trắc nghiệm TOEIC (Part 4 & Part 5 • ${count} Câu)`;
+        toggleIcon.classList.remove('rotate-180');
+        toggleBtn.className = 'self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer';
+      }
+    }
+
+    function selectStudyQuizOption(qId, optIdx) {
+      if (studyState.quizGraded) return;
+      studyState.quizAnswers[qId] = optIdx;
+      renderStudyQuiz();
+    }
+
+    function renderStudyQuiz() {
+      const lesson = lessons.find(l => l.id === studyState.lessonId);
+      const grid = document.getElementById('study-quiz-grid');
+      if (!lesson || !lesson.quiz || !grid) return;
+
+      grid.innerHTML = lesson.quiz.map((q, qIdx) => {
+        const qKey = q.id || ('q_' + qIdx);
+        const userChoice = studyState.quizAnswers[qKey];
+
+        const optionsHtml = (q.options || []).map((optText, idx) => {
+          const isChecked = userChoice === idx;
+          let labelStyle = 'bg-white border-slate-200 hover:border-indigo-300 text-slate-700';
+
+          if (studyState.quizGraded) {
+            if (idx === q.correctIndex) {
+              labelStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+            } else if (isChecked && idx !== q.correctIndex) {
+              labelStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+            } else {
+              labelStyle = 'bg-white/70 border-slate-200 text-slate-500';
+            }
+          } else if (isChecked) {
+            labelStyle = 'bg-indigo-50/80 border-indigo-500 text-indigo-900 font-medium';
+          }
+
+          return `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg border ${labelStyle} text-xs sm:text-[13px] transition cursor-pointer">
+              <input type="radio" name="study_quiz_${escapeHTML(qKey)}" value="${idx}" ${isChecked ? 'checked' : ''} ${studyState.quizGraded ? 'disabled' : ''} onchange="selectStudyQuizOption('${escapeHTML(qKey)}', ${idx})" class="mt-0.5 text-indigo-600 focus:ring-indigo-500">
+              <span class="leading-snug">${escapeHTML(optText)}</span>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <article class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-bold">
+                ${escapeHTML(q.part || 'TOEIC Practice')}
+              </span>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug">${escapeHTML(q.question)}</h4>
+              <div class="space-y-1.5">${optionsHtml}</div>
+            </div>
+            ${studyState.quizGraded && q.explanation ? `
+              <div class="mt-1 p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+                ${escapeHTML(q.explanation)}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function gradeStudyQuiz() {
+      const lesson = lessons.find(l => l.id === studyState.lessonId);
+      if (!lesson || !lesson.quiz || lesson.quiz.length === 0) return;
+
+      const total = lesson.quiz.length;
+      const answeredCount = lesson.quiz.filter((q, idx) => {
+        const qKey = q.id || ('q_' + idx);
+        return studyState.quizAnswers[qKey] !== null && studyState.quizAnswers[qKey] !== undefined;
+      }).length;
+
+      if (answeredCount < total) {
+        showToast(`Bạn mới chọn ${answeredCount}/${total} câu, nhưng hệ thống vẫn chấm điểm ngay!`, 'warning');
+      }
+
+      studyState.quizGraded = true;
+      let score = 0;
+      lesson.quiz.forEach((q, idx) => {
+        const qKey = q.id || ('q_' + idx);
+        if (studyState.quizAnswers[qKey] === q.correctIndex) score++;
+      });
+
+      const scoreBadge = document.getElementById('study-quiz-score-badge');
+      const scoreValue = document.getElementById('study-quiz-score-value');
+      scoreValue.textContent = `${score} / ${total}`;
+      scoreBadge.classList.remove('hidden');
+      scoreBadge.classList.add('inline-flex');
+      renderStudyQuiz();
+      showToast(`Hoàn thành! Bạn đạt ${score}/${total} câu đúng.`, score >= Math.ceil(total * 0.8) ? 'success' : 'info');
+    }
+
+    function resetStudyQuiz() {
+      studyState.quizAnswers = {};
+      studyState.quizGraded = false;
+      const scoreBadge = document.getElementById('study-quiz-score-badge');
+      scoreBadge.classList.add('hidden');
+      scoreBadge.classList.remove('inline-flex');
+      renderStudyQuiz();
+      showToast('Đã đặt lại bài trắc nghiệm TOEIC.', 'info');
     }
 
     function switchStudyTab(tab) {
