@@ -1,5 +1,355 @@
 [
   {
+    "id": "lesson_1797238544094_y4op",
+    "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797238544094,
+    "createdAt": "2026-12-14",
+    "vocab": [
+      {
+        "id": "imp_w1_0",
+        "word": "residents",
+        "speakText": "residents",
+        "ipa": "/ˈrez.ə.dənts/",
+        "pos": "n",
+        "meaning": "cư dân, người dân sinh sống",
+        "note": "Trọng âm âm tiết đầu (RES-i-dents); chữ s ở giữa đọc hữu thanh là /z/.",
+        "usage": "Danh từ chuẩn mực trong thông báo của tòa nhà, khu dân cư hoặc chính quyền địa phương (khác với \"citizens\" mang nghĩa công dân quốc gia).",
+        "cambridgeSlug": "resident"
+      },
+      {
+        "id": "imp_w2_1",
+        "word": "annual",
+        "speakText": "annual",
+        "ipa": "/ˈæn.ju.əl/",
+        "pos": "adj",
+        "meaning": "thường niên, diễn ra hằng năm",
+        "note": "Trọng âm âm tiết đầu (AN-nu-al); chú ý âm bán nguyên âm /j/ nối sang /u.əl/.",
+        "usage": "Từ khóa kinh điển của TOEIC dùng cho các sự kiện, báo cáo hoặc hội nghị tổ chức mỗi năm một lần.",
+        "cambridgeSlug": "annual"
+      },
+      {
+        "id": "imp_w3_2",
+        "word": "surrounding",
+        "speakText": "surrounding",
+        "ipa": "/səˈraʊn.dɪŋ/",
+        "pos": "adj / v",
+        "meaning": "bao quanh, xung quanh",
+        "note": "Trọng âm rơi vào âm tiết thứ 2 (-ROUN-); âm đầu giảm nhẹ thành /sə/.",
+        "usage": "Mô tả các tuyến đường, khu vực tiếp giáp ngay sát xung quanh một công trình hay địa điểm trung tâm.",
+        "cambridgeSlug": "surrounding"
+      },
+      {
+        "id": "imp_w4_3",
+        "word": "vehicle",
+        "speakText": "vehicle",
+        "ipa": "/ˈviː.ə.kəl/",
+        "pos": "n",
+        "meaning": "phương tiện giao thông, xe cộ",
+        "note": "Chữ h ở giữa hoàn toàn câm (đọc là VEE-uh-kul, KHÔNG đọc là vi-hái-cồ).",
+        "usage": "Thuật ngữ hành chính, giao thông bao quát mọi loại xe cơ giới (ô tô, xe tải, xe máy...) thay cho \"cars\".",
+        "cambridgeSlug": "vehicle"
+      },
+      {
+        "id": "imp_w5_4",
+        "word": "located",
+        "speakText": "located",
+        "ipa": "/ˈloʊ.keɪ.t̬ɪd/",
+        "pos": "adj / v",
+        "meaning": "tọa lạc, nằm ở vị trí",
+        "note": "Giọng Mỹ có thể nhấn âm 1 (LO-ca-ted) hoặc âm 2; chữ t cuối biến thành Flap T.",
+        "usage": "Dùng phổ biến khi chỉ đường hoặc mô tả vị trí cố định của tòa nhà, chi nhánh hay bãi đỗ xe.",
+        "cambridgeSlug": "located"
+      },
+      {
+        "id": "imp_w6_5",
+        "word": "complex",
+        "speakText": "complex",
+        "ipa": "/ˈkɑːm.pleks/",
+        "pos": "n",
+        "meaning": "khu phức hợp, khu chung cư",
+        "note": "Khi làm danh từ trọng âm rơi vào âm tiết đầu (COM-plex); khi làm tính từ nhấn âm 2.",
+        "usage": "Chỉ một quần thể gồm nhiều tòa nhà hoặc tiện ích liên kết với nhau (ví dụ: apartment complex, sports complex).",
+        "cambridgeSlug": "complex"
+      },
+      {
+        "id": "imp_w7_6",
+        "word": "necessary",
+        "speakText": "necessary",
+        "ipa": "/ˈnes.ə.ser.i/",
+        "pos": "adj",
+        "meaning": "cần thiết, bắt buộc",
+        "note": "4 âm tiết rõ ràng trong giọng Mỹ (NES-uh-ser-ee), trọng âm chính ở âm đầu.",
+        "usage": "Thường xuất hiện trong các hướng dẫn lịch sự nhằm hạn chế việc sử dụng tài nguyên chung trừ khi thực sự cần.",
+        "cambridgeSlug": "necessary"
+      },
+      {
+        "id": "imp_w8_7",
+        "word": "avoid",
+        "speakText": "avoid",
+        "ipa": "/əˈvɔɪd/",
+        "pos": "v",
+        "meaning": "tránh, né tránh",
+        "note": "Trọng âm rơi vào âm tiết thứ 2 (-VOID); âm đầu giảm nhẹ thành /ə/.",
+        "usage": "Động từ trực tiếp đi kèm danh từ hoặc V-ing (avoid traffic / avoid driving) để khuyên phòng tránh rắc rối.",
+        "cambridgeSlug": "avoid"
+      },
+      {
+        "id": "imp_w9_8",
+        "word": "cooperation",
+        "speakText": "cooperation",
+        "ipa": "/koʊˌɑː.pəˈreɪ.ʃən/",
+        "pos": "n",
+        "meaning": "sự hợp tác, phối hợp",
+        "note": "5 âm tiết, trọng âm chính rơi vào -RA- (/ˈreɪ/); đuôi -tion đọc là /ʃən/.",
+        "usage": "Từ khóa kinh điển trong câu kết thông báo công cộng (\"Thank you for your cooperation\") nhằm cảm ơn sự tuân thủ quy định.",
+        "cambridgeSlug": "cooperation"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "imp_p1_9",
+        "word": "would like to remind you",
+        "speakText": "would like to remind you",
+        "ipa": "/wʊd laɪk tə rɪˈmaɪn.dʒuː/",
+        "pos": "v.phr",
+        "meaning": "xin trân trọng nhắc nhở quý vị",
+        "note": "\"to\" giảm âm thành /tə/; \"remind you\" nối âm thành /rɪˈmaɪn.dʒuː/.",
+        "usage": "Cách mở đầu thông báo lịch sự, trang trọng của ban quản lý hoặc cơ quan chức năng khi nhắc lại lịch trình quan trọng."
+      },
+      {
+        "id": "imp_p2_10",
+        "word": "take place",
+        "speakText": "take place",
+        "ipa": "/teɪk pleɪs/",
+        "pos": "v.phr",
+        "meaning": "diễn ra, được tổ chức",
+        "note": "Cả hai từ đều mang trọng âm; chú ý âm gió /s/ ở cuối \"place\".",
+        "usage": "Đồng nghĩa với \"happen\" hoặc \"occur\" nhưng mang sắc thái có kế hoạch, tổ chức bài bản cho các sự kiện."
+      },
+      {
+        "id": "imp_p3_11",
+        "word": "shut down",
+        "speakText": "shut down",
+        "ipa": "/ʃʌt daʊn/",
+        "pos": "phr.v",
+        "meaning": "đóng cửa, phong tỏa tạm thời",
+        "note": "Âm /t/ cuối \"shut\" chặn hơi (Stop T) trước âm /d/ của \"down\".",
+        "usage": "Dùng cho việc tạm ngừng hoạt động của tuyến đường, hệ thống hoặc cơ sở trong một khoảng thời gian xác định."
+      },
+      {
+        "id": "imp_p4_12",
+        "word": "for vehicle use",
+        "speakText": "for vehicle use",
+        "ipa": "/fɚ ˈviː.ə.kəl juːs/",
+        "pos": "prep.phr",
+        "meaning": "đối với việc lưu thông của xe cộ",
+        "note": "\"for\" giảm âm thành /fɚ/; danh từ \"use\" đọc âm cuối vô thanh /s/ (khác động từ /z/).",
+        "usage": ""
+      },
+      {
+        "id": "imp_p5_13",
+        "word": "to the south of",
+        "speakText": "to the south of",
+        "ipa": "/tə ðə saʊ.θəv/",
+        "pos": "prep.phr",
+        "meaning": "ở phía nam của",
+        "note": "Âm cuối /θ/ của \"south\" nối mượt sang nguyên âm /ə/ của \"of\".",
+        "usage": "Cụm chỉ phương hướng địa lý nằm bên ngoài ranh giới của một khu vực (khác với \"in the south of\" là nằm bên trong)."
+      },
+      {
+        "id": "imp_p6_14",
+        "word": "if necessary",
+        "speakText": "if necessary",
+        "ipa": "/ɪf ˈnes.ə.ser.i/",
+        "pos": "phr",
+        "meaning": "nếu thực sự cần thiết",
+        "note": "Cụm rút gọn từ \"if it is necessary\", đọc liền mạch với trọng âm ở \"NES-\".",
+        "usage": ""
+      },
+      {
+        "id": "imp_p7_15",
+        "word": "within walking distance",
+        "speakText": "within walking distance",
+        "ipa": "/wɪˈðɪn ˈwɑː.kɪŋ ˈdɪs.təns/",
+        "pos": "prep.phr",
+        "meaning": "trong khoảng cách có thể đi bộ được",
+        "note": "Trọng âm \"within\" rơi vào âm tiết 2; \"distance\" kết thúc bằng âm /s/.",
+        "usage": "Collocation cực kỳ tự nhiên trong đời sống và bất động sản để chỉ địa điểm ở rất gần, tiện đi bộ mà không cần lái xe."
+      },
+      {
+        "id": "imp_p8_16",
+        "word": "make something a success",
+        "speakText": "make something a success",
+        "ipa": "/meɪk ˈsʌm.θɪŋ ə səkˈses/",
+        "pos": "v.phr",
+        "meaning": "giúp điều gì đó thành công tốt đẹp",
+        "note": "Trọng âm \"success\" rơi vào âm tiết 2 (-CESS), âm đầu giảm thành /sək/.",
+        "usage": "Cách diễn đạt trang trọng và giàu tính khích lệ khi kêu gọi sự chung tay của cộng đồng cho một sự kiện chung."
+      }
+    ],
+    "tips": [
+      {
+        "title": "remind you",
+        "ipa": "/rɪˈmaɪn.dʒuː/",
+        "desc": "Âm cuối /d/ của remind đồng hóa với âm /j/ của you tạo thành âm /dʒ/ (nghe như re-mine-joo)."
+      },
+      {
+        "title": "September 19th",
+        "ipa": "/sepˈtem.bɚ ˌnaɪnˈtiːnθ/",
+        "desc": "Chú ý trọng âm rơi vào âm tiết thứ 2 của 19th (-TEENth) kèm âm gió /θ/ ở cuối để phân biệt với 90th."
+      },
+      {
+        "title": "shut down",
+        "ipa": "/ʃʌt daʊn/",
+        "desc": "Âm /t/ cuối shut bị chặn hơi (Stop T) và nối thẳng sang âm /d/ của down, không bật hơi tách rời."
+      },
+      {
+        "title": "from 7 am to 10 am",
+        "ipa": "/frəm ˈsev.ə.neɪˈem tə ˈte.neɪˈem/",
+        "desc": "Âm cuối /n/ của seven và ten nối trực tiếp sang a.m. (nghe như se-və-nay-em và te-nay-em), còn to giảm thành /tə/."
+      },
+      {
+        "title": "located to the south of",
+        "ipa": "/ˈloʊ.keɪ.t̬ɪd tə ðə saʊ.θəv/",
+        "desc": "Chữ t trong located đọc thành Flap T (/t̬/), còn âm gió /θ/ cuối south nối mượt sang of (/saʊ.θəv/)."
+      },
+      {
+        "title": "within walking distance",
+        "ipa": "/wɪˈðɪn ˈwɑː.kɪŋ ˈdɪs.təns/",
+        "desc": "Trọng âm within rơi vào âm tiết 2 (-THIN); cụm walking distance đọc liền mạch với trọng âm chính ở WALK- và DIS-."
+      }
+    ],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Thì Tương lai tiếp diễn (Future Continuous)",
+        "title": "Thông báo sự kiện chắc chắn diễn ra theo lịch trình",
+        "formula": "S + will be + V-ing + on + Month + Ordinal Date",
+        "example": "\"The City of Chicago would like to remind you that the annual marathon race will be taking place on September 19th.\"",
+        "speakText": "The City of Chicago would like to remind you that the annual marathon race will be taking place on September 19th.",
+        "explanation": "Cụm động từ take place (diễn ra) là nội động từ nên không bao giờ chia bị động (không dùng will be taken place); giới từ đi với ngày cụ thể luôn là on."
+      },
+      {
+        "badge": "2. Câu bị động Tương lai đơn & Hiện tại phân từ",
+        "title": "Thông báo phong tỏa tuyến đường quanh tòa nhà",
+        "formula": "N + surrounding + O + will be + V3/ed (shut down)",
+        "example": "\"Park, Range, and Smith roads surrounding this apartment building will be shut down for vehicle use from 7 am to 10 am.\"",
+        "speakText": "Park, Range, and Smith roads surrounding this apartment building will be shut down for vehicle use from 7 am to 10 am.",
+        "explanation": "surrounding là rút gọn mệnh đề quan hệ chủ động (which surround...), còn shut có 3 cột giống nhau (shut - shut - shut)."
+      },
+      {
+        "badge": "3. Mệnh đề quan hệ không xác định với \"Which\"",
+        "title": "Bổ sung vị trí địa lý cho tên đường xác định",
+        "formula": "Proper Noun, which is located to the + direction + of + N, V...",
+        "example": "\"Penn Avenue, which is located to the south of the apartment complex will still be open...\"",
+        "speakText": "Penn Avenue, which is located to the south of the apartment complex will still be open, and have free parking for residents of this complex.",
+        "explanation": "Sau dấu phẩy không được dùng that mà bắt buộc dùng which; cụm chỉ phương hướng bên ngoài một địa điểm dùng to the south of."
+      },
+      {
+        "badge": "4. Cấu trúc \"Suggest + (that) + S + V-inf\" & Mệnh đề rút gọn",
+        "title": "Đưa ra khuyến nghị & rút gọn \"if necessary\"",
+        "formula": "suggest + (that) + S + V-inf (giả định)  |  if (it is) necessary",
+        "example": "\"Please only use this parking if necessary. We suggest you stay in your apartment or go somewhere within walking distance...\"",
+        "speakText": "Please only use this parking if necessary. We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.",
+        "explanation": "Không dùng suggest someone to V; sau suggest + S động từ luôn chia nguyên thể không to (stay / go)."
+      },
+      {
+        "badge": "5. Cấu trúc \"Thank you for + N + in + V-ing\" & \"Make + O + N\"",
+        "title": "Lời cảm ơn trang trọng kết thúc thông báo cộng đồng",
+        "formula": "Thank you for + N + in + V-ing  |  make + Object + Noun (bổ ngữ tân ngữ)",
+        "example": "\"Thank you for your cooperation in making the Chicago Marathon a success.\"",
+        "speakText": "Thank you for your cooperation in making the Chicago Marathon a success.",
+        "explanation": "Sau giới từ in dùng danh động từ making; cấu trúc make + O + a success dùng danh từ đếm được số ít a success thay vì tính từ successful để nhấn mạnh thành tựu trọn vẹn."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Mục đích thông báo",
+        "question": "1. What is the main purpose of the announcement?",
+        "options": [
+          "(A) To invite residents to register for a marathon",
+          "(B) To inform residents about temporary road closures and parking options",
+          "(C) To announce construction work on Penn Avenue",
+          "(D) To explain new parking permit fees for the complex"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Thông báo nhắc nhở cư dân về giải chạy marathon ngày 19/9 khiến các tuyến đường xung quanh bị phong tỏa từ 7h–10h sáng, đồng thời hướng dẫn chỗ đỗ xe miễn phí trên đại lộ Penn."
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết cụ thể",
+        "question": "2. What are residents advised to do between 7:00 A.M. and 10:00 A.M.?",
+        "options": [
+          "(A) Move their vehicles to Park or Smith roads",
+          "(B) Volunteer along the marathon route",
+          "(C) Stay home or walk to nearby destinations",
+          "(D) Contact the City of Chicago for a parking pass"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Bài nói nêu rõ lời khuyên để tránh kẹt xe: \"We suggest you stay in your apartment or go somewhere within walking distance during that time to avoid traffic.\""
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Thông tin địa điểm",
+        "question": "3. What is mentioned about Penn Avenue?",
+        "options": [
+          "(A) It will be closed to all vehicles until 10:00 A.M.",
+          "(B) It is situated north of the apartment building.",
+          "(C) It will remain open with free parking for residents.",
+          "(D) It serves as the starting line for the marathon."
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Thông báo cho biết: \"Penn Avenue, which is located to the south of the apartment complex will still be open, and have free parking for residents of this complex.\""
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Ngữ pháp (Nội động từ Take place)",
+        "question": "4. The city’s annual technology expo will _______ at the downtown convention center next Friday.",
+        "options": [
+          "(A) take place",
+          "(B) be taken place",
+          "(C) taking place",
+          "(D) took place"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) take place — Sau trợ động từ will là động từ nguyên thể take place (diễn ra). Cụm này là nội động từ nên không chia dạng bị động (B)."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh",
+        "question": "5. Several roads _______ the stadium will be closed to traffic during the championship game.",
+        "options": [
+          "(A) cooperating",
+          "(B) surrounding",
+          "(C) avoiding",
+          "(D) residing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) surrounding — Dựa vào ngữ cảnh \"nhiều tuyến đường bao quanh sân vận động sẽ bị đóng\", surrounding (bao quanh) là đáp án chính xác nhất."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ loại (Word Form)",
+        "question": "6. Management appreciates the _______ of all building tenants during the elevator maintenance.",
+        "options": [
+          "(A) cooperate",
+          "(B) cooperative",
+          "(C) cooperatively",
+          "(D) cooperation"
+        ],
+        "correctIndex": 3,
+        "explanation": "Đáp án đúng: (D) cooperation — Sau mạo từ the và trước giới từ of cần một danh từ: cooperation (sự hợp tác)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797238538351_uhpg",
     "title": "Short Talk 18: Managing University Application Stress",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-18.1072/listen-and-type",
