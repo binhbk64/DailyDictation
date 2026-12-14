@@ -1,5 +1,94 @@
 [
   {
+    "id": "lesson_1797235735601_ijkb",
+    "title": "Short Talk 21: Company Holiday Retreat Announcement",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-21.1085/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797235735602,
+    "createdAt": "2026-12-14",
+    "vocab": [],
+    "phrases": [],
+    "tips": [
+      {
+        "title": "excited about",
+        "ipa": "/ɪkˈsaɪ.dɪ.dəˈbaʊt/",
+        "desc": "Chữ t cuối excited biến thành Flap T nối thẳng sang nguyên âm đầu của about."
+      },
+      {
+        "title": "for us all",
+        "ipa": "/fɚ‿rʌs‿ɔːl/",
+        "desc": "for giảm âm thành /fɚ/, nối âm /r/ sang us và âm /s/ của us nối liền sang all."
+      },
+      {
+        "title": "will be held in",
+        "ipa": "/wɪl bi hel.dɪn/",
+        "desc": "Âm cuối /d/ của held nối mượt sang nguyên âm /ɪ/ của in (nghe như hel-din)."
+      },
+      {
+        "title": "paid for by",
+        "ipa": "/peɪd fɚ baɪ/",
+        "desc": "Giới từ for không nhận trọng âm nên đọc lướt nhanh thành /fɚ/ giữa hai từ mang trọng âm."
+      },
+      {
+        "title": "fill out the",
+        "ipa": "/fɪl‿aʊt ðə/",
+        "desc": "Phụ âm /l/ cuối từ fill nối thẳng sang nguyên âm đôi /aʊ/ của out (nghe như fi-lout)."
+      },
+      {
+        "title": "email out to everyone",
+        "ipa": "/ˈiː.meɪl‿aʊt tə ˈev.ri.wʌn/",
+        "desc": "Âm /l/ nối sang out, còn to giảm âm thành /tə/ nối sang everyone."
+      }
+    ],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Câu bị động Tương lai đơn & Hiện tại đơn",
+        "title": "Thông báo tổ chức, chi trả & quy định tham gia",
+        "formula": "will be + V3/ed  |  be (not) required to + V-inf",
+        "example": "\"The event will be held in Salt Lake City... and all flights will be paid for by corporate. You are not required to attend...\"",
+        "speakText": "The event this year will be held in Salt Lake City, Utah, and all flights, food, and activities will be paid for by corporate. Of course, you are not required to attend the retreat.",
+        "explanation": "Bẫy TOEIC: Cụm động từ pay for khi chuyển sang bị động phải giữ nguyên giới từ for trước by; sau be required luôn là to V-inf (không dùng V-ing)."
+      },
+      {
+        "badge": "2. Recommend + V-ing vs. Mệnh đề That",
+        "title": "Cấu trúc đưa ra lời khuyên chuẩn mực",
+        "formula": "recommend + V-ing  |  recommend + (that) + S + (should) + V-inf",
+        "example": "\"I can personally recommend going.\"",
+        "speakText": "I can personally recommend going.",
+        "explanation": "Bẫy TOEIC: Không bao giờ dùng recommend to V. Nếu không có chủ ngữ mới theo sau thì cộng trực tiếp V-ing; nếu có chủ ngữ mới thì dùng giả định cách (should) + V nguyên thể."
+      },
+      {
+        "badge": "3. To-infinitive chỉ mục đích đầu câu",
+        "title": "Mở đầu hướng dẫn bằng cụm chỉ mục đích",
+        "formula": "(In order) To + V-inf, S + V...",
+        "example": "\"To attend, you just need to fill out the registration form...\"",
+        "speakText": "To attend, you just need to fill out the registration form.",
+        "explanation": "Bẫy TOEIC: Đứng đầu câu trước dấu phẩy để chỉ mục đích (\"Để tham dự...\") phải dùng To + V-inf, phân biệt với For + N hoặc V-ing làm chủ ngữ."
+      },
+      {
+        "badge": "4. Mệnh đề quan hệ với \"Which\"",
+        "title": "Bổ sung thông tin cho cụm danh từ đứng trước",
+        "formula": "N (vật/sự việc) + which + S + V",
+        "example": "\"...fill out the registration form which I will email out to everyone...\"",
+        "speakText": "To attend, you just need to fill out the registration form which I will email out to everyone at the conclusion of the meeting.",
+        "explanation": "Bẫy TOEIC: Which thay thế cho the registration form và làm tân ngữ cho email out (không thêm đại từ it ở sau; không dùng what sau danh từ)."
+      },
+      {
+        "badge": "5. Cụm giới từ trang trọng chỉ thời điểm kết thúc",
+        "title": "Diễn đạt \"vào lúc kết thúc...\" trong văn phong công sở",
+        "formula": "at the conclusion of + N (sự kiện / cuộc họp)  =  at the end of + N",
+        "example": "\"...which I will email out to everyone at the conclusion of the meeting.\"",
+        "speakText": "at the conclusion of the meeting",
+        "explanation": "Bẫy TOEIC: Phân biệt at the conclusion of... (vào lúc kết thúc — chỉ thời điểm) với in conclusion (tóm lại — trạng từ liên kết đầu câu kết luận bài viết/bài phát biểu)."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797212938564_sjg1",
     "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
