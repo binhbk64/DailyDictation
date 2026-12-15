@@ -1,5 +1,335 @@
 [
   {
+    "id": "lesson_1797326670525_fnr4",
+    "title": "Conversation 31: Declining Sales Discussion",
+    "url": "https://dailydictation.com/exercises/toeic/conversation-31.1098/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797326670525,
+    "createdAt": "2026-12-15",
+    "vocab": [
+      {
+        "id": "imp_w1_0",
+        "word": "reports",
+        "speakText": "reports",
+        "ipa": "/rɪˈpɔːrts/",
+        "pos": "n",
+        "meaning": "các bản báo cáo",
+        "note": "Trọng âm rơi vào âm tiết 2 (-PORTS); âm /r/ uốn lưỡi giọng Mỹ.",
+        "usage": "Từ khóa văn phòng chỉ báo cáo doanh số, tài chính hoặc hiệu suất định kỳ cuối tháng/quý.",
+        "cambridgeSlug": "report"
+      },
+      {
+        "id": "imp_w2_1",
+        "word": "profits",
+        "speakText": "profits",
+        "ipa": "/ˈprɑː.fɪts/",
+        "pos": "n",
+        "meaning": "lợi nhuận, tiền lãi",
+        "note": "Trọng âm âm tiết đầu (PROF-its); nguyên âm ngắn /ɑː/ mở rộng miệng giọng Mỹ.",
+        "usage": "Thuật ngữ kinh doanh cốt lõi phân biệt với \"revenue\" (doanh thu); thường đi với \"drop / rise / margin\".",
+        "cambridgeSlug": "profit"
+      },
+      {
+        "id": "imp_w3_2",
+        "word": "dropped",
+        "speakText": "dropped",
+        "ipa": "/drɑːpt/",
+        "pos": "v",
+        "meaning": "đã giảm xuống, sụt giảm",
+        "note": "1 âm tiết; đuôi -ed sau âm vô thanh /p/ đọc gọn thành /t/.",
+        "usage": "Động từ mô tả sự sụt giảm con số hoặc tỷ lệ phần trăm trong báo cáo kinh doanh.",
+        "cambridgeSlug": "drop"
+      },
+      {
+        "id": "imp_w4_3",
+        "word": "disappointment",
+        "speakText": "disappointment",
+        "ipa": "/ˌdɪs.əˈpɔɪnt.mənt/",
+        "pos": "n",
+        "meaning": "sự thất vọng",
+        "note": "4 âm tiết, trọng âm chính rơi vào âm tiết 3 (-POINT-); âm /t/ trước /m/ chặn hơi nhẹ.",
+        "usage": "Dùng trong giao tiếp công sở (\"share your disappointment\") để bày tỏ sự đồng cảm trước kết quả chưa đạt kỳ vọng.",
+        "cambridgeSlug": "disappointment"
+      },
+      {
+        "id": "imp_w5_4",
+        "word": "crew",
+        "speakText": "crew",
+        "ipa": "/kruː/",
+        "pos": "n",
+        "meaning": "đội ngũ, nhóm nhân viên",
+        "note": "1 âm tiết với nguyên âm dài /uː/; tránh nhầm với \"clue\" (/kluː/).",
+        "usage": "Cách gọi thân mật, gắn kết của quản lý dành cho tập thể nhân viên hoặc đội ngũ bán hàng.",
+        "cambridgeSlug": "crew"
+      },
+      {
+        "id": "imp_w6_5",
+        "word": "dedicated",
+        "speakText": "dedicated",
+        "ipa": "/ˈded.ə.keɪ.t̬ɪd/",
+        "pos": "adj",
+        "meaning": "tận tụy, hết lòng với công việc",
+        "note": "4 âm tiết, trọng âm âm tiết đầu (DED-); chữ t cuối biến thành Flap T /t̬/ giọng Mỹ.",
+        "usage": "Tính từ khen ngợi thái độ làm việc chăm chỉ, cống hiến của nhân viên dù doanh số tạm thời đi xuống.",
+        "cambridgeSlug": "dedicated"
+      },
+      {
+        "id": "imp_w7_6",
+        "word": "solution",
+        "speakText": "solution",
+        "ipa": "/səˈluː.ʃən/",
+        "pos": "n",
+        "meaning": "giải pháp, hướng giải quyết",
+        "note": "Trọng âm rơi vào âm tiết 2 (-LU-); âm đầu giảm thành /sə/.",
+        "usage": "Danh từ trọng tâm trong các cuộc họp xử lý vấn đề (\"find a solution to...\").",
+        "cambridgeSlug": "solution"
+      },
+      {
+        "id": "imp_w8_7",
+        "word": "prepared",
+        "speakText": "prepared",
+        "ipa": "/prɪˈperd/",
+        "pos": "adj",
+        "meaning": "sẵn sàng, đã chuẩn bị tâm thế",
+        "note": "Trọng âm âm tiết 2 (-PARED); nguyên âm /er/ uốn lưỡi giọng Mỹ.",
+        "usage": "Trong cụm \"be prepared to + V\", từ này mang sắc thái sẵn sàng thực hiện biện pháp mạnh nếu tình hình bắt buộc.",
+        "cambridgeSlug": "prepared"
+      },
+      {
+        "id": "imp_w9_8",
+        "word": "agents",
+        "speakText": "agents",
+        "ipa": "/ˈeɪ.dʒənts/",
+        "pos": "n",
+        "meaning": "nhân viên kinh doanh, đại diện bán hàng",
+        "note": "Trọng âm âm tiết đầu (A-gents); âm /dʒ/ bật rõ ở âm tiết 2.",
+        "usage": "Chỉ đội ngũ nhân viên tư vấn, môi giới hoặc đại diện kinh doanh trực tiếp chốt hợp đồng với khách hàng.",
+        "cambridgeSlug": "agent"
+      },
+      {
+        "id": "imp_w10_9",
+        "word": "sources",
+        "speakText": "sources",
+        "ipa": "/ˈsɔːr.sɪz/",
+        "pos": "n",
+        "meaning": "nguồn tin, người cung cấp thông tin",
+        "note": "Trọng âm âm tiết đầu (SOUR-); đuôi -es thêm thành âm tiết /sɪz/.",
+        "usage": "Trong ngữ cảnh thị trường (\"sources at other companies\"), từ này chỉ các mối quan hệ cung cấp tin tức nội bộ ngành.",
+        "cambridgeSlug": "source"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "imp_p1_10",
+        "word": "make yourself at home",
+        "speakText": "make yourself at home",
+        "ipa": "/meɪk jɚˈsel.fə.t̬oʊm/",
+        "pos": "idiom",
+        "meaning": "cứ tự nhiên như ở nhà nhé",
+        "note": "Âm /f/ nối sang \"at\", t cuối \"at\" biến thành Flap T nối sang \"home\".",
+        "usage": "Câu mời xã giao ấm áp giúp giảm bớt căng thẳng trước khi bắt đầu một cuộc trao đổi nghiêm túc."
+      },
+      {
+        "id": "imp_p2_11",
+        "word": "called you up",
+        "speakText": "called you up",
+        "ipa": "/kɔːl.dʒu‿wʌp/",
+        "pos": "phr.v",
+        "meaning": "gọi bạn lên (văn phòng) / gọi điện cho bạn",
+        "note": "Đồng hóa âm /d/ + /j/ thành /dʒ/ (call-joo) và nối sang \"up\".",
+        "usage": "Trong bối cảnh quản lý (\"called you up here\"), cụm này chỉ việc triệu tập nhân viên lên phòng họp/văn phòng cấp trên."
+      },
+      {
+        "id": "imp_p3_12",
+        "word": "end of the month",
+        "speakText": "end of the month",
+        "ipa": "/en.dəv ðə mʌnθ/",
+        "pos": "n.phr",
+        "meaning": "cuối tháng",
+        "note": "Âm /d/ cuối \"end\" nối mượt sang \"of\" (/əv/).",
+        "usage": "Cụm từ chỉ mốc thời gian tổng kết sổ sách, báo cáo tài chính định kỳ của doanh nghiệp."
+      },
+      {
+        "id": "imp_p4_13",
+        "word": "in a row",
+        "speakText": "in a row",
+        "ipa": "/ɪ.nə roʊ/",
+        "pos": "adv.phr",
+        "meaning": "liên tiếp, liền tù tì",
+        "note": "Âm /n/ của \"in\" nối sang mạo từ \"a\" (/ə/) tạo nhịp nhanh 3 âm tiết.",
+        "usage": "Nhấn mạnh chuỗi sự việc lặp lại không ngắt quãng (\"for the fifth month in a row\" = 5 tháng liên tiếp)."
+      },
+      {
+        "id": "imp_p5_14",
+        "word": "share your disappointment",
+        "speakText": "share your disappointment",
+        "ipa": "/ʃer jɚ ˌdɪs.əˈpɔɪnt.mənt/",
+        "pos": "v.phr",
+        "meaning": "đồng cảm với sự thất vọng của anh",
+        "note": "\"your\" giảm âm thành /jɚ/; trọng âm rơi vào \"share\" và \"-POINT-\".",
+        "usage": "Cách phản hồi khéo léo, chuyên nghiệp của cấp dưới thể hiện sự đồng lòng cùng lãnh đạo trước khó khăn chung."
+      },
+      {
+        "id": "imp_p6_15",
+        "word": "lay anyone off",
+        "speakText": "lay anyone off",
+        "ipa": "/leɪ‿jˈen.i.wʌ.nɔːf/",
+        "pos": "phr.v",
+        "meaning": "sa thải, cho ai nghỉ việc (do cắt giảm)",
+        "note": "Trượt âm /j/ sang \"anyone\" và nối âm /n/ cuối sang \"off\".",
+        "usage": "Thuật ngữ nhân sự TOEIC chỉ việc cho nhân viên nghỉ việc vì lý do kinh doanh/tái cơ cấu, không phải do kỷ luật."
+      },
+      {
+        "id": "imp_p7_16",
+        "word": "close deals",
+        "speakText": "close deals",
+        "ipa": "/kloʊz diːlz/",
+        "pos": "v.phr",
+        "meaning": "chốt hợp đồng, ký kết giao dịch",
+        "note": "Âm /z/ cuối \"close\" nối nhẹ sang phụ âm /d/ của \"deals\".",
+        "usage": "Collocation kinh điển trong lĩnh vực bán hàng (Sales), chỉ bước hoàn tất thương lượng và ký hợp đồng với khách."
+      },
+      {
+        "id": "imp_p8_17",
+        "word": "mix up the sales teams",
+        "speakText": "mix up the sales teams",
+        "ipa": "/mɪk.sʌp ðə seɪlz tiːmz/",
+        "pos": "phr.v",
+        "meaning": "xáo trộn / sắp xếp lại các đội bán hàng",
+        "note": "Âm /s/ cuối \"mix\" (/mɪks/) nối liền sang \"up\" thành /mɪk.sʌp/.",
+        "usage": "Chỉ giải pháp thay đổi cơ cấu nhân sự giữa các nhóm để tạo động lực và luồng gió mới trong công việc."
+      }
+    ],
+    "tips": [],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Hiện tại hoàn thành với chuỗi thời gian liên tiếp",
+        "title": "Diễn tả xu hướng kéo dài từ quá khứ đến hiện tại",
+        "formula": "For the + số thứ tự + month in a row, S + have/has + V3/ed",
+        "example": "\"For the fifth month in a row, our profits have dropped. This time, by 8%.\"",
+        "speakText": "For the fifth month in a row, our profits have dropped. This time, by 8 percent.",
+        "explanation": "Sau động từ chỉ sự tăng/giảm (drop, increase, fall), giới từ by chỉ mức độ chênh lệch (giảm đi 8%), khác với to chỉ mốc đạt tới (giảm xuống mức 8%)."
+      },
+      {
+        "badge": "2. Hiện tại hoàn thành tiếp diễn phủ định",
+        "title": "Nhấn mạnh sự thiếu hụt kết quả trong suốt giai đoạn vừa qua",
+        "formula": "haven't / hasn't been + V-ing + (O) + (that/which) S + expected",
+        "example": "\"...for some reason, we haven't been seeing the results we expected.\"",
+        "speakText": "Our crew is very dedicated, but for some reason, we haven't been seeing the results we expected.",
+        "explanation": "Mệnh đề quan hệ lược bỏ đại từ that/which sau the results; đồng thời lưu ý cụm cố định for some reason (vì một lý do nào đó)."
+      },
+      {
+        "badge": "3. Be prepared to + V-inf & Bị động với Need",
+        "title": "Thể hiện sự sẵn sàng hành động khi cần thiết",
+        "formula": "be prepared to + V-inf  |  what needs to be + V3/ed",
+        "example": "\"I am prepared to find new sales agents if that's what needs to be done.\"",
+        "speakText": "I am prepared to find new sales agents if that's what needs to be done.",
+        "explanation": "Sau need khi chủ ngữ là vật/sự việc (what) thì phải dùng dạng bị động needs to be done (hoặc needs doing)."
+      },
+      {
+        "badge": "4. Cụm động từ tách được với Đại từ tân ngữ",
+        "title": "Vị trí bắt buộc của đại từ trong Phrasal Verbs",
+        "formula": "V + Đại từ (you / anyone / them) + Giới từ/Trạng từ",
+        "example": "\"I called you up here... I don't think we need to lay anyone off.\"",
+        "speakText": "I called you up here because I have some bad news. I don't think we need to lay anyone off.",
+        "explanation": "Khi tân ngữ là đại từ (you, anyone, them), nó bắt buộc đứng giữa động từ và tiểu từ (lay anyone off, không nói lay off anyone)."
+      },
+      {
+        "badge": "5. Cấu trúc \"see if + Mệnh đề\" (thử xem liệu...)",
+        "title": "Diễn đạt việc thử nghiệm một giải pháp để kiểm tra hiệu quả",
+        "formula": "V + and see if + S + V (hiện tại đơn chỉ điều kiện có thể xảy ra)",
+        "example": "\"I am going to mix up the sales teams and see if that makes any difference.\"",
+        "speakText": "I am going to mix up the sales teams and see if that makes any difference.",
+        "explanation": "Trong mệnh đề phụ bắt đầu bằng if (\"liệu rằng\"), động từ chia ở Hiện tại đơn (makes) thay cho thì tương lai đơn, đi kèm thành ngữ make a/any difference (tạo ra sự khác biệt / có tác dụng)."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 3 • Vấn đề chính của cuộc hội thoại",
+        "question": "1. What problem are the speakers discussing?",
+        "options": [
+          "(A) A delay in submitting end-of-the-month reports",
+          "(B) A steady decline in company profits over five months",
+          "(C) A shortage of qualified sales agents at a branch office",
+          "(D) A disagreement among members of the sales crew"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Ông Park cho biết lợi nhuận của công ty đã giảm 5 tháng liên tiếp (\"For the fifth month in a row, our profits have dropped. This time, by 8%\")."
+      },
+      {
+        "id": "q2",
+        "part": "Part 3 • Suy luận nguyên nhân (Inference)",
+        "question": "2. According to Elizabeth, what is a likely reason for the current results?",
+        "options": [
+          "(A) The sales team lacks dedication to their work.",
+          "(B) Competitors have recently lowered their product prices.",
+          "(C) It is an industry-wide seasonal slowdown in closing deals.",
+          "(D) Several senior sales agents were recently laid off."
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Elizabeth giải thích rằng các công ty khác cũng gặp tình trạng tương tự vì thời điểm này trong năm luôn khó chốt hợp đồng (\"everyone is having this problem. This time of year has always been a hard time to close deals\")."
+      },
+      {
+        "id": "q3",
+        "part": "Part 3 • Hành động tiếp theo (Next Action)",
+        "question": "3. What does Elizabeth plan to do to improve the situation?",
+        "options": [
+          "(A) Hire new sales agents immediately",
+          "(B) Reduce the size of the sales department",
+          "(C) Reorganize the existing sales teams",
+          "(D) Speak with sources at competing firms"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Cuối hội thoại, Elizabeth quyết định không sa thải ai mà sẽ xáo trộn, sắp xếp lại các đội bán hàng (\"I am going to mix up the sales teams and see if that makes any difference\")."
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Giới từ chỉ mức độ chênh lệch",
+        "question": "4. According to the latest financial summary, quarterly profits decreased _______ 8 percent compared to last month.",
+        "options": [
+          "(A) at",
+          "(B) by",
+          "(C) on",
+          "(D) with"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) by — Sau động từ chỉ sự tăng/giảm (decrease, drop, rise), giới từ by được dùng để chỉ mức độ chênh lệch (giảm đi 8%)."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Cấu trúc Bị động với Need",
+        "question": "5. Management is prepared to restructure the regional sales teams if that is what needs _______ to boost revenue.",
+        "options": [
+          "(A) do",
+          "(B) doing it",
+          "(C) to be done",
+          "(D) to have done"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) to be done — Khi chủ ngữ là sự việc (what), động từ need mang nghĩa bị động (\"cần được làm\") nên dùng cấu trúc needs to be + V3/ed."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ vựng & Ngữ cảnh kinh doanh",
+        "question": "6. Ms. Miller is a _______ team leader who consistently works overtime to help her staff meet monthly sales targets.",
+        "options": [
+          "(A) dedicated",
+          "(B) dropped",
+          "(C) prepared",
+          "(D) disappointed"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) dedicated — Tính từ dedicated (tận tụy, hết lòng) phù hợp nhất về nghĩa để miêu tả một trưởng nhóm luôn nỗ lực giúp nhân viên đạt chỉ tiêu."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797250009619_gbiu",
     "title": "Short Talk 22: Dishwasher Error and Service Request",
     "url": "https://dailydictation.com/exercises/toeic/short-talk-22.1086/listen-and-type",
