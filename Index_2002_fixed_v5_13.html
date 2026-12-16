@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DailyDictation Hub</title>
+<style>
+  :root {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-pill-bar: #f3f5f8;
+    --border-color: #e2e8f0;
+    --dd-color: #4f46e5;
+    --dd-hover: #4338ca;
+    --dd-badge-bg: #eef2ff;
+    --bbc-color: #0d9488;
+    --bbc-badge-bg: #f0fdfa;
+    --green-btn: #059669;
+    --green-hover: #047857;
+    --dark-btn: #0f172a;
+    --dark-hover: #1e293b;
+    --text-main: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-main);
+    margin: 0;
+    background: var(--bg-page);
+  }
+
+  /* ===== TOP HEADER BAR ===== */
+  .hub-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .hub-header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 280px;
+    flex: 1;
+  }
+
+  .brand-home-link {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    letter-spacing: -0.5px;
+  }
+
+  .brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+
+  .sync-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .sync-badge.unsynced {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #b45309;
+  }
+
+  .sync-badge.unconfigured {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+  }
+
+  .sync-badge.error {
+    border-color: #fecdd3;
+    background: #fff1f2;
+    color: #be123c;
+  }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .brand-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .hdr-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary-indigo { background: var(--dd-color); color: #ffffff; }
+  .btn-primary-indigo:hover:not(:disabled) { background: var(--dd-hover); }
+
+  .btn-soft-indigo { background: #f5f3ff; color: #4f46e5; border-color: #ddd6fe; }
+  .btn-soft-indigo:hover:not(:disabled) { background: #ede9fe; }
+
+  .btn-soft-cyan { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+  .btn-soft-cyan:hover:not(:disabled) { background: #e0f2fe; }
+
+  .btn-primary-green { background: var(--green-btn); color: #ffffff; }
+  .btn-primary-green:hover:not(:disabled) { background: var(--green-hover); }
+
+  .btn-dark-slate { background: var(--dark-btn); color: #ffffff; }
+  .btn-dark-slate:hover:not(:disabled) { background: var(--dark-hover); }
+
+  .json-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .btn-json {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-json:hover { background: #e2e8f0; }
+
+  .json-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 210px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    padding: 6px;
+    z-index: 50;
+    display: none;
+  }
+  .json-menu.open { display: block; }
+  .json-menu button {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+  }
+  .json-menu button:hover { background: #f1f5f9; }
+
+  /* ===== MAIN CONTAINER ===== */
+  .main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 24px 32px;
+  }
+
+  .sub-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .summary-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .summary-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .summary-pill .val-purple { color: #4f46e5; font-weight: 700; }
+  .summary-pill .val-green { color: #059669; font-weight: 700; }
+  .summary-pill .val-blue { color: #2563eb; font-weight: 700; }
+
+  .filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-select, .search-input {
+    padding: 7px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: #ffffff;
+    font-size: 13.5px;
+    color: #1e293b;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .filter-select:focus, .search-input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+  }
+  .search-input { min-width: 220px; }
+
+  .source-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    background: var(--bg-pill-bar);
+    border: 1px solid #e3e8ef;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .tab-btn .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tab-btn .count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tab-btn[data-source="dailydictation"] { color: #334155; }
+  .tab-btn[data-source="dailydictation"] .dot { background-color: var(--dd-color); }
+  .tab-btn[data-source="dailydictation"] .count-badge { background-color: var(--dd-badge-bg); color: var(--dd-color); }
+
+  .tab-btn[data-source="bbc"] { color: var(--bbc-color); }
+  .tab-btn[data-source="bbc"] .dot { background-color: var(--bbc-color); }
+  .tab-btn[data-source="bbc"] .count-badge { background-color: #e2e8f0; color: #334155; }
+
+  .tab-btn.active {
+    background: #ffffff;
+    border-color: #e3e8ef;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  th, td {
+    padding: 10px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  th:nth-child(1), td:nth-child(1) { width: 23%; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; line-height: 1.38; }
+  th:nth-child(2), td:nth-child(2) { width: 8.5%; white-space: nowrap; }
+  th:nth-child(3), td:nth-child(3) { width: 18.5%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th:nth-child(4), td:nth-child(4) { width: 19%; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; }
+  th:nth-child(5), td:nth-child(5) { width: 10%; white-space: nowrap; }
+  th:nth-child(6), td:nth-child(6) { width: 11%; white-space: nowrap; }
+  th:nth-child(7), td:nth-child(7) { width: 10%; min-width: 112px; text-align: center; padding-left: 4px; padding-right: 4px; }
+
+  .btn-move {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-move:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .btn-move:disabled { opacity: 0.28; cursor: not-allowed; }
+
+  tr.draggable-row { transition: background-color 0.12s ease, opacity 0.12s ease; }
+  tr.draggable-row.dragging { opacity: 0.45; background: #eef2ff; }
+  tr.draggable-row.drag-over-top { box-shadow: inset 0 2px 0 0 #4f46e5; }
+  tr.draggable-row.drag-over-bottom { box-shadow: inset 0 -2px 0 0 #4f46e5; }
+
+  .drag-handle {
+    display: inline-flex;
+    align-items: center;
+    color: #cbd5e1;
+    cursor: grab;
+    margin-right: 6px;
+    vertical-align: middle;
+    user-select: none;
+  }
+  .drag-handle:hover { color: #64748b; }
+  .drag-handle:active { cursor: grabbing; }
+
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f8fafc; }
+
+  .status-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 4px 26px 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.15s ease;
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  }
+  .status-select:focus { box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); }
+  .status-not-started { background-color: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .status-doing { background-color: #fef3c7; color: #b45309; border-color: #fcd34d; }
+  .status-done { background-color: #dcfce7; color: #15803d; border-color: #86efac; }
+
+  .date-input {
+    padding: 4px 6px;
+    max-width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1e293b;
+    background: #ffffff;
+    cursor: pointer;
+    outline: none;
+  }
+  .date-input:hover { border-color: #94a3b8; }
+  .date-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15); }
+
+  .btn-edit, .btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-edit:hover { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
+  .btn-delete:hover { background: #fff1f2; border-color: #fecdd3; color: #e11d48; }
+
+  a.title-link { color: #0f172a; font-weight: 700; text-decoration: none; word-break: normal; overflow-wrap: normal; hyphens: none; }
+  a.title-link:hover { color: #4f46e5; text-decoration: underline; }
+
+  a.lesson-link {
+    color: #2563eb;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  a.lesson-link:hover { text-decoration: underline; }
+
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .level-toeic {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.08);
+  }
+  .level-bbc {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    box-shadow: 0 1px 2px rgba(13, 148, 136, 0.08);
+  }
+  .level-default { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+  .stats-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .stat-chip {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip-word { background: #e0f2fe; color: #0369a1; }
+  .chip-phrase { background: #f3e8ff; color: #7e22ce; }
+  .chip-grammar { background: #dcfce7; color: #15803d; }
+  .chip-quiz { background: #fef3c7; color: #b45309; }
+
+  .empty-row { text-align: center; color: #64748b; padding: 28px 14px; font-style: italic; }
+
+  /* ===== MODAL DIALOGS ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .modal-close { border: none; background: transparent; font-size: 20px; color: #64748b; cursor: pointer; line-height: 1; }
+  .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12.5px; font-weight: 600; color: #334155; }
+  .form-group input, .form-group select {
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+  }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .modal-footer {
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .btn-secondary {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ===== KHUNG XEM BÀI HỌC TRỰC TIẾP TRONG CÙNG TRANG ===== */
+  .lesson-viewer-shell {
+    display: none;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 24px 28px;
+  }
+  .lesson-viewer-shell.open { display: flex; }
+
+  .viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 14px;
+  }
+
+  .viewer-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .btn-back-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .btn-back-list:hover { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
+
+  .viewer-lesson-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .viewer-bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .viewer-open-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .viewer-open-tab-link:hover { background: #f1f5f9; color: #0f172a; }
+
+  .lesson-iframe {
+    width: 100%;
+    height: calc(100vh - 165px);
+    min-height: 620px;
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 12px 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+
+  .mobile-refresh-btn {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .hub-header {
+      padding: 10px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .hub-header-inner {
+      min-height: 28px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .brand-area {
+      min-width: 0;
+      align-items: center;
+    }
+    .brand-home-link {
+      align-items: center;
+      gap: 10px;
+    }
+    .sync-badge,
+    .brand-subtitle,
+    .header-actions {
+      display: none !important;
+    }
+    body:not(.viewing-lesson) .brand-logo {
+      width: 30px;
+      height: 30px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    body:not(.viewing-lesson) .mobile-refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.viewing-lesson .hub-header { padding: 8px 14px; }
+    body.viewing-lesson .brand-logo,
+    body.viewing-lesson .mobile-refresh-btn { display: none !important; }
+    body.viewing-lesson .brand-title { font-size: 16px; }
+    body.viewing-lesson .brand-title::before {
+      content: "←";
+      font-size: 15px;
+      color: #4f46e5;
+      font-weight: 700;
+    }
+    body.viewing-lesson .viewer-bar { display: none !important; }
+    body.viewing-lesson .lesson-viewer-shell { padding: 0; max-width: 100%; }
+    body.viewing-lesson .lesson-iframe {
+      height: calc(100dvh - 38px);
+      min-height: calc(100vh - 38px);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .main-container { padding: 12px 12px 24px; }
+    .sub-toolbar { gap: 8px; margin-bottom: 12px; }
+    .summary-pills { width: 100%; justify-content: space-between; gap: 6px; }
+    .summary-pill { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12px; }
+    .filter-controls { width: 100%; gap: 8px; }
+    .filter-select, .search-input { width: 100%; min-width: 0; font-size: 13px; }
+    .source-tabs { width: 100%; display: flex; }
+    .tab-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 13px; }
+
+    .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+    table, thead, tbody, th, td, tr { display: block; width: 100% !important; min-width: 0 !important; }
+    thead { display: none; }
+    tbody tr.draggable-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    tbody tr.draggable-row td {
+      border: none;
+      padding: 4px 0;
+      white-space: normal !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+    }
+    tbody tr.draggable-row td:nth-child(3), .drag-handle { display: none !important; }
+    tbody tr.draggable-row td:nth-child(1) { font-size: 15px; margin-bottom: 4px; }
+    tbody tr.draggable-row td:nth-child(2), tbody tr.draggable-row td:nth-child(5) {
+      display: inline-block;
+      width: auto !important;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    tbody tr.draggable-row td:nth-child(4) { margin-top: 6px; }
+    tbody tr.draggable-row td:nth-child(6) { display: inline-block; width: auto !important; margin-top: 8px; }
+    tbody tr.draggable-row td:nth-child(7) {
+      display: inline-flex;
+      width: auto !important;
+      float: right;
+      margin-top: 8px;
+      text-align: right;
+    }
+    tbody tr.draggable-row::after { content: ""; display: table; clear: both; }
+  }
+
+  @media (max-width: 640px) {
+    .lesson-viewer-shell:not(.open) { padding: 10px 10px 20px; }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+  <!-- ===== HEADER ĐỒNG BỘ GITHUB ===== -->
+  <header class="hub-header">
+    <div class="hub-header-inner">
+      <div class="brand-area">
+        <a href="./" class="brand-home-link" onclick="return goHomeHub(event)" title="Về trang chủ DailyDictation Hub">
+          <div class="brand-logo">DD</div>
+          <div class="brand-info">
+            <div class="brand-title-row">
+              <h1 class="brand-title">DailyDictation Hub</h1>
+              <span class="sync-badge unconfigured" id="sync-status-badge">
+                <span class="sync-dot"></span>
+                <span id="sync-status-text">Chưa cấu hình GitHub</span>
+              </span>
+            </div>
+            <p class="brand-subtitle">Quản lý link học &amp; tự động đồng bộ đa thiết bị qua lessons.json</p>
+          </div>
+        </a>
+      </div>
+
+      <button type="button" class="mobile-refresh-btn" onclick="autoSyncFromPublicJson(true)" title="Cập nhật danh sách mới nhất" aria-label="Cập nhật danh sách">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+      </button>
+
+      <div class="header-actions">
+        <div class="action-row">
+          <button type="button" class="hdr-btn btn-primary-indigo" onclick="openAddLinkModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span>Thêm Link Học</span>
+          </button>
+
+          <button type="button" class="hdr-btn btn-soft-indigo" onclick="document.getElementById('html-file-input').click()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>Nhập trang HTML</span>
+          </button>
+          <input type="file" id="html-file-input" accept=".html,.htm" multiple style="display: none;" onchange="handleHtmlFilesUpload(event)">
+
+          <button type="button" class="hdr-btn btn-soft-cyan" id="btn-pull-gh" onclick="pullFromGitHub()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <span>Tải từ GitHub</span>
+          </button>
+
+          <button type="button" class="hdr-btn btn-primary-green" id="btn-push-gh" onclick="pushToGitHub()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line></svg>
+            <span>Đẩy lên GitHub</span>
+          </button>
+
+          <button type="button" class="hdr-btn btn-dark-slate" onclick="openGithubConfigModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>Cấu hình GitHub</span>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <div class="json-dropdown">
+            <button type="button" class="btn-json" onclick="toggleJsonMenu(event)">
+              <span>JSON</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="json-menu" id="json-menu">
+              <button type="button" onclick="exportLessonsJson()">⬇️ Tải xuống lessons.json</button>
+              <button type="button" onclick="document.getElementById('json-import-input').click()">⬆️ Nhập từ file JSON</button>
+              <button type="button" onclick="resetDefaultLessons()">🔄 Khôi phục dữ liệu mẫu</button>
+            </div>
+            <input type="file" id="json-import-input" accept=".json" style="display: none;" onchange="importLessonsJson(event)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NỘI DUNG CHÍNH ===== -->
+  <main class="main-container" id="hub-main-list">
+    <div class="sub-toolbar">
+      <div class="summary-pills">
+        <div class="summary-pill">Tổng bài: <span class="val-purple" id="stat-total-lessons">0</span></div>
+        <div class="summary-pill">Từ/cụm: <span class="val-green" id="stat-total-vocab">0</span></div>
+        <div class="summary-pill">Đã xong: <span class="val-blue" id="stat-done-lessons">0</span></div>
+      </div>
+
+      <div class="filter-controls">
+        <select id="sort-select" class="filter-select" onchange="handleSortChange(this.value)" title="Sắp xếp thứ tự bài học">
+          <option value="custom">Thứ tự: Mới nhất lên đầu (Tùy chỉnh)</option>
+          <option value="title-asc">Tên bài: A → Z</option>
+          <option value="title-desc">Tên bài: Z → A</option>
+          <option value="status">Trạng thái: Chưa học → Hoàn thành</option>
+          <option value="date-desc">Ngày học: Mới nhất trước</option>
+          <option value="date-asc">Ngày học: Cũ nhất trước</option>
+        </select>
+        <select id="category-filter" class="filter-select" onchange="renderTable()">
+          <option value="all">Tất cả chuyên mục</option>
+          <option value="Short Talk">Short Talk</option>
+          <option value="Conversation">Conversation</option>
+          <option value="6 Minute English">6 Minute English</option>
+        </select>
+        <input type="search" id="search-input" class="search-input" placeholder="Tìm tiêu đề bài học..." oninput="renderTable()">
+      </div>
+    </div>
+
+    <div class="source-tabs" role="tablist">
+      <button class="tab-btn active" data-source="dailydictation" onclick="filterLessons('dailydictation')">
+        <span class="dot"></span>
+        <span>DailyDictation</span>
+        <span class="count-badge" id="count-dailydictation">0</span>
+      </button>
+
+      <button class="tab-btn" data-source="bbc" onclick="filterLessons('bbc')">
+        <span class="dot"></span>
+        <span>BBC Learning English</span>
+        <span class="count-badge" id="count-bbc">0</span>
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lesson</th>
+            <th>Level</th>
+            <th>Source Link</th>
+            <th>Content Breakdown</th>
+            <th>Status</th>
+            <th>Study Date</th>
+            <th style="text-align: center;">Order / Actions</th>
+          </tr>
+        </thead>
+        <tbody id="lesson-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- ===== KHUNG HIỂN THỊ BÀI HỌC TRỰC TIẾP TRONG CÙNG TRANG ===== -->
+  <section class="lesson-viewer-shell" id="lesson-viewer-shell" aria-label="Nội dung bài học">
+    <div class="viewer-bar">
+      <div class="viewer-bar-left">
+        <button type="button" class="btn-back-list" onclick="closeLessonViewer()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Quay lại danh sách</span>
+        </button>
+        <span class="viewer-lesson-title" id="viewer-lesson-title">Đang mở bài học...</span>
+      </div>
+      <div class="viewer-bar-right">
+        <select id="viewer-status-select" class="status-select status-not-started" onchange="handleViewerStatusChange(this)" aria-label="Cập nhật trạng thái bài đang học">
+          <option value="Chưa học">Chưa học</option>
+          <option value="Đang học">Đang học</option>
+          <option value="Hoàn thành">Hoàn thành</option>
+        </select>
+        <a id="viewer-external-link" class="viewer-open-tab-link" href="#" target="_blank" rel="noopener" title="Mở bài này ở tab riêng nếu cần">
+          <span>Mở tab riêng ↗</span>
+        </a>
+      </div>
+    </div>
+    <iframe id="lesson-viewer-frame" class="lesson-iframe" allow="autoplay; fullscreen; microphone; web-share" title="Nội dung bài học"></iframe>
+  </section>
+
+  <!-- ===== MODAL 1: THÊM LINK HỌC ===== -->
+  <div class="modal-backdrop" id="modal-add-link" onclick="closeModalOnBackdrop(event, 'modal-add-link')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Thêm Link Học mới</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-add-link')">&times;</button>
+      </div>
+      <form onsubmit="submitAddLink(event)">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Nguồn học</label>
+              <select id="add-source">
+                <option value="dailydictation">DailyDictation</option>
+                <option value="bbc">BBC Learning English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Trình độ</label>
+              <input type="text" id="add-level" placeholder="VD: TOEIC B1, B1-B2">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tên bài học *</label>
+            <input type="text" id="add-title" placeholder="VD: Short Talk 22: ..." required>
+          </div>
+          <div class="form-group">
+            <label>File HTML chi tiết (tên file trên GitHub Pages)</label>
+            <input type="text" id="add-htmlUrl" placeholder="VD: DailyDictation_BBC/short_talk_22.html">
+          </div>
+          <div class="form-group">
+            <label>Link gốc DailyDictation / BBC</label>
+            <input type="url" id="add-url" placeholder="https://..." oninput="autoDetectSourceFromUrl(this.value)">
+          </div>
+          <div class="form-row-4">
+            <div class="form-group">
+              <label>Từ đơn</label>
+              <input type="number" id="add-words" min="0" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Cụm từ</label>
+              <input type="number" id="add-phrases" min="0" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Ngữ pháp</label>
+              <input type="number" id="add-grammar" min="0" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Trắc nghiệm</label>
+              <input type="number" id="add-quiz" min="0" placeholder="0">
+            </div>
+          </div>
+          <div style="font-size: 12px; color: #64748b;">
+            * Trạng thái mặc định: <strong>Chưa học</strong> · Ngày học: <em>để trống</em>.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-add-link')">Hủy</button>
+          <button type="submit" class="hdr-btn btn-primary-indigo">Thêm vào danh sách</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL 2: CẤU HÌNH GITHUB ===== -->
+  <div class="modal-backdrop" id="modal-gh-config" onclick="closeModalOnBackdrop(event, 'modal-gh-config')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Cấu hình đồng bộ GitHub (lessons.json)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-gh-config')">&times;</button>
+      </div>
+      <form onsubmit="saveGithubConfig(event)">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>GitHub Username / Owner *</label>
+              <input type="text" id="gh-owner" value="binhbk64" placeholder="VD: binhbk64" required>
+            </div>
+            <div class="form-group">
+              <label>Tên Repository *</label>
+              <input type="text" id="gh-repo" value="DailyDictation" placeholder="VD: DailyDictation" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Nhánh (Branch)</label>
+              <input type="text" id="gh-branch" value="main" placeholder="main">
+            </div>
+            <div class="form-group">
+              <label>Thư mục chứa bài học HTML</label>
+              <input type="text" id="gh-lessons-dir" value="DailyDictation_BBC" placeholder="VD: DailyDictation_BBC">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Đường dẫn file JSON đồng bộ</label>
+            <input type="text" id="gh-path" value="lessons.json" placeholder="lessons.json">
+          </div>
+          <div class="form-group">
+            <label>Personal Access Token (Classic hoặc Fine-grained có quyền Contents: Read &amp; Write) *</label>
+            <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx hoặc github_pat_xxxx" required>
+          </div>
+          <div style="font-size: 12px; color: #64748b; line-height: 1.45;">
+            Token chỉ được lưu cục bộ trong <code>localStorage</code> của trình duyệt này để gọi trực tiếp GitHub REST API.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-gh-config')">Đóng</button>
+          <button type="submit" class="hdr-btn btn-dark-slate">Lưu cấu hình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL 3: SỬA THÔNG TIN / ĐƯỜNG DẪN FILE HTML ===== -->
+  <div class="modal-backdrop" id="modal-edit-lesson" onclick="closeModalOnBackdrop(event, 'modal-edit-lesson')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Chỉnh sửa bài học &amp; đường dẫn HTML</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-edit-lesson')">&times;</button>
+      </div>
+      <form onsubmit="submitEditLesson(event)">
+        <input type="hidden" id="edit-id">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Nguồn học</label>
+              <select id="edit-source">
+                <option value="dailydictation">DailyDictation</option>
+                <option value="bbc">BBC Learning English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Trình độ</label>
+              <input type="text" id="edit-level" placeholder="VD: TOEIC B1, B1-B2">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tên bài học *</label>
+            <input type="text" id="edit-title" required>
+          </div>
+          <div class="form-group">
+            <label>Tên file HTML (trên GitHub / máy tính)</label>
+            <input type="text" id="edit-htmlUrl" placeholder="VD: DailyDictation_BBC/short_talk_23.html">
+          </div>
+          <div class="form-group">
+            <label>Link gốc DailyDictation / BBC</label>
+            <input type="url" id="edit-url" placeholder="https://...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-edit-lesson')">Hủy</button>
+          <button type="submit" class="hdr-btn btn-primary-indigo">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = "english_lessons_table_v3";
+  const GH_CONFIG_KEY = "dd_hub_github_config_v1";
+  const PENDING_LOCAL_KEY = "dd_hub_pending_local_v1";
+  let currentSource = "dailydictation";
+  let hasUnsyncedChanges = false;
+
+  const defaultLessons = [
+    {
+      id: "dd_st23",
+      source: "dailydictation",
+      title: "Short Talk 23: Welcome to Your Internship",
+      htmlUrl: "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html",
+      level: "TOEIC B1",
+      url: "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
+      stats: { words: 11, phrases: 7, grammar: 5, quiz: 6 },
+      status: "Chưa học",
+      date: ""
+    },
+    {
+      id: "bbc_ep261210",
+      source: "bbc",
+      title: "6 Minute English (Ep. 261210): The future of Vietnam's coffee",
+      htmlUrl: "BBC Learning English_The future of Vietnam's coffee (Ep. 261210).html",
+      level: "B1-B2",
+      url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
+      stats: { words: 15, phrases: 13, grammar: 10, quiz: 12 },
+      status: "Chưa học",
+      date: ""
+    }
+  ];
+
+  function markLessonRecentlyEdited(lessonObj) {
+    try {
+      const raw = localStorage.getItem(PENDING_LOCAL_KEY);
+      const map = raw ? JSON.parse(raw) : {};
+      map[lessonObj.id] = {
+        lesson: lessonObj,
+        expiresAt: Date.now() + 10 * 60 * 1000
+      };
+      localStorage.setItem(PENDING_LOCAL_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function getActivePendingLessons() {
+    try {
+      const raw = localStorage.getItem(PENDING_LOCAL_KEY);
+      if (!raw) return {};
+      const map = JSON.parse(raw);
+      const now = Date.now();
+      const valid = {};
+      let changed = false;
+      Object.keys(map).forEach(id => {
+        if (map[id] && map[id].expiresAt > now && map[id].lesson) {
+          valid[id] = map[id].lesson;
+        } else {
+          changed = true;
+        }
+      });
+      if (changed) localStorage.setItem(PENDING_LOCAL_KEY, JSON.stringify(valid));
+      return valid;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function mergeRemoteWithProtectedLocal(remoteList) {
+    const localMap = new Map(lessons.map(item => [item.id, item]));
+    const pendingMap = getActivePendingLessons();
+    const seenIds = new Set();
+
+    const merged = remoteList.map(remoteItem => {
+      seenIds.add(remoteItem.id);
+      if (pendingMap[remoteItem.id]) {
+        return {
+          ...pendingMap[remoteItem.id],
+          htmlUrl: normalizeLessonHtmlUrl(pendingMap[remoteItem.id].htmlUrl || "")
+        };
+      }
+      const localItem = localMap.get(remoteItem.id);
+      return {
+        ...remoteItem,
+        htmlUrl: normalizeLessonHtmlUrl(remoteItem.htmlUrl || ""),
+        status: (localItem && localItem.status && localItem.status !== "Chưa học")
+          ? localItem.status
+          : (remoteItem.status || "Chưa học"),
+        date: (localItem && localItem.date) ? localItem.date : (remoteItem.date || "")
+      };
+    });
+
+    const pendingEntries = Object.values(pendingMap).reverse();
+    pendingEntries.forEach(pItem => {
+      if (!seenIds.has(pItem.id)) {
+        merged.unshift({
+          ...pItem,
+          htmlUrl: normalizeLessonHtmlUrl(pItem.htmlUrl || "")
+        });
+        seenIds.add(pItem.id);
+      }
+    });
+
+    return merged;
+  }
+
+  function normalizeLessonHtmlUrl(rawPath) {
+    if (!rawPath) return "";
+    let p = rawPath.trim();
+    if (/^[a-zA-Z]:\|^file:\/\/\//i.test(p)) {
+      p = p.replace(/^file:\/\/\//i, "").split(/[\/]/).pop() || p;
+    }
+    if (p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_3.html" ||
+        p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed_2.html") {
+      return "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html";
+    }
+    if (p === "BBC Learning English_The future of Vietnam's coffee (Ep. 261210)_2.html" ||
+        p === "BBC Learning English_The future of Vietnam's coffee (Ep. 261210)_3.html") {
+      return "BBC Learning English_The future of Vietnam's coffee (Ep. 261210).html";
+    }
+    return p;
+  }
+
+  function decodeURIComponentSafe(s) {
+    try { return decodeURIComponent(s); } catch (_) { return s; }
+  }
+
+  function buildSafeHref(rawUrl) {
+    if (!rawUrl) return "#";
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return "#";
+    if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+    return trimmed
+      .replace(/^\.\/+/, "")
+      .split("/")
+      .map(seg => encodeURIComponent(decodeURIComponentSafe(seg)))
+      .join("/");
+  }
+
+  let lessons = (() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          let migrated = false;
+          parsed.forEach(item => {
+            if (item && item.htmlUrl) {
+              const fixed = normalizeLessonHtmlUrl(item.htmlUrl);
+              if (fixed !== item.htmlUrl) {
+                item.htmlUrl = fixed;
+                migrated = true;
+              }
+            }
+          });
+          if (migrated) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+          }
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return [...defaultLessons];
+  })();
+
+  function getGhConfig() {
+    try {
+      const raw = localStorage.getItem(GH_CONFIG_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function updateSyncBadge(state, customText) {
+    const badge = document.getElementById("sync-status-badge");
+    const text = document.getElementById("sync-status-text");
+    const cfg = getGhConfig();
+
+    badge.className = "sync-badge";
+    if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
+      badge.classList.add("unconfigured");
+      text.textContent = customText || "Chưa cấu hình GitHub";
+      return;
+    }
+    if (state === "error") {
+      badge.classList.add("error");
+      text.textContent = customText || "Lỗi đồng bộ GitHub";
+    } else if (state === "unsynced" || hasUnsyncedChanges) {
+      badge.classList.add("unsynced");
+      text.textContent = customText || "Có thay đổi chưa đẩy";
+    } else {
+      text.textContent = customText || "Đã đồng bộ 2 chiều";
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function saveLessons(markDirty = true) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lessons));
+    } catch (_) {}
+    if (markDirty) {
+      hasUnsyncedChanges = true;
+      updateSyncBadge("unsynced");
+    }
+    updateSummaryStats();
+  }
+
+  function updateSummaryStats() {
+    const ddCount = lessons.filter(item => item.source === "dailydictation").length;
+    const bbcCount = lessons.filter(item => item.source === "bbc").length;
+    document.getElementById("count-dailydictation").textContent = ddCount;
+    document.getElementById("count-bbc").textContent = bbcCount;
+
+    const totalLessons = lessons.length;
+    const totalVocab = lessons.reduce((sum, item) => {
+      const s = item.stats || {};
+      return sum + (Number(s.words) || 0) + (Number(s.phrases) || 0);
+    }, 0);
+    const doneLessons = lessons.filter(item => item.status === "Hoàn thành").length;
+
+    document.getElementById("stat-total-lessons").textContent = totalLessons;
+    document.getElementById("stat-total-vocab").textContent = totalVocab;
+    document.getElementById("stat-done-lessons").textContent = doneLessons;
+  }
+
+  function getStatusClass(status) {
+    if (status === "Hoàn thành") return "status-done";
+    if (status === "Đang học") return "status-doing";
+    return "status-not-started";
+  }
+
+  function normalizeDateForInput(dateStr) {
+    if (!dateStr) return "";
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) {
+      const [d, m, y] = dateStr.split("/");
+      return `${y}-${m}-${d}`;
+    }
+    return dateStr;
+  }
+
+  function renderLevelBadge(level, source) {
+    if (!level) return "—";
+    const upper = level.trim().toUpperCase();
+    const isToeic = upper.includes("TOEIC") || source === "dailydictation";
+    const cls = isToeic ? "level-toeic" : (source === "bbc" ? "level-bbc" : "level-default");
+    return `<span class="level-badge ${cls}">${level}</span>`;
+  }
+
+  function renderStats(stats) {
+    if (!stats) return "—";
+    const parts = [];
+    if (stats.words != null && stats.words !== "") parts.push(`<span class="stat-chip chip-word">${stats.words} từ đơn</span>`);
+    if (stats.phrases != null && stats.phrases !== "") parts.push(`<span class="stat-chip chip-phrase">${stats.phrases} cụm từ</span>`);
+    if (stats.grammar != null && stats.grammar !== "") parts.push(`<span class="stat-chip chip-grammar">${stats.grammar} ngữ pháp</span>`);
+    if (stats.quiz != null && stats.quiz !== "") parts.push(`<span class="stat-chip chip-quiz">${stats.quiz} câu trắc nghiệm</span>`);
+    return parts.length ? `<div class="stats-pills">${parts.join("")}</div>` : "—";
+  }
+
+  function handleStatusChange(id, selectEl) {
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    item.status = selectEl.value;
+    selectEl.className = `status-select ${getStatusClass(item.status)}`;
+    markLessonRecentlyEdited(item);
+    saveLessons(true);
+  }
+
+  function handleDateChange(id, newDate) {
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    item.date = newDate;
+    markLessonRecentlyEdited(item);
+    saveLessons(true);
+  }
+
+  function addLesson(newItem) {
+    const url = (newItem.url || "").trim();
+    const detectedSource = newItem.source || (url.includes("bbc.co") ? "bbc" : currentSource);
+    const toNum = val => (val === "" || val === null || val === undefined ? undefined : Number(val));
+
+    const lesson = {
+      id: newItem.id || `lesson_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      source: detectedSource,
+      title: (newItem.title || "").trim(),
+      htmlUrl: normalizeLessonHtmlUrl(newItem.htmlUrl || ""),
+      level: (newItem.level || "").trim(),
+      url: url,
+      stats: newItem.stats || {
+        words: toNum(newItem.words),
+        phrases: toNum(newItem.phrases),
+        grammar: toNum(newItem.grammar),
+        quiz: toNum(newItem.quiz)
+      },
+      status: newItem.status || "Chưa học",
+      date: newItem.date || ""
+    };
+
+    lessons.unshift(lesson);
+    markLessonRecentlyEdited(lesson);
+    currentSortMode = "custom";
+    const sortSel = document.getElementById("sort-select");
+    if (sortSel) sortSel.value = "custom";
+    saveLessons(true);
+    filterLessons(lesson.source);
+    return lesson;
+  }
+
+  function deleteLesson(id) {
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    if (!confirm(`Bạn có chắc muốn xóa bài "${item.title}" không?`)) return;
+    lessons = lessons.filter(x => x.id !== id);
+    saveLessons(true);
+    renderTable();
+  }
+
+  function goHomeHub(e) {
+    if (e) e.preventDefault();
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const mainList = document.getElementById("hub-main-list");
+    if (viewerShell && viewerShell.classList.contains("open")) {
+      document.body.classList.remove("viewing-lesson");
+      viewerShell.classList.remove("open");
+      mainList.style.display = "";
+      document.getElementById("lesson-viewer-frame").src = "about:blank";
+      activeViewerLessonId = null;
+    }
+    document.getElementById("category-filter").value = "all";
+    document.getElementById("search-input").value = "";
+    renderTable();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return false;
+  }
+
+  function filterLessons(source) {
+    currentSource = source;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.source === source);
+    });
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const mainList = document.getElementById("hub-main-list");
+    if (viewerShell && viewerShell.classList.contains("open")) {
+      document.body.classList.remove("viewing-lesson");
+      viewerShell.classList.remove("open");
+      mainList.style.display = "";
+      document.getElementById("lesson-viewer-frame").src = "about:blank";
+      activeViewerLessonId = null;
+    }
+    renderTable();
+  }
+
+  let currentSortMode = "custom";
+  let draggedLessonId = null;
+
+  function handleSortChange(mode) {
+    currentSortMode = mode;
+    if (mode !== "custom") {
+      const statusRank = { "Chưa học": 0, "Đang học": 1, "Hoàn thành": 2 };
+      lessons.sort((a, b) => {
+        if (mode === "title-asc") return (a.title || "").localeCompare(b.title || "", undefined, { numeric: true, sensitivity: "base" });
+        if (mode === "title-desc") return (b.title || "").localeCompare(a.title || "", undefined, { numeric: true, sensitivity: "base" });
+        if (mode === "status") return (statusRank[a.status || "Chưa học"] ?? 9) - (statusRank[b.status || "Chưa học"] ?? 9);
+        if (mode === "date-desc") {
+          const da = normalizeDateForInput(a.date || "");
+          const db = normalizeDateForInput(b.date || "");
+          if (!da && !db) return 0;
+          if (!da) return 1;
+          if (!db) return -1;
+          return db.localeCompare(da);
+        }
+        if (mode === "date-asc") {
+          const da = normalizeDateForInput(a.date || "");
+          const db = normalizeDateForInput(b.date || "");
+          if (!da && !db) return 0;
+          if (!da) return 1;
+          if (!db) return -1;
+          return da.localeCompare(db);
+        }
+        return 0;
+      });
+      saveLessons(true);
+      showToast("Đã sắp xếp lại thứ tự danh sách!");
+    }
+    renderTable();
+  }
+
+  function moveLessonOrder(id, direction) {
+    const sourceIndices = [];
+    lessons.forEach((item, idx) => {
+      if (item.source === currentSource) sourceIndices.push(idx);
+    });
+    const posInSource = sourceIndices.findIndex(idx => lessons[idx].id === id);
+    if (posInSource < 0) return;
+
+    const targetPos = posInSource + direction;
+    if (targetPos < 0 || targetPos >= sourceIndices.length) return;
+
+    const fromIdx = sourceIndices[posInSource];
+    const toIdx = sourceIndices[targetPos];
+    const [movedItem] = lessons.splice(fromIdx, 1);
+    lessons.splice(toIdx, 0, movedItem);
+
+    currentSortMode = "custom";
+    const sortSel = document.getElementById("sort-select");
+    if (sortSel) sortSel.value = "custom";
+
+    saveLessons(true);
+    renderTable();
+  }
+
+  function handleRowDragStart(e, id) {
+    draggedLessonId = id;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", id);
+    e.currentTarget.classList.add("dragging");
+  }
+
+  function handleRowDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    const row = e.currentTarget;
+    if (row.dataset.id === draggedLessonId) return;
+    const rect = row.getBoundingClientRect();
+    const isTop = (e.clientY - rect.top) < rect.height / 2;
+    row.classList.toggle("drag-over-top", isTop);
+    row.classList.toggle("drag-over-bottom", !isTop);
+  }
+
+  function handleRowDragLeave(e) {
+    e.currentTarget.classList.remove("drag-over-top", "drag-over-bottom");
+  }
+
+  function handleRowDrop(e, targetId) {
+    e.preventDefault();
+    const row = e.currentTarget;
+    const rect = row.getBoundingClientRect();
+    const insertBefore = (e.clientY - rect.top) < rect.height / 2;
+    row.classList.remove("drag-over-top", "drag-over-bottom");
+
+    if (!draggedLessonId || draggedLessonId === targetId) return;
+
+    const fromIdx = lessons.findIndex(x => x.id === draggedLessonId);
+    if (fromIdx < 0) return;
+    const [movedItem] = lessons.splice(fromIdx, 1);
+
+    let toIdx = lessons.findIndex(x => x.id === targetId);
+    if (toIdx < 0) {
+      lessons.unshift(movedItem);
+    } else {
+      if (!insertBefore) toIdx += 1;
+      lessons.splice(toIdx, 0, movedItem);
+    }
+
+    currentSortMode = "custom";
+    const sortSel = document.getElementById("sort-select");
+    if (sortSel) sortSel.value = "custom";
+
+    saveLessons(true);
+    renderTable();
+    showToast("Đã cập nhật thứ tự bài học!");
+  }
+
+  function handleRowDragEnd() {
+    draggedLessonId = null;
+    document.querySelectorAll(".draggable-row").forEach(r => {
+      r.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
+    });
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("lesson-tbody");
+    const catFilter = document.getElementById("category-filter").value;
+    const query = document.getElementById("search-input").value.trim().toLowerCase();
+
+    const filtered = lessons.filter(item => {
+      if (item.source !== currentSource) return false;
+      if (catFilter !== "all" && !item.title.toLowerCase().includes(catFilter.toLowerCase())) return false;
+      if (query && !item.title.toLowerCase().includes(query) && !(item.level || "").toLowerCase().includes(query)) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-row">Chưa có bài học nào phù hợp.</td></tr>`;
+      return;
+    }
+
+    const isUnfiltered = (catFilter === "all" && !query);
+
+    tbody.innerHTML = filtered.map((item, idx) => {
+      const statusValue = item.status || "Chưa học";
+      const statusClass = getStatusClass(statusValue);
+      const rawTarget = normalizeLessonHtmlUrl(item.htmlUrl || "") || item.url || "#";
+      const targetHtml = buildSafeHref(rawTarget);
+      const inputDate = normalizeDateForInput(item.date || "");
+      const disableUp = idx === 0;
+      const disableDown = idx === filtered.length - 1;
+
+      return `
+        <tr class="draggable-row" data-id="${item.id}" draggable="${isUnfiltered ? "true" : "false"}"
+            ondragstart="handleRowDragStart(event, '${item.id}')"
+            ondragover="handleRowDragOver(event)"
+            ondragleave="handleRowDragLeave(event)"
+            ondrop="handleRowDrop(event, '${item.id}')"
+            ondragend="handleRowDragEnd(event)">
+          <td>
+            ${isUnfiltered ? `<span class="drag-handle" title="Kéo thả để đổi thứ tự">⋮⋮</span>` : ""}
+            <a class="title-link" href="${targetHtml}" onclick="return handleOpenLesson(event, '${item.id}')">${item.title}</a>
+          </td>
+          <td>${renderLevelBadge(item.level, item.source)}</td>
+          <td>${item.url ? `<a class="lesson-link" href="${item.url}" target="_blank" rel="noopener">${item.url}</a>` : "—"}</td>
+          <td>${renderStats(item.stats)}</td>
+          <td>
+            <select class="status-select ${statusClass}" onchange="handleStatusChange('${item.id}', this)" aria-label="Trạng thái học">
+              <option value="Chưa học" ${statusValue === "Chưa học" ? "selected" : ""}>Chưa học</option>
+              <option value="Đang học" ${statusValue === "Đang học" ? "selected" : ""}>Đang học</option>
+              <option value="Hoàn thành" ${statusValue === "Hoàn thành" ? "selected" : ""}>Hoàn thành</option>
+            </select>
+          </td>
+          <td>
+            <input type="date" class="date-input" value="${inputDate}" onchange="handleDateChange('${item.id}', this.value)" aria-label="Ngày học">
+          </td>
+          <td style="text-align: center; white-space: nowrap;">
+            <button type="button" class="btn-move" onclick="moveLessonOrder('${item.id}', -1)" ${disableUp ? "disabled" : ""} title="Đưa lên trên" aria-label="Đưa lên trên">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <button type="button" class="btn-move" onclick="moveLessonOrder('${item.id}', 1)" ${disableDown ? "disabled" : ""} title="Đưa xuống dưới" aria-label="Đưa xuống dưới">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <button type="button" class="btn-edit" onclick="openEditLessonModal('${item.id}')" title="Sửa tên file HTML / thông tin bài" aria-label="Sửa bài học">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+            <button type="button" class="btn-delete" onclick="deleteLesson('${item.id}')" title="Xóa bài học này" aria-label="Xóa bài học này">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  /* ===== MODAL HELPERS ===== */
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+  function openAddLinkModal() {
+    document.getElementById("add-source").value = currentSource;
+    openModal("modal-add-link");
+    setTimeout(() => document.getElementById("add-title").focus(), 50);
+  }
+
+  function autoDetectSourceFromUrl(val) {
+    if (val.includes("bbc.co")) document.getElementById("add-source").value = "bbc";
+    else if (val.includes("dailydictation.com")) document.getElementById("add-source").value = "dailydictation";
+  }
+
+  function submitAddLink(e) {
+    e.preventDefault();
+    addLesson({
+      source: document.getElementById("add-source").value,
+      title: document.getElementById("add-title").value,
+      htmlUrl: document.getElementById("add-htmlUrl").value,
+      level: document.getElementById("add-level").value,
+      url: document.getElementById("add-url").value,
+      words: document.getElementById("add-words").value,
+      phrases: document.getElementById("add-phrases").value,
+      grammar: document.getElementById("add-grammar").value,
+      quiz: document.getElementById("add-quiz").value,
+      status: "Chưa học",
+      date: ""
+    });
+    e.target.reset();
+    closeModal("modal-add-link");
+    showToast("Đã thêm bài học mới (Chưa học)");
+  }
+
+  function enhanceLessonHtmlForMobileAndHome(htmlContent) {
+    const helperTag = `
+<!-- dd-hub-mobile-audio-patch -->
+<style>
+  /* Giữ nguyên từ nguyên vẹn, không bẻ gãy giữa từ/cụm từ */
+  * {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+  }
+
+  /* Không ngắt từ/cụm từ chính, phiên âm, từ loại */
+  .dd-single-word,
+  .dd-no-wrap-item,
+  #vocab-table-body td:nth-child(2) span,
+  #vocab-table-body td:nth-child(2) a,
+  #vocab-table-body td:nth-child(3),
+  #vocab-table-body td:nth-child(4) {
+    white-space: nowrap !important;
+  }
+
+  /* Trên màn hình điện thoại: chuyển bảng 7 cột thành dạng thẻ xếp dọc hoặc cuộn ngang mượt */
+  @media (max-width: 768px) {
+    .dd-hub-mobile-table-wrap {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      width: 100% !important;
+    }
+
+    /* Ép bảng dùng tự động co giãn theo nội dung thay vì table-fixed bị bóp cột */
+    #vocab-table,
+    #vocab-table-body,
+    table {
+      table-layout: auto !important;
+      width: 100% !important;
+      min-width: 640px !important;
+    }
+
+    th, td {
+      padding: 8px 10px !important;
+      font-size: 13px !important;
+      line-height: 1.42 !important;
+      vertical-align: top !important;
+    }
+
+    /* Các cột chữ giải thích dài có độ rộng tối thiểu hợp lý để chữ không bị xếp thành từng chữ một */
+    #vocab-table-body td:nth-child(2) {
+      min-width: 118px !important;
+    }
+    #vocab-table-body td:nth-child(3) {
+      min-width: 112px !important;
+    }
+    #vocab-table-body td:nth-child(4) {
+      min-width: 52px !important;
+    }
+    #vocab-table-body td:nth-child(5) {
+      min-width: 105px !important;
+      white-space: normal !important;
+    }
+    #vocab-table-body td:nth-child(6) {
+      min-width: 165px !important;
+      white-space: normal !important;
+    }
+    #vocab-table-body td:nth-child(7) {
+      min-width: 175px !important;
+      white-space: normal !important;
+    }
+  }
+
+  /* Đồng bộ giao diện gọn gàng kiểu BBC cho bài DailyDictation */
+  .dd-hub-bbc-style-sync #btn-play-all {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+  }
+  .dd-hub-bbc-style-sync .tab-btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+  }
+  .dd-hub-home-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .dd-hub-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .dd-hub-home-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+</style>
+<script>
+(function() {
+  if (window.__ddHubAudioPatched) return;
+  window.__ddHubAudioPatched = true;
+
+  var cachedVoices = [];
+  var engineWarmedUp = false;
+
+  function refreshVoices() {
+    try {
+      if ("speechSynthesis" in window) {
+        var v = window.speechSynthesis.getVoices();
+        if (v && v.length) cachedVoices = v;
+      }
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickEnglishVoice() {
+    var list = cachedVoices.length ? cachedVoices : (("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : []);
+    if (!list || !list.length) return null;
+    return (
+      list.find(function(x) { return /en[-_]US/i.test(x.lang) && /natural|premium|samantha|ava|aaron/i.test(x.name); }) ||
+      list.find(function(x) { return /en[-_]US/i.test(x.lang); }) ||
+      list.find(function(x) { return /^en/i.test(x.lang); }) ||
+      null
+    );
+  }
+
+  function warmUpSpeechEngine(force) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      refreshVoices();
+      if (!engineWarmedUp || force) {
+        engineWarmedUp = true;
+        var u = new SpeechSynthesisUtterance(" ");
+        var voice = pickEnglishVoice();
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) || "en-US";
+        u.volume = 0.01;
+        u.rate = 1.2;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function speakEnglishNow(text, rate) {
+    if (!("speechSynthesis" in window)) return false;
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return false;
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      refreshVoices();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+
+      var utter = new SpeechSynthesisUtterance(clean);
+      window.__ddHubActiveUtter = utter;
+      var voice = pickEnglishVoice();
+      if (voice) utter.voice = voice;
+      utter.lang = (voice && voice.lang) || "en-US";
+      utter.rate = rate || 0.95;
+      utter.volume = 1.0;
+
+      var started = false;
+      utter.onstart = function() { started = true; };
+      utter.onend = function() { if (window.__ddHubActiveUtter === utter) window.__ddHubActiveUtter = null; };
+      utter.onerror = function() { if (window.__ddHubActiveUtter === utter) window.__ddHubActiveUtter = null; };
+
+      window.speechSynthesis.speak(utter);
+
+      setTimeout(function() {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          if (!started && !window.speechSynthesis.speaking) {
+            var retry = new SpeechSynthesisUtterance(clean);
+            window.__ddHubActiveUtter = retry;
+            if (voice) retry.voice = voice;
+            retry.lang = (voice && voice.lang) || "en-US";
+            retry.rate = rate || 0.95;
+            retry.volume = 1.0;
+            window.speechSynthesis.speak(retry);
+          }
+        } catch (e) {}
+      }, 120);
+
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function extractWordFromRowOrButton(el) {
+    if (!el) return "";
+    if (el.dataset && (el.dataset.speakText || el.dataset.text || el.dataset.word || el.dataset.phrase)) {
+      return el.dataset.speakText || el.dataset.text || el.dataset.word || el.dataset.phrase;
+    }
+    var aria = el.getAttribute("aria-label") || "";
+    var m = aria.match(/^(?:Nghe(?:\s+phát\s+âm)?|Listen(?:\s+to)?|Play)\s+(.+)$/i);
+    if (m && m[1]) return m[1].trim();
+
+    var tr = el.closest("tr");
+    if (tr) {
+      var candidate = tr.querySelector("[data-word], .word-text, .font-bold");
+      if (candidate && candidate.textContent) return candidate.textContent.trim();
+      var cells = tr.querySelectorAll("td");
+      for (var i = 0; i < cells.length; i++) {
+        var txt = (cells[i].textContent || "").trim();
+        if (txt && !/^\d+$/.test(txt) && !txt.startsWith("/") && /[a-zA-Z]/.test(txt)) {
+          var firstLine = txt.split("\n")[0].replace(/\b(US Audio|Phrase|Cambridge|Collins)\b/gi, "").trim();
+          if (firstLine) return firstLine;
+        }
+      }
+    }
+    return "";
+  }
+
+  function syncDailyDictationLayout() {
+    var bodyText = (document.body && document.body.innerText) || "";
+    var isDailyDictation = /dailydictation|short talk|conversation/i.test(bodyText) && !/6 minute english/i.test(bodyText);
+    if (isDailyDictation && document.body) {
+      document.body.classList.add("dd-hub-bbc-style-sync");
+    }
+
+    document.querySelectorAll("table").forEach(function(tbl) {
+      if (tbl.parentElement && !tbl.parentElement.classList.contains("dd-hub-mobile-table-wrap")) {
+        tbl.parentElement.classList.add("dd-hub-mobile-table-wrap");
+      }
+    });
+
+    document.querySelectorAll("#vocab-table-body tr, tbody tr").forEach(function(tr) {
+      tr.querySelectorAll("span, a, strong").forEach(function(node) {
+        var t = (node.textContent || "").trim();
+        if (t && t.length <= 36 && /^[A-Za-z0-9][A-Za-z0-9\s'/-]{0,35}$/.test(t) && !/^(Cambridge|Collins|Phrase|Audio|US Audio)$/i.test(t)) {
+          node.classList.add("dd-single-word");
+        }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    syncDailyDictationLayout();
+    setTimeout(syncDailyDictationLayout, 250);
+    if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
+      var bar = document.createElement("div");
+      bar.className = "dd-hub-home-bar";
+      bar.innerHTML = '<a class="dd-hub-home-link" href="../"><span class="dd-hub-home-badge">DD</span><span>← DailyDictation Hub</span></a>';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  });
+
+  function unlockIOSAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!window.__ddHubAudioCtx) window.__ddHubAudioCtx = new AC();
+        if (window.__ddHubAudioCtx.state === "suspended") {
+          window.__ddHubAudioCtx.resume();
+        }
+      }
+      warmUpSpeechEngine(false);
+    } catch (e) {}
+  }
+  document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
+  document.addEventListener("touchend", unlockIOSAudio, { passive: true });
+  document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
+
+  document.addEventListener("click", function(e) {
+    unlockIOSAudio();
+    var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id]") : null;
+    if (btn) {
+      var wordText = extractWordFromRowOrButton(btn);
+      if (wordText && /^[A-Za-z][A-Za-z\s'-]{0,40}$/.test(wordText)) {
+        var rateEl = document.getElementById("speech-rate");
+        var rate = (rateEl && parseFloat(rateEl.value)) || window.speechRate || 0.95;
+        window.__ddHubLastClickedWord = wordText;
+        window.__ddHubLastClickedRate = rate;
+      }
+    }
+  }, true);
+
+  var origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    var mediaEl = this;
+    unlockIOSAudio();
+    var p = origPlay.apply(this, arguments);
+    if (p && typeof p.catch === "function") {
+      return p.catch(function(err) {
+        var src = decodeURIComponent(mediaEl.currentSrc || mediaEl.src || "");
+        var fileMatch = src.match(/\/([^/?#]+)\.(mp3|ogg|wav|m4a)(?:[?#]|$)/i);
+        var fallbackPhrase = (mediaEl.dataset && (mediaEl.dataset.speakText || mediaEl.dataset.text || mediaEl.dataset.phrase || mediaEl.dataset.word))
+          || window.__ddHubLastClickedWord
+          || "";
+        if (!fallbackPhrase && fileMatch) {
+          fallbackPhrase = fileMatch[1].replace(/[_-]+/g, " ").replace(/\b(uk|us|gb|audio|pron)\b/gi, "").trim();
+        }
+        var rate = (mediaEl.playbackRate && mediaEl.playbackRate > 0) ? mediaEl.playbackRate : (window.__ddHubLastClickedRate || 0.95);
+        if (fallbackPhrase && speakEnglishNow(fallbackPhrase, rate)) {
+          return Promise.resolve();
+        }
+        throw err;
+      });
+    }
+    return p;
+  };
+})();
+<\/script>`;
+
+    if (htmlContent.includes("dd-hub-mobile-audio-patch")) return htmlContent;
+    if (/<\/body>/i.test(htmlContent)) {
+      return htmlContent.replace(/<\/body>/i, `${helperTag}\n</body>`);
+    }
+    return htmlContent + "\n" + helperTag;
+  }
+
+  function extractLessonStatsFromHtml(content, doc) {
+    let wordsCount = undefined;
+    let phrasesCount = undefined;
+    let grammarCount = undefined;
+    let quizCount = undefined;
+
+    const countVocabText = doc.getElementById("count-vocab")?.textContent?.trim();
+    const countPhrasesText = doc.getElementById("count-phrases")?.textContent?.trim();
+    if (countVocabText && /^\d+$/.test(countVocabText)) wordsCount = Number(countVocabText);
+    if (countPhrasesText && /^\d+$/.test(countPhrasesText)) phrasesCount = Number(countPhrasesText);
+
+    const vocabCategories = [...content.matchAll(/category\s*:\s*['"](vocab|phrases)['"]/g)];
+    if (vocabCategories.length > 0) {
+      const vCount = vocabCategories.filter(m => m[1] === "vocab").length;
+      const pCount = vocabCategories.filter(m => m[1] === "phrases").length;
+      if (wordsCount === undefined && vCount > 0) wordsCount = vCount;
+      if (phrasesCount === undefined && pCount > 0) phrasesCount = pCount;
+    }
+
+    const grammarArticles = doc.querySelectorAll("#grammar-highlights-section article").length;
+    if (grammarArticles > 0) {
+      grammarCount = grammarArticles;
+    } else {
+      const grammarTitleMatch = (doc.querySelector("#grammar-highlights-section h2")?.textContent || "").match(/(\d+)\s*(?:cấu trúc|chủ đề|điểm)\s*ngữ pháp/i);
+      if (grammarTitleMatch) grammarCount = Number(grammarTitleMatch[1]);
+    }
+
+    const quizIds = [...content.matchAll(/\bid\s*:\s*['"]q\d+['"]/g)];
+    if (quizIds.length > 0) {
+      quizCount = quizIds.length;
+    } else {
+      const quizScoreText = doc.getElementById("quiz-score-value")?.textContent || "";
+      const qMatch = quizScoreText.match(/\/\s*(\d+)/);
+      if (qMatch) quizCount = Number(qMatch[1]);
+    }
+
+    if (wordsCount === undefined && phrasesCount === undefined) {
+      const tables = doc.querySelectorAll("table");
+      if (tables.length >= 1) {
+        const r1 = tables[0].querySelectorAll("tbody tr").length;
+        if (r1 > 0) wordsCount = r1;
+      }
+      if (tables.length >= 2) {
+        const r2 = tables[1].querySelectorAll("tbody tr").length;
+        if (r2 > 0) phrasesCount = r2;
+      }
+    }
+
+    return { words: wordsCount, phrases: phrasesCount, grammar: grammarCount, quiz: quizCount };
+  }
+
+  async function handleHtmlFilesUpload(e) {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const cfg = getGhConfig();
+    const canUploadToGh = Boolean(cfg && cfg.token && cfg.owner && cfg.repo);
+    let uploadedCount = 0;
+    let uploadErrors = [];
+
+    for (const file of files) {
+      const rawContent = await file.text();
+      const content = enhanceLessonHtmlForMobileAndHome(rawContent);
+      await saveHtmlToLocalCache(file.name, content);
+
+      const doc = new DOMParser().parseFromString(content, "text/html");
+      const rawTitle = (doc.querySelector("h1")?.textContent || doc.title || file.name.replace(/\.html?$/i, "")).trim();
+      const headerSection = content.split(/<footer/i)[0];
+      const sourceUrlMatch = headerSection.match(/https?:\/\/(?:www\.)?(?:dailydictation\.com|bbc\.co\.uk)[^\s"'<>]+/i)
+        || content.match(/https?:\/\/(?:www\.)?(?:dailydictation\.com|bbc\.co\.uk)[^\s"'<>]+/i);
+      const sourceUrl = sourceUrlMatch ? sourceUrlMatch[0] : "";
+      const isBbc = sourceUrl.includes("bbc.co") || /bbc|6 minute english/i.test(rawTitle + " " + file.name);
+
+      const badgeText = doc.querySelector("header .rounded-full")?.textContent || "";
+      const levelMatch = badgeText.match(/Trình độ\s*([A-C][1-2](?:\s*[–-]\s*[A-C][1-2])?)/i);
+      const detectedLevel = levelMatch
+        ? (isBbc ? levelMatch[1].replace(/\s+/g, "") : `TOEIC ${levelMatch[1].replace(/\s+/g, "")}`)
+        : (isBbc ? "B1-B2" : "TOEIC B1");
+
+      const extractedStats = extractLessonStatsFromHtml(content, doc);
+      const lessonRelPath = buildLessonHtmlPath(cfg, file.name);
+      await saveHtmlToLocalCache(lessonRelPath, content);
+
+      const existingIdx = lessons.findIndex(x => {
+        const norm = normalizeLessonHtmlUrl(x.htmlUrl || "");
+        return norm === lessonRelPath || norm.split("/").pop() === file.name;
+      });
+      if (existingIdx >= 0) {
+        const updatedLesson = {
+          ...lessons[existingIdx],
+          source: isBbc ? "bbc" : "dailydictation",
+          title: rawTitle,
+          htmlUrl: lessonRelPath,
+          level: detectedLevel,
+          url: sourceUrl || lessons[existingIdx].url,
+          stats: extractedStats
+        };
+        lessons.splice(existingIdx, 1);
+        lessons.unshift(updatedLesson);
+        markLessonRecentlyEdited(updatedLesson);
+        currentSortMode = "custom";
+        const sortSel = document.getElementById("sort-select");
+        if (sortSel) sortSel.value = "custom";
+        saveLessons(true);
+        filterLessons(updatedLesson.source);
+      } else {
+        addLesson({
+          source: isBbc ? "bbc" : "dailydictation",
+          title: rawTitle,
+          htmlUrl: lessonRelPath,
+          level: detectedLevel,
+          url: sourceUrl,
+          stats: extractedStats,
+          status: "Chưa học",
+          date: ""
+        });
+      }
+
+      if (canUploadToGh) {
+        try {
+          showToast(`Đang tải "${lessonRelPath}" lên GitHub...`);
+          const repoFilePath = resolveRepoFilePath(cfg, lessonRelPath);
+          await uploadSingleFileToGitHub(cfg, repoFilePath, content, `Add lesson ${repoFilePath} via DailyDictation Hub`);
+          uploadedCount++;
+        } catch (err) {
+          uploadErrors.push(`${lessonRelPath}: ${err.message}`);
+        }
+      }
+    }
+
+    e.target.value = "";
+
+    if (canUploadToGh) {
+      if (uploadErrors.length === 0) {
+        await pushToGitHub();
+        showToast(`Đã nhập & đẩy ${uploadedCount} file HTML + lessons.json lên GitHub!`);
+      } else {
+        showToast(`Đã lưu cục bộ, nhưng lỗi đẩy GitHub: ${uploadErrors[0]}`);
+      }
+    } else {
+      showToast(`Đã nhập ${files.length} trang HTML (bấm vào tên bài để mở ngay)!`);
+    }
+  }
+
+  function toggleJsonMenu(e) {
+    e.stopPropagation();
+    document.getElementById("json-menu").classList.toggle("open");
+  }
+  document.addEventListener("click", () => {
+    document.getElementById("json-menu")?.classList.remove("open");
+  });
+
+  function exportLessonsJson() {
+    const blob = new Blob([JSON.stringify(lessons, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "lessons.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("Đã tải xuống lessons.json");
+  }
+
+  async function importLessonsJson(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!Array.isArray(parsed)) throw new Error("Định dạng JSON không hợp lệ");
+      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || "") }));
+      lessons.forEach(markLessonRecentlyEdited);
+      saveLessons(true);
+      renderTable();
+      showToast(`Đã nhập ${lessons.length} bài từ file JSON`);
+    } catch (err) {
+      alert("Lỗi đọc file JSON: " + err.message);
+    }
+    e.target.value = "";
+  }
+
+  function resetDefaultLessons() {
+    if (!confirm("Khôi phục lại dữ liệu mẫu ban đầu?")) return;
+    localStorage.removeItem(PENDING_LOCAL_KEY);
+    lessons = [...defaultLessons];
+    saveLessons(true);
+    renderTable();
+    showToast("Đã khôi phục dữ liệu mẫu");
+  }
+
+  function normalizeLessonsDir(dir) {
+    if (!dir) return "";
+    return dir.trim().replace(/^\/+|\/+$/g, "");
+  }
+
+  function openGithubConfigModal() {
+    const cfg = getGhConfig() || {};
+    document.getElementById("gh-owner").value = cfg.owner || "binhbk64";
+    document.getElementById("gh-repo").value = cfg.repo || "DailyDictation";
+    document.getElementById("gh-branch").value = cfg.branch || "main";
+    document.getElementById("gh-lessons-dir").value = cfg.lessonsDir !== undefined ? cfg.lessonsDir : "DailyDictation_BBC";
+    document.getElementById("gh-path").value = cfg.path || "lessons.json";
+    document.getElementById("gh-token").value = cfg.token || "";
+    openModal("modal-gh-config");
+  }
+
+  function saveGithubConfig(e) {
+    e.preventDefault();
+    const cfg = {
+      owner: document.getElementById("gh-owner").value.trim(),
+      repo: document.getElementById("gh-repo").value.trim(),
+      branch: document.getElementById("gh-branch").value.trim() || "main",
+      lessonsDir: normalizeLessonsDir(document.getElementById("gh-lessons-dir").value),
+      path: document.getElementById("gh-path").value.trim() || "lessons.json",
+      token: document.getElementById("gh-token").value.trim()
+    };
+    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+    closeModal("modal-gh-config");
+    updateSyncBadge();
+    showToast("Đã lưu cấu hình GitHub!");
+  }
+
+  const HTML_CACHE_DB = "dd_hub_html_cache_v1";
+  const HTML_CACHE_STORE = "html_files";
+
+  function openHtmlCacheDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("IndexedDB không khả dụng"));
+      const req = indexedDB.open(HTML_CACHE_DB, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(HTML_CACHE_STORE)) {
+          db.createObjectStore(HTML_CACHE_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveHtmlToLocalCache(fileName, content) {
+    if (!fileName || !content) return;
+    try {
+      const db = await openHtmlCacheDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(HTML_CACHE_STORE, "readwrite");
+        tx.objectStore(HTML_CACHE_STORE).put(content, fileName);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  async function getHtmlFromLocalCache(fileName) {
+    if (!fileName) return null;
+    try {
+      const db = await openHtmlCacheDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(HTML_CACHE_STORE, "readonly");
+        const req = tx.objectStore(HTML_CACHE_STORE).get(fileName);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  let activeViewerLessonId = null;
+  let activeViewerBlobUrl = null;
+  let hubEngineWarmedUp = false;
+
+  function isMobileDevice() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
+  }
+
+  function unlockMobileAudio() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        if (!window.__ddHubMainAudioCtx) window.__ddHubMainAudioCtx = new AudioCtx();
+        if (window.__ddHubMainAudioCtx.state === "suspended") {
+          window.__ddHubMainAudioCtx.resume();
+        }
+      }
+      if ("speechSynthesis" in window) {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.getVoices();
+        if (!hubEngineWarmedUp) {
+          hubEngineWarmedUp = true;
+          const prime = new SpeechSynthesisUtterance("hello");
+          prime.lang = "en-US";
+          prime.volume = 0.01;
+          prime.rate = 1.15;
+          window.speechSynthesis.speak(prime);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function openLessonInViewer(item, targetUrlOrHtml, isHtmlContent = false) {
+    unlockMobileAudio();
+
+    const mainList = document.getElementById("hub-main-list");
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const iframe = document.getElementById("lesson-viewer-frame");
+    const titleEl = document.getElementById("viewer-lesson-title");
+    const statusSel = document.getElementById("viewer-status-select");
+    const extLink = document.getElementById("viewer-external-link");
+
+    if (activeViewerBlobUrl) {
+      URL.revokeObjectURL(activeViewerBlobUrl);
+      activeViewerBlobUrl = null;
+    }
+
+    activeViewerLessonId = item.id;
+    titleEl.textContent = item.title || "Bài học";
+
+    const st = item.status || "Chưa học";
+    statusSel.value = st;
+    statusSel.className = `status-select ${getStatusClass(st)}`;
+
+    if (isHtmlContent) {
+      const blob = new Blob([targetUrlOrHtml], { type: "text/html;charset=utf-8" });
+      activeViewerBlobUrl = URL.createObjectURL(blob);
+      iframe.src = activeViewerBlobUrl;
+      extLink.href = activeViewerBlobUrl;
+    } else {
+      iframe.src = targetUrlOrHtml;
+      extLink.href = targetUrlOrHtml;
+    }
+
+    document.body.classList.add("viewing-lesson");
+    mainList.style.display = "none";
+    viewerShell.classList.add("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeLessonViewer() {
+    goHomeHub();
+  }
+
+  function handleViewerStatusChange(selectEl) {
+    if (!activeViewerLessonId) return;
+    const item = lessons.find(x => x.id === activeViewerLessonId);
+    if (!item) return;
+    item.status = selectEl.value;
+    selectEl.className = `status-select ${getStatusClass(item.status)}`;
+    markLessonRecentlyEdited(item);
+    saveLessons(true);
+    showToast(`Đã cập nhật trạng thái: ${item.status}`);
+  }
+
+  function getEffectiveLessonsDir(cfg) {
+    if (cfg && typeof cfg.lessonsDir === "string") {
+      return normalizeLessonsDir(cfg.lessonsDir);
+    }
+    return "DailyDictation_BBC";
+  }
+
+  function buildLessonHtmlPath(cfg, fileName) {
+    const cleanName = fileName.split("/").pop();
+    const dir = getEffectiveLessonsDir(cfg);
+    return dir ? `${dir}/${cleanName}` : cleanName;
+  }
+
+  function resolveRepoFilePath(cfg, fileName) {
+    if (fileName.includes("/")) return fileName.replace(/^\/+/, "");
+    return buildLessonHtmlPath(cfg, fileName);
+  }
+
+  async function fetchGitHubFileFresh(cfg, repoFilePath) {
+    const branch = cfg.branch || "main";
+    const encodedPath = repoFilePath.split("/").map(encodeURIComponent).join("/");
+    const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+
+    const res = await fetch(apiUrl, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      }
+    });
+
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.message || `HTTP ${res.status}`);
+    }
+    return await res.json();
+  }
+
+  async function uploadSingleFileToGitHub(cfg, repoFilePath, textContent, commitMessage, maxRetries = 4) {
+    const branch = cfg.branch || "main";
+    const encodedPath = repoFilePath.split("/").map(encodeURIComponent).join("/");
+    const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}`;
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      const existing = await fetchGitHubFileFresh(cfg, repoFilePath);
+      const payload = {
+        message: commitMessage,
+        content: utf8ToBase64(textContent),
+        branch: branch
+      };
+      if (existing && existing.sha) {
+        payload.sha = existing.sha;
+      }
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (putRes.ok) return await putRes.json();
+
+      const errBody = await putRes.json().catch(() => ({}));
+      if (putRes.status === 409 && attempt < maxRetries) {
+        await new Promise(r => setTimeout(r, 450 * attempt));
+        continue;
+      }
+      throw new Error(errBody.message || `HTTP ${putRes.status}`);
+    }
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function pullFromGitHub() {
+    const cfg = getGhConfig();
+    if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
+      openGithubConfigModal();
+      return;
+    }
+
+    const btn = document.getElementById("btn-pull-gh");
+    btn.disabled = true;
+    try {
+      const data = await fetchGitHubFileFresh(cfg, cfg.path || "lessons.json");
+      if (!data) throw new Error("Không tìm thấy file lessons.json trên GitHub");
+      const decoded = base64ToUtf8(data.content);
+      const parsed = JSON.parse(decoded);
+      if (!Array.isArray(parsed)) throw new Error("Nội dung lessons.json không phải mảng");
+
+      lessons = mergeRemoteWithProtectedLocal(parsed);
+      hasUnsyncedChanges = false;
+      saveLessons(false);
+      updateSyncBadge("synced", "Đã đồng bộ 2 chiều");
+      renderTable();
+      showToast(`Đã tải ${lessons.length} bài từ GitHub!`);
+    } catch (err) {
+      updateSyncBadge("error", "Lỗi tải từ GitHub");
+      alert("Không thể tải từ GitHub: " + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function pushToGitHub() {
+    const cfg = getGhConfig();
+    if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
+      openGithubConfigModal();
+      return;
+    }
+
+    const btn = document.getElementById("btn-push-gh");
+    btn.disabled = true;
+    try {
+      await uploadSingleFileToGitHub(
+        cfg,
+        cfg.path || "lessons.json",
+        JSON.stringify(lessons, null, 2),
+        `Update ${cfg.path || "lessons.json"} via DailyDictation Hub`
+      );
+
+      hasUnsyncedChanges = false;
+      updateSyncBadge("synced", "Đã đồng bộ 2 chiều");
+      showToast("Đã đẩy lessons.json lên GitHub thành công!");
+    } catch (err) {
+      updateSyncBadge("error", "Lỗi đẩy lên GitHub");
+      alert("Không thể đẩy lên GitHub: " + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function autoSyncFromPublicJson(manualTrigger = false) {
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+
+    const cfg = getGhConfig();
+    if (!manualTrigger && hasUnsyncedChanges) return;
+
+    const ts = Date.now();
+    const candidateUrls = [`./lessons.json?t=${ts}`];
+
+    const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if (hostMatch) {
+      const owner = (cfg && cfg.owner) || hostMatch[1];
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      const repo = (cfg && cfg.repo) || pathParts[0] || "DailyDictation";
+      const branch = (cfg && cfg.branch) || "main";
+      const jsonPath = (cfg && cfg.path) || "lessons.json";
+      candidateUrls.unshift(`https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${jsonPath}?t=${ts}`);
+    }
+
+    for (const url of candidateUrls) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const parsed = await res.json();
+        if (!Array.isArray(parsed) || parsed.length === 0) continue;
+
+        lessons = mergeRemoteWithProtectedLocal(parsed);
+        saveLessons(false);
+        renderTable();
+        if (manualTrigger) {
+          showToast(`Đã cập nhật ${lessons.length} bài học mới nhất!`);
+        }
+        return;
+      } catch (_) {}
+    }
+
+    if (manualTrigger) {
+      showToast("Chưa tải được bản mới, vui lòng thử lại sau vài giây.");
+    }
+  }
+
+  function openEditLessonModal(id) {
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    document.getElementById("edit-id").value = item.id;
+    document.getElementById("edit-source").value = item.source || "dailydictation";
+    document.getElementById("edit-level").value = item.level || "";
+    document.getElementById("edit-title").value = item.title || "";
+    document.getElementById("edit-htmlUrl").value = item.htmlUrl || "";
+    document.getElementById("edit-url").value = item.url || "";
+    openModal("modal-edit-lesson");
+  }
+
+  function submitEditLesson(e) {
+    e.preventDefault();
+    const id = document.getElementById("edit-id").value;
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    item.source = document.getElementById("edit-source").value;
+    item.level = document.getElementById("edit-level").value.trim();
+    item.title = document.getElementById("edit-title").value.trim();
+    item.htmlUrl = normalizeLessonHtmlUrl(document.getElementById("edit-htmlUrl").value);
+    item.url = document.getElementById("edit-url").value.trim();
+    markLessonRecentlyEdited(item);
+    saveLessons(true);
+    closeModal("modal-edit-lesson");
+    filterLessons(item.source);
+    showToast("Đã cập nhật thông tin bài học!");
+  }
+
+  async function handleOpenLesson(e, id) {
+    if (e && (e.ctrlKey || e.metaKey || e.button === 1)) {
+      return true;
+    }
+
+    const item = lessons.find(x => x.id === id);
+    if (!item) return true;
+    const rawTarget = normalizeLessonHtmlUrl(item.htmlUrl || "");
+    if (!rawTarget) {
+      if (item.url) {
+        e.preventDefault();
+        openLessonInViewer(item, item.url, false);
+        return false;
+      }
+      e.preventDefault();
+      openEditLessonModal(id);
+      showToast("Bài này chưa có đường dẫn file HTML!");
+      return false;
+    }
+
+    e.preventDefault();
+
+    if (/^https?:/i.test(rawTarget)) {
+      openLessonInViewer(item, rawTarget, false);
+      return false;
+    }
+
+    const safeHref = buildSafeHref(rawTarget);
+    const baseOnly = rawTarget.split("/").pop();
+
+    const cachedLocal = (await getHtmlFromLocalCache(rawTarget)) || (await getHtmlFromLocalCache(baseOnly));
+    if (cachedLocal) {
+      openLessonInViewer(item, enhanceLessonHtmlForMobileAndHome(cachedLocal), true);
+      return false;
+    }
+
+    if (/^https?:$/i.test(window.location.protocol)) {
+      try {
+        const res = await fetch(safeHref, { method: "GET", cache: "no-store" });
+        if (res.ok) {
+          const htmlText = await res.text();
+          openLessonInViewer(item, enhanceLessonHtmlForMobileAndHome(htmlText), true);
+          return false;
+        }
+      } catch (_) {}
+
+      const cfgNow = getGhConfig();
+      const dirNow = getEffectiveLessonsDir(cfgNow);
+      const candidates = [
+        dirNow && !rawTarget.startsWith(dirNow + "/") ? `${dirNow}/${baseOnly}` : "",
+        rawTarget.includes("/") ? baseOnly : "",
+        rawTarget.replace(/\.html$/i, "_fixed.html"),
+        rawTarget.replace(/_fixed\.html$/i, ".html"),
+        rawTarget.replace(/_\d+\.html$/i, ".html")
+      ].filter(c => c && c !== rawTarget);
+
+      for (const cand of candidates) {
+        try {
+          const candHref = buildSafeHref(cand);
+          const r = await fetch(candHref, { method: "GET", cache: "no-store" });
+          if (r.ok) {
+            const candHtml = await r.text();
+            item.htmlUrl = cand;
+            saveLessons(false);
+            renderTable();
+            openLessonInViewer(item, enhanceLessonHtmlForMobileAndHome(candHtml), true);
+            return false;
+          }
+        } catch (_) {}
+      }
+
+      openEditLessonModal(id);
+      showToast(`Chưa có file "${rawTarget}" trên GitHub. Hãy dùng "Nhập trang HTML" trên máy tính!`);
+      return false;
+    }
+
+    openLessonInViewer(item, safeHref, false);
+    return false;
+  }
+
+  // Khởi tạo
+  updateSyncBadge();
+  updateSummaryStats();
+  filterLessons("dailydictation");
+  autoSyncFromPublicJson(false);
+</script>
+</body>
+</html>
