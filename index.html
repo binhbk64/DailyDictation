@@ -1777,6 +1777,21 @@
 <!-- dd-hub-mobile-audio-patch -->
 <style>
   * { word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important; }
+  .dd-single-word,
+  #vocab-table-body td:nth-child(2) > div > div > span:first-child,
+  #vocab-table-body td:nth-child(3) > div > div > span:first-child {
+    white-space: nowrap !important;
+  }
+  /* Đồng bộ giao diện gọn gàng kiểu BBC cho bài DailyDictation */
+  .dd-hub-bbc-style-sync #btn-play-all {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+  }
+  .dd-hub-bbc-style-sync .tab-btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+  }
   .dd-hub-home-bar {
     position: sticky;
     top: 0;
@@ -1854,18 +1869,18 @@
       refreshVoices();
       if (!engineWarmedUp || force) {
         engineWarmedUp = true;
-        var u = new SpeechSynthesisUtterance("hello");
+        var u = new SpeechSynthesisUtterance(" ");
         var voice = pickEnglishVoice();
         if (voice) u.voice = voice;
         u.lang = (voice && voice.lang) || "en-US";
         u.volume = 0.01;
-        u.rate = 1.15;
+        u.rate = 1.2;
         window.speechSynthesis.speak(u);
       }
     } catch (e) {}
   }
 
-  function speakFallbackText(text) {
+  function speakEnglishNow(text, rate) {
     if (!("speechSynthesis" in window)) return false;
     var clean = String(text || "").replace(/\s+/g, " ").trim();
     if (!clean) return false;
@@ -1883,7 +1898,7 @@
       var voice = pickEnglishVoice();
       if (voice) utter.voice = voice;
       utter.lang = (voice && voice.lang) || "en-US";
-      utter.rate = 0.92;
+      utter.rate = rate || 0.95;
       utter.volume = 1.0;
 
       var started = false;
@@ -1901,12 +1916,12 @@
             window.__ddHubActiveUtter = retry;
             if (voice) retry.voice = voice;
             retry.lang = (voice && voice.lang) || "en-US";
-            retry.rate = 0.92;
+            retry.rate = rate || 0.95;
             retry.volume = 1.0;
             window.speechSynthesis.speak(retry);
           }
         } catch (e) {}
-      }, 140);
+      }, 120);
 
       return true;
     } catch (e) {
@@ -1914,7 +1929,49 @@
     }
   }
 
+  function extractWordFromRowOrButton(el) {
+    if (!el) return "";
+    if (el.dataset && (el.dataset.speakText || el.dataset.text || el.dataset.word || el.dataset.phrase)) {
+      return el.dataset.speakText || el.dataset.text || el.dataset.word || el.dataset.phrase;
+    }
+    var aria = el.getAttribute("aria-label") || "";
+    var m = aria.match(/^(?:Nghe(?:\s+phát\s+âm)?|Listen(?:\s+to)?|Play)\s+(.+)$/i);
+    if (m && m[1]) return m[1].trim();
+
+    var tr = el.closest("tr");
+    if (tr) {
+      var candidate = tr.querySelector("[data-word], .word-text, .font-bold");
+      if (candidate && candidate.textContent) return candidate.textContent.trim();
+      var cells = tr.querySelectorAll("td");
+      for (var i = 0; i < cells.length; i++) {
+        var txt = (cells[i].textContent || "").trim();
+        if (txt && !/^\d+$/.test(txt) && !txt.startsWith("/") && /[a-zA-Z]/.test(txt)) {
+          var firstLine = txt.split("\n")[0].replace(/\b(US Audio|Phrase|Cambridge|Collins)\b/gi, "").trim();
+          if (firstLine) return firstLine;
+        }
+      }
+    }
+    return "";
+  }
+
+  function syncDailyDictationLayout() {
+    var bodyText = (document.body && document.body.innerText) || "";
+    var isDailyDictation = /dailydictation|short talk|conversation/i.test(bodyText) && !/6 minute english/i.test(bodyText);
+    if (isDailyDictation && document.body) {
+      document.body.classList.add("dd-hub-bbc-style-sync");
+    }
+    document.querySelectorAll("#vocab-table-body tr").forEach(function(tr) {
+      tr.querySelectorAll("span, a, strong").forEach(function(node) {
+        var t = (node.textContent || "").trim();
+        if (/^[A-Za-z][A-Za-z'-]{1,28}$/.test(t) && !/^(Cambridge|Collins|Phrase|Audio)$/i.test(t)) {
+          node.classList.add("dd-single-word");
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function() {
+    syncDailyDictationLayout();
     if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
       var bar = document.createElement("div");
       bar.className = "dd-hub-home-bar";
@@ -1938,7 +1995,21 @@
   document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
   document.addEventListener("touchend", unlockIOSAudio, { passive: true });
   document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
-  document.addEventListener("click", unlockIOSAudio, { passive: true });
+
+  // Bắt click trực tiếp trên nút phát từ đơn để đảm bảo phát được ngay cả khi audio ngoài lỗi/chậm
+  document.addEventListener("click", function(e) {
+    unlockIOSAudio();
+    var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id]") : null;
+    if (btn) {
+      var wordText = extractWordFromRowOrButton(btn);
+      if (wordText && /^[A-Za-z][A-Za-z\s'-]{0,40}$/.test(wordText)) {
+        var rateEl = document.getElementById("speech-rate");
+        var rate = (rateEl && parseFloat(rateEl.value)) || window.speechRate || 0.95;
+        window.__ddHubLastClickedWord = wordText;
+        window.__ddHubLastClickedRate = rate;
+      }
+    }
+  }, true);
 
   var origPlay = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function() {
@@ -1949,11 +2020,14 @@
       return p.catch(function(err) {
         var src = decodeURIComponent(mediaEl.currentSrc || mediaEl.src || "");
         var fileMatch = src.match(/\/([^/?#]+)\.(mp3|ogg|wav|m4a)(?:[?#]|$)/i);
-        var fallbackPhrase = mediaEl.dataset && (mediaEl.dataset.speakText || mediaEl.dataset.text || mediaEl.dataset.phrase);
+        var fallbackPhrase = (mediaEl.dataset && (mediaEl.dataset.speakText || mediaEl.dataset.text || mediaEl.dataset.phrase || mediaEl.dataset.word))
+          || window.__ddHubLastClickedWord
+          || "";
         if (!fallbackPhrase && fileMatch) {
           fallbackPhrase = fileMatch[1].replace(/[_-]+/g, " ").replace(/\b(uk|us|gb|audio|pron)\b/gi, "").trim();
         }
-        if (fallbackPhrase && speakFallbackText(fallbackPhrase)) {
+        var rate = (mediaEl.playbackRate && mediaEl.playbackRate > 0) ? mediaEl.playbackRate : (window.__ddHubLastClickedRate || 0.95);
+        if (fallbackPhrase && speakEnglishNow(fallbackPhrase, rate)) {
           return Promise.resolve();
         }
         throw err;
