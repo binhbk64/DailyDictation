@@ -1925,18 +1925,11 @@
   function warmUpSpeechEngine(force) {
     if (!("speechSynthesis" in window)) return;
     try {
+      // iOS Chrome/Safari: chỉ resume và nạp danh sách voice.
+      // Không phát utterance rỗng vì có thể chiếm hàng đợi/gesture đầu tiên.
       if (window.speechSynthesis.paused) window.speechSynthesis.resume();
       refreshVoices();
-      if (!engineWarmedUp || force) {
-        engineWarmedUp = true;
-        var u = new SpeechSynthesisUtterance(" ");
-        var voice = pickEnglishVoice();
-        if (voice) u.voice = voice;
-        u.lang = (voice && voice.lang) || "en-US";
-        u.volume = 0.01;
-        u.rate = 1.2;
-        window.speechSynthesis.speak(u);
-      }
+      engineWarmedUp = true;
     } catch (e) {}
   }
 
@@ -2063,18 +2056,36 @@
   document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
   document.addEventListener("touchend", unlockIOSAudio, { passive: true });
   document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && window.speechSynthesis && window.speechSynthesis.paused) {
+      try { window.speechSynthesis.resume(); } catch (e) {}
+    }
+  });
 
   document.addEventListener("click", function(e) {
     unlockIOSAudio();
-    var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id]") : null;
-    if (btn) {
-      var wordText = extractWordFromRowOrButton(btn);
-      if (wordText && /^[A-Za-z][A-Za-z\s'-]{0,40}$/.test(wordText)) {
-        var rateEl = document.getElementById("speech-rate");
-        var rate = (rateEl && parseFloat(rateEl.value)) || window.speechRate || 0.95;
-        window.__ddHubLastClickedWord = wordText;
-        window.__ddHubLastClickedRate = rate;
-      }
+    var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id], [aria-label*='Listen'], [aria-label*='Nghe']") : null;
+    if (!btn) return;
+
+    var wordText = extractWordFromRowOrButton(btn);
+    if (!wordText) return;
+    wordText = String(wordText).replace(/\s+/g, " ").trim();
+    if (!/^[A-Za-z][A-Za-z\s'’-]{0,55}$/.test(wordText)) return;
+
+    var rateEl = document.getElementById("speech-rate");
+    var rate = (rateEl && parseFloat(rateEl.value)) || window.speechRate || 0.95;
+    window.__ddHubLastClickedWord = wordText;
+    window.__ddHubLastClickedRate = rate;
+
+    // iPhone Chrome runs on WebKit. Speak synchronously within the user's tap,
+    // rather than relying only on an audio element's play() promise rejection.
+    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS && ("speechSynthesis" in window) && typeof window.SpeechSynthesisUtterance !== "undefined") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      speakEnglishNow(wordText, rate);
     }
   }, true);
 
