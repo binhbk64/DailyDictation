@@ -435,13 +435,68 @@
   }
 
   /* Phân bổ độ rộng 7 cột vừa khít 1 màn hình desktop mà không tràn ngang */
-  th:nth-child(1), td:nth-child(1) { width: 24%; white-space: normal; word-break: break-word; line-height: 1.38; }
-  th:nth-child(2), td:nth-child(2) { width: 9%; white-space: nowrap; }
-  th:nth-child(3), td:nth-child(3) { width: 20%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  th:nth-child(4), td:nth-child(4) { width: 20%; white-space: normal; }
+  th:nth-child(1), td:nth-child(1) { width: 23%; white-space: normal; word-break: break-word; line-height: 1.38; }
+  th:nth-child(2), td:nth-child(2) { width: 8.5%; white-space: nowrap; }
+  th:nth-child(3), td:nth-child(3) { width: 18.5%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th:nth-child(4), td:nth-child(4) { width: 19%; white-space: normal; }
   th:nth-child(5), td:nth-child(5) { width: 10%; white-space: nowrap; }
   th:nth-child(6), td:nth-child(6) { width: 11%; white-space: nowrap; }
-  th:nth-child(7), td:nth-child(7) { width: 6%; min-width: 68px; text-align: center; padding-left: 4px; padding-right: 4px; }
+  th:nth-child(7), td:nth-child(7) { width: 10%; min-width: 112px; text-align: center; padding-left: 4px; padding-right: 4px; }
+
+  /* Nút di chuyển lên/xuống & kéo thả hàng */
+  .btn-move {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-move:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .btn-move:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  tr.draggable-row {
+    transition: background-color 0.12s ease, opacity 0.12s ease;
+  }
+  tr.draggable-row.dragging {
+    opacity: 0.45;
+    background: #eef2ff;
+  }
+  tr.draggable-row.drag-over-top {
+    box-shadow: inset 0 2px 0 0 #4f46e5;
+  }
+  tr.draggable-row.drag-over-bottom {
+    box-shadow: inset 0 -2px 0 0 #4f46e5;
+  }
+
+  .drag-handle {
+    display: inline-flex;
+    align-items: center;
+    color: #cbd5e1;
+    cursor: grab;
+    margin-right: 6px;
+    vertical-align: middle;
+    user-select: none;
+  }
+  .drag-handle:hover {
+    color: #64748b;
+  }
+  .drag-handle:active {
+    cursor: grabbing;
+  }
 
   tr:last-child td {
     border-bottom: none;
@@ -917,6 +972,14 @@
       </div>
 
       <div class="filter-controls">
+        <select id="sort-select" class="filter-select" onchange="handleSortChange(this.value)" title="Sắp xếp thứ tự bài học">
+          <option value="custom">Thứ tự: Mới nhất lên đầu (Tùy chỉnh)</option>
+          <option value="title-asc">Tên bài: A → Z</option>
+          <option value="title-desc">Tên bài: Z → A</option>
+          <option value="status">Trạng thái: Chưa học → Hoàn thành</option>
+          <option value="date-desc">Ngày học: Mới nhất trước</option>
+          <option value="date-asc">Ngày học: Cũ nhất trước</option>
+        </select>
         <select id="category-filter" class="filter-select" onchange="renderTable()">
           <option value="all">Tất cả chuyên mục</option>
           <option value="Short Talk">Short Talk</option>
@@ -953,7 +1016,7 @@
             <th>Content Breakdown</th>
             <th>Status</th>
             <th>Study Date</th>
-            <th style="text-align: center; width: 64px;"></th>
+            <th style="text-align: center;">Order / Actions</th>
           </tr>
         </thead>
         <tbody id="lesson-tbody"></tbody>
@@ -1380,7 +1443,10 @@
       date: newItem.date || ""
     };
 
-    lessons.push(lesson);
+    lessons.unshift(lesson);
+    currentSortMode = "custom";
+    const sortSel = document.getElementById("sort-select");
+    if (sortSel) sortSel.value = "custom";
     saveLessons(true);
     filterLessons(lesson.source);
     return lesson;
@@ -1411,6 +1477,132 @@
     renderTable();
   }
 
+  let currentSortMode = "custom";
+  let draggedLessonId = null;
+
+  function handleSortChange(mode) {
+    currentSortMode = mode;
+    if (mode !== "custom") {
+      // Áp dụng thứ tự sắp xếp vào danh sách hiện tại và lưu lại để đồng bộ GitHub
+      const statusRank = { "Chưa học": 0, "Đang học": 1, "Hoàn thành": 2 };
+      lessons.sort((a, b) => {
+        if (mode === "title-asc") {
+          return (a.title || "").localeCompare(b.title || "", undefined, { numeric: true, sensitivity: "base" });
+        }
+        if (mode === "title-desc") {
+          return (b.title || "").localeCompare(a.title || "", undefined, { numeric: true, sensitivity: "base" });
+        }
+        if (mode === "status") {
+          return (statusRank[a.status || "Chưa học"] ?? 9) - (statusRank[b.status || "Chưa học"] ?? 9);
+        }
+        if (mode === "date-desc") {
+          const da = normalizeDateForInput(a.date || "");
+          const db = normalizeDateForInput(b.date || "");
+          if (!da && !db) return 0;
+          if (!da) return 1;
+          if (!db) return -1;
+          return db.localeCompare(da);
+        }
+        if (mode === "date-asc") {
+          const da = normalizeDateForInput(a.date || "");
+          const db = normalizeDateForInput(b.date || "");
+          if (!da && !db) return 0;
+          if (!da) return 1;
+          if (!db) return -1;
+          return da.localeCompare(db);
+        }
+        return 0;
+      });
+      saveLessons(true);
+      showToast("Đã sắp xếp lại thứ tự danh sách!");
+    }
+    renderTable();
+  }
+
+  function moveLessonOrder(id, direction) {
+    // Tìm các bài thuộc nguồn hiện tại để di chuyển đúng vị trí hiển thị
+    const sourceIndices = [];
+    lessons.forEach((item, idx) => {
+      if (item.source === currentSource) sourceIndices.push(idx);
+    });
+    const posInSource = sourceIndices.findIndex(idx => lessons[idx].id === id);
+    if (posInSource < 0) return;
+
+    const targetPos = posInSource + direction;
+    if (targetPos < 0 || targetPos >= sourceIndices.length) return;
+
+    const fromIdx = sourceIndices[posInSource];
+    const toIdx = sourceIndices[targetPos];
+    const [movedItem] = lessons.splice(fromIdx, 1);
+    lessons.splice(toIdx, 0, movedItem);
+
+    currentSortMode = "custom";
+    const sortSel = document.getElementById("sort-select");
+    if (sortSel) sortSel.value = "custom";
+
+    saveLessons(true);
+    renderTable();
+  }
+
+  function handleRowDragStart(e, id) {
+    draggedLessonId = id;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", id);
+    e.currentTarget.classList.add("dragging");
+  }
+
+  function handleRowDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    const row = e.currentTarget;
+    if (row.dataset.id === draggedLessonId) return;
+    const rect = row.getBoundingClientRect();
+    const isTop = (e.clientY - rect.top) < rect.height / 2;
+    row.classList.toggle("drag-over-top", isTop);
+    row.classList.toggle("drag-over-bottom", !isTop);
+  }
+
+  function handleRowDragLeave(e) {
+    e.currentTarget.classList.remove("drag-over-top", "drag-over-bottom");
+  }
+
+  function handleRowDrop(e, targetId) {
+    e.preventDefault();
+    const row = e.currentTarget;
+    const rect = row.getBoundingClientRect();
+    const insertBefore = (e.clientY - rect.top) < rect.height / 2;
+    row.classList.remove("drag-over-top", "drag-over-bottom");
+
+    if (!draggedLessonId || draggedLessonId === targetId) return;
+
+    const fromIdx = lessons.findIndex(x => x.id === draggedLessonId);
+    if (fromIdx < 0) return;
+    const [movedItem] = lessons.splice(fromIdx, 1);
+
+    let toIdx = lessons.findIndex(x => x.id === targetId);
+    if (toIdx < 0) {
+      lessons.unshift(movedItem);
+    } else {
+      if (!insertBefore) toIdx += 1;
+      lessons.splice(toIdx, 0, movedItem);
+    }
+
+    currentSortMode = "custom";
+    const sortSel = document.getElementById("sort-select");
+    if (sortSel) sortSel.value = "custom";
+
+    saveLessons(true);
+    renderTable();
+    showToast("Đã cập nhật thứ tự bài học!");
+  }
+
+  function handleRowDragEnd(e) {
+    draggedLessonId = null;
+    document.querySelectorAll(".draggable-row").forEach(r => {
+      r.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
+    });
+  }
+
   function renderTable() {
     const tbody = document.getElementById("lesson-tbody");
     const catFilter = document.getElementById("category-filter").value;
@@ -1428,15 +1620,28 @@
       return;
     }
 
-    tbody.innerHTML = filtered.map(item => {
+    const isUnfiltered = (catFilter === "all" && !query);
+
+    tbody.innerHTML = filtered.map((item, idx) => {
       const statusValue = item.status || "Chưa học";
       const statusClass = getStatusClass(statusValue);
       const rawTarget = normalizeLessonHtmlUrl(item.htmlUrl || "") || item.url || "#";
       const targetHtml = buildSafeHref(rawTarget);
       const inputDate = normalizeDateForInput(item.date || "");
+      const disableUp = idx === 0;
+      const disableDown = idx === filtered.length - 1;
+
       return `
-        <tr>
-          <td><a class="title-link" href="${targetHtml}" onclick="return handleOpenLesson(event, '${item.id}')">${item.title}</a></td>
+        <tr class="draggable-row" data-id="${item.id}" draggable="${isUnfiltered ? "true" : "false"}"
+            ondragstart="handleRowDragStart(event, '${item.id}')"
+            ondragover="handleRowDragOver(event)"
+            ondragleave="handleRowDragLeave(event)"
+            ondrop="handleRowDrop(event, '${item.id}')"
+            ondragend="handleRowDragEnd(event)">
+          <td>
+            ${isUnfiltered ? `<span class="drag-handle" title="Kéo thả để đổi thứ tự">⋮⋮</span>` : ""}
+            <a class="title-link" href="${targetHtml}" onclick="return handleOpenLesson(event, '${item.id}')">${item.title}</a>
+          </td>
           <td>${renderLevelBadge(item.level, item.source)}</td>
           <td>${item.url ? `<a class="lesson-link" href="${item.url}" target="_blank" rel="noopener">${item.url}</a>` : "—"}</td>
           <td>${renderStats(item.stats)}</td>
@@ -1451,14 +1656,20 @@
             <input type="date" class="date-input" value="${inputDate}" onchange="handleDateChange('${item.id}', this.value)" aria-label="Ngày học">
           </td>
           <td style="text-align: center; white-space: nowrap;">
+            <button type="button" class="btn-move" onclick="moveLessonOrder('${item.id}', -1)" ${disableUp ? "disabled" : ""} title="Đưa lên trên" aria-label="Đưa lên trên">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <button type="button" class="btn-move" onclick="moveLessonOrder('${item.id}', 1)" ${disableDown ? "disabled" : ""} title="Đưa xuống dưới" aria-label="Đưa xuống dưới">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
             <button type="button" class="btn-edit" onclick="openEditLessonModal('${item.id}')" title="Sửa tên file HTML / thông tin bài" aria-label="Sửa bài học">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
               </svg>
             </button>
             <button type="button" class="btn-delete" onclick="deleteLesson('${item.id}')" title="Xóa bài học này" aria-label="Xóa bài học này">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6"></polyline>
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                 <line x1="10" y1="11" x2="10" y2="17"></line>
@@ -1612,7 +1823,7 @@
       // Cập nhật nếu trùng tên file hoặc thêm mới nếu chưa có
       const existingIdx = lessons.findIndex(x => normalizeLessonHtmlUrl(x.htmlUrl || "") === file.name);
       if (existingIdx >= 0) {
-        lessons[existingIdx] = {
+        const updatedLesson = {
           ...lessons[existingIdx],
           source: isBbc ? "bbc" : "dailydictation",
           title: rawTitle,
@@ -1621,8 +1832,13 @@
           url: sourceUrl || lessons[existingIdx].url,
           stats: extractedStats
         };
+        lessons.splice(existingIdx, 1);
+        lessons.unshift(updatedLesson);
+        currentSortMode = "custom";
+        const sortSel = document.getElementById("sort-select");
+        if (sortSel) sortSel.value = "custom";
         saveLessons(true);
-        filterLessons(lessons[existingIdx].source);
+        filterLessons(updatedLesson.source);
       } else {
         addLesson({
           source: isBbc ? "bbc" : "dailydictation",
