@@ -1,21 +1,5 @@
 [
   {
-    "id": "dd_st19",
-    "source": "dailydictation",
-    "title": "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
-    "htmlUrl": "luy_n_t_v_ng_dictation_short_talk_19_chicago_annual_marathon_road_closure_notice.html",
-    "level": "TOEIC B1",
-    "url": "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
-    "stats": {
-      "words": 9,
-      "phrases": 8,
-      "grammar": 5,
-      "quiz": 6
-    },
-    "status": "Đang học",
-    "date": "2026-12-12"
-  },
-  {
     "id": "lesson_1797406509223_5v2x",
     "source": "bbc",
     "title": "The future of Vietnam’s coffee",
@@ -32,15 +16,17 @@
     "date": ""
   },
   {
-    "id": "lesson_1797406519088_k3zq",
+    "id": "lesson_1797407958928_dp14",
     "source": "dailydictation",
-    "title": "Conversation 28: Marketing Conference Attendance Update",
-    "htmlUrl": "luy_n_t_v_ng_dictation_conversation_28_marketing_conference_attendance_update (2).html",
+    "title": "Short Talk 23: Welcome to Your Internship",
+    "htmlUrl": "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html",
     "level": "TOEIC B1",
-    "url": "https://dailydictation.com/exercises/toeic/conversation-28.1082/listen-and-type",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
     "stats": {
-      "words": 9,
-      "phrases": 8
+      "words": 11,
+      "phrases": 8,
+      "grammar": 5,
+      "quiz": 6
     },
     "status": "Chưa học",
     "date": ""
