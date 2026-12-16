@@ -63,6 +63,14 @@
     flex: 1;
   }
 
+  .brand-home-link {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+
   .brand-logo {
     width: 46px;
     height: 46px;
@@ -728,6 +736,10 @@
       min-width: 0;
       align-items: center;
     }
+    .brand-home-link {
+      align-items: center;
+      gap: 10px;
+    }
     .sync-badge,
     .brand-subtitle,
     .header-actions {
@@ -858,18 +870,20 @@
   <!-- ===== HEADER ĐỒNG BỘ GITHUB ===== -->
   <header class="hub-header">
     <div class="hub-header-inner">
-      <div class="brand-area" onclick="closeLessonViewer()" style="cursor: pointer;" title="Quay về danh sách bài học">
-        <div class="brand-logo">DD</div>
-        <div class="brand-info">
-          <div class="brand-title-row">
-            <h1 class="brand-title">DailyDictation Hub</h1>
-            <span class="sync-badge unconfigured" id="sync-status-badge">
-              <span class="sync-dot"></span>
-              <span id="sync-status-text">Chưa cấu hình GitHub</span>
-            </span>
+      <div class="brand-area">
+        <a href="./" class="brand-home-link" onclick="return goHomeHub(event)" title="Về trang chủ DailyDictation Hub">
+          <div class="brand-logo">DD</div>
+          <div class="brand-info">
+            <div class="brand-title-row">
+              <h1 class="brand-title">DailyDictation Hub</h1>
+              <span class="sync-badge unconfigured" id="sync-status-badge">
+                <span class="sync-dot"></span>
+                <span id="sync-status-text">Chưa cấu hình GitHub</span>
+              </span>
+            </div>
+            <p class="brand-subtitle">Quản lý link học &amp; tự động đồng bộ đa thiết bị qua lessons.json</p>
           </div>
-          <p class="brand-subtitle">Quản lý link học &amp; tự động đồng bộ đa thiết bị qua lessons.json</p>
-        </div>
+        </a>
       </div>
 
       <button type="button" class="mobile-refresh-btn" onclick="autoSyncFromPublicJson(true)" title="Cập nhật danh sách mới nhất" aria-label="Cập nhật danh sách">
@@ -1169,6 +1183,7 @@
 <script>
   const STORAGE_KEY = "english_lessons_table_v3";
   const GH_CONFIG_KEY = "dd_hub_github_config_v1";
+  const PENDING_LOCAL_KEY = "dd_hub_pending_local_v1";
   let currentSource = "dailydictation";
   let hasUnsyncedChanges = false;
 
@@ -1197,11 +1212,83 @@
     }
   ];
 
+  function markLessonRecentlyEdited(lessonObj) {
+    try {
+      const raw = localStorage.getItem(PENDING_LOCAL_KEY);
+      const map = raw ? JSON.parse(raw) : {};
+      map[lessonObj.id] = {
+        lesson: lessonObj,
+        expiresAt: Date.now() + 10 * 60 * 1000
+      };
+      localStorage.setItem(PENDING_LOCAL_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function getActivePendingLessons() {
+    try {
+      const raw = localStorage.getItem(PENDING_LOCAL_KEY);
+      if (!raw) return {};
+      const map = JSON.parse(raw);
+      const now = Date.now();
+      const valid = {};
+      let changed = false;
+      Object.keys(map).forEach(id => {
+        if (map[id] && map[id].expiresAt > now && map[id].lesson) {
+          valid[id] = map[id].lesson;
+        } else {
+          changed = true;
+        }
+      });
+      if (changed) localStorage.setItem(PENDING_LOCAL_KEY, JSON.stringify(valid));
+      return valid;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function mergeRemoteWithProtectedLocal(remoteList) {
+    const localMap = new Map(lessons.map(item => [item.id, item]));
+    const pendingMap = getActivePendingLessons();
+    const seenIds = new Set();
+
+    const merged = remoteList.map(remoteItem => {
+      seenIds.add(remoteItem.id);
+      if (pendingMap[remoteItem.id]) {
+        return {
+          ...pendingMap[remoteItem.id],
+          htmlUrl: normalizeLessonHtmlUrl(pendingMap[remoteItem.id].htmlUrl || "")
+        };
+      }
+      const localItem = localMap.get(remoteItem.id);
+      return {
+        ...remoteItem,
+        htmlUrl: normalizeLessonHtmlUrl(remoteItem.htmlUrl || ""),
+        status: (localItem && localItem.status && localItem.status !== "Chưa học")
+          ? localItem.status
+          : (remoteItem.status || "Chưa học"),
+        date: (localItem && localItem.date) ? localItem.date : (remoteItem.date || "")
+      };
+    });
+
+    const pendingEntries = Object.values(pendingMap).reverse();
+    pendingEntries.forEach(pItem => {
+      if (!seenIds.has(pItem.id)) {
+        merged.unshift({
+          ...pItem,
+          htmlUrl: normalizeLessonHtmlUrl(pItem.htmlUrl || "")
+        });
+        seenIds.add(pItem.id);
+      }
+    });
+
+    return merged;
+  }
+
   function normalizeLessonHtmlUrl(rawPath) {
     if (!rawPath) return "";
     let p = rawPath.trim();
-    if (/^[a-zA-Z]:\\|^file:\/\/\//i.test(p)) {
-      p = p.replace(/^file:\/\/\//i, "").split(/[\\/]/).pop() || p;
+    if (/^[a-zA-Z]:\|^file:\/\/\//i.test(p)) {
+      p = p.replace(/^file:\/\/\//i, "").split(/[\/]/).pop() || p;
     }
     if (p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_3.html" ||
         p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed_2.html") {
@@ -1362,6 +1449,7 @@
     if (!item) return;
     item.status = selectEl.value;
     selectEl.className = `status-select ${getStatusClass(item.status)}`;
+    markLessonRecentlyEdited(item);
     saveLessons(true);
   }
 
@@ -1369,6 +1457,7 @@
     const item = lessons.find(x => x.id === id);
     if (!item) return;
     item.date = newDate;
+    markLessonRecentlyEdited(item);
     saveLessons(true);
   }
 
@@ -1395,6 +1484,7 @@
     };
 
     lessons.unshift(lesson);
+    markLessonRecentlyEdited(lesson);
     currentSortMode = "custom";
     const sortSel = document.getElementById("sort-select");
     if (sortSel) sortSel.value = "custom";
@@ -1410,6 +1500,24 @@
     lessons = lessons.filter(x => x.id !== id);
     saveLessons(true);
     renderTable();
+  }
+
+  function goHomeHub(e) {
+    if (e) e.preventDefault();
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const mainList = document.getElementById("hub-main-list");
+    if (viewerShell && viewerShell.classList.contains("open")) {
+      document.body.classList.remove("viewing-lesson");
+      viewerShell.classList.remove("open");
+      mainList.style.display = "";
+      document.getElementById("lesson-viewer-frame").src = "about:blank";
+      activeViewerLessonId = null;
+    }
+    document.getElementById("category-filter").value = "all";
+    document.getElementById("search-input").value = "";
+    renderTable();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return false;
   }
 
   function filterLessons(source) {
@@ -1662,7 +1770,110 @@
     showToast("Đã thêm bài học mới (Chưa học)");
   }
 
-  /* ===== NHẬP TRANG HTML TỰ ĐỘNG BÓC TÁCH THÔNG TIN ===== */
+  function enhanceLessonHtmlForMobileAndHome(htmlContent) {
+    const helperTag = `
+<!-- dd-hub-mobile-audio-patch -->
+<style>
+  .dd-hub-home-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .dd-hub-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .dd-hub-home-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+</style>
+<script>
+(function() {
+  if (window.__ddHubAudioPatched) return;
+  window.__ddHubAudioPatched = true;
+
+  document.addEventListener("DOMContentLoaded", function() {
+    if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
+      var bar = document.createElement("div");
+      bar.className = "dd-hub-home-bar";
+      bar.innerHTML = '<a class="dd-hub-home-link" href="../"><span class="dd-hub-home-badge">DD</span><span>← DailyDictation Hub</span></a>';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  });
+
+  var unlocked = false;
+  function unlockIOSAudio() {
+    if (unlocked) return;
+    unlocked = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        var ctx = new AC();
+        if (ctx.state === "suspended") ctx.resume();
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        var u = new SpeechSynthesisUtterance("");
+        u.volume = 0;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+  document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
+  document.addEventListener("click", unlockIOSAudio, { passive: true });
+
+  var origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    var mediaEl = this;
+    var p = origPlay.apply(this, arguments);
+    if (p && typeof p.catch === "function") {
+      return p.catch(function(err) {
+        var src = mediaEl.currentSrc || mediaEl.src || "";
+        var m = src.match(/\/([a-zA-Z_-]+)\.mp3/i);
+        if (m && "speechSynthesis" in window) {
+          var word = m[1].replace(/[_-]+/g, " ");
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(word);
+          utter.lang = "en-US";
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        }
+        throw err;
+      });
+    }
+    return p;
+  };
+})();
+<\/script>`;
+
+    if (htmlContent.includes("dd-hub-mobile-audio-patch")) return htmlContent;
+    if (/<\/body>/i.test(htmlContent)) {
+      return htmlContent.replace(/<\/body>/i, `${helperTag}\n</body>`);
+    }
+    return htmlContent + "\n" + helperTag;
+  }
+
   function extractLessonStatsFromHtml(content, doc) {
     let wordsCount = undefined;
     let phrasesCount = undefined;
@@ -1724,7 +1935,8 @@
     let uploadErrors = [];
 
     for (const file of files) {
-      const content = await file.text();
+      const rawContent = await file.text();
+      const content = enhanceLessonHtmlForMobileAndHome(rawContent);
       await saveHtmlToLocalCache(file.name, content);
 
       const doc = new DOMParser().parseFromString(content, "text/html");
@@ -1761,6 +1973,7 @@
         };
         lessons.splice(existingIdx, 1);
         lessons.unshift(updatedLesson);
+        markLessonRecentlyEdited(updatedLesson);
         currentSortMode = "custom";
         const sortSel = document.getElementById("sort-select");
         if (sortSel) sortSel.value = "custom";
@@ -1805,7 +2018,6 @@
     }
   }
 
-  /* ===== JSON MENU EXPORT / IMPORT ===== */
   function toggleJsonMenu(e) {
     e.stopPropagation();
     document.getElementById("json-menu").classList.toggle("open");
@@ -1831,6 +2043,7 @@
       const parsed = JSON.parse(await file.text());
       if (!Array.isArray(parsed)) throw new Error("Định dạng JSON không hợp lệ");
       lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || "") }));
+      lessons.forEach(markLessonRecentlyEdited);
       saveLessons(true);
       renderTable();
       showToast(`Đã nhập ${lessons.length} bài từ file JSON`);
@@ -1842,13 +2055,13 @@
 
   function resetDefaultLessons() {
     if (!confirm("Khôi phục lại dữ liệu mẫu ban đầu?")) return;
+    localStorage.removeItem(PENDING_LOCAL_KEY);
     lessons = [...defaultLessons];
     saveLessons(true);
     renderTable();
     showToast("Đã khôi phục dữ liệu mẫu");
   }
 
-  /* ===== ĐỒNG BỘ GITHUB API & TỰ ĐỘNG TẢI PUBLIC lessons.json ===== */
   function normalizeLessonsDir(dir) {
     if (!dir) return "";
     return dir.trim().replace(/^\/+|\/+$/g, "");
@@ -1881,7 +2094,6 @@
     showToast("Đã lưu cấu hình GitHub!");
   }
 
-  /* ===== BỘ NHỚ ĐỆM HTML CỤC BỘ (INDEXEDDB) ===== */
   const HTML_CACHE_DB = "dd_hub_html_cache_v1";
   const HTML_CACHE_STORE = "html_files";
 
@@ -1935,7 +2147,6 @@
     return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
   }
 
-  // Mở khóa AudioContext & Web Speech API trên iOS Safari ngay khi chạm mở bài
   function unlockMobileAudio() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1952,7 +2163,6 @@
   function openLessonInViewer(item, targetUrlOrHtml, isHtmlContent = false) {
     unlockMobileAudio();
 
-    // Trên iPhone/Android: điều hướng trực tiếp sang trang bài học để iOS Safari cấp quyền phát âm thanh (Web Speech API & Audio) đầy đủ
     if (isMobileDevice() && !isHtmlContent && targetUrlOrHtml && targetUrlOrHtml !== "#") {
       window.location.href = targetUrlOrHtml;
       return;
@@ -1994,18 +2204,7 @@
   }
 
   function closeLessonViewer() {
-    const mainList = document.getElementById("hub-main-list");
-    const viewerShell = document.getElementById("lesson-viewer-shell");
-    const iframe = document.getElementById("lesson-viewer-frame");
-
-    if (!viewerShell.classList.contains("open")) return;
-
-    document.body.classList.remove("viewing-lesson");
-    viewerShell.classList.remove("open");
-    mainList.style.display = "";
-    iframe.src = "about:blank";
-    activeViewerLessonId = null;
-    renderTable();
+    goHomeHub();
   }
 
   function handleViewerStatusChange(selectEl) {
@@ -2014,6 +2213,7 @@
     if (!item) return;
     item.status = selectEl.value;
     selectEl.className = `status-select ${getStatusClass(item.status)}`;
+    markLessonRecentlyEdited(item);
     saveLessons(true);
     showToast(`Đã cập nhật trạng thái: ${item.status}`);
   }
@@ -2127,7 +2327,7 @@
       const parsed = JSON.parse(decoded);
       if (!Array.isArray(parsed)) throw new Error("Nội dung lessons.json không phải mảng");
 
-      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || "") }));
+      lessons = mergeRemoteWithProtectedLocal(parsed);
       hasUnsyncedChanges = false;
       saveLessons(false);
       updateSyncBadge("synced", "Đã đồng bộ 2 chiều");
@@ -2195,19 +2395,7 @@
         const parsed = await res.json();
         if (!Array.isArray(parsed) || parsed.length === 0) continue;
 
-        const localMap = new Map(lessons.map(item => [item.id, item]));
-        lessons = parsed.map(remoteItem => {
-          const localItem = localMap.get(remoteItem.id);
-          return {
-            ...remoteItem,
-            htmlUrl: normalizeLessonHtmlUrl(remoteItem.htmlUrl || ""),
-            status: (localItem && localItem.status && localItem.status !== "Chưa học")
-              ? localItem.status
-              : (remoteItem.status || "Chưa học"),
-            date: (localItem && localItem.date) ? localItem.date : (remoteItem.date || "")
-          };
-        });
-
+        lessons = mergeRemoteWithProtectedLocal(parsed);
         saveLessons(false);
         renderTable();
         if (manualTrigger) {
@@ -2244,6 +2432,7 @@
     item.title = document.getElementById("edit-title").value.trim();
     item.htmlUrl = normalizeLessonHtmlUrl(document.getElementById("edit-htmlUrl").value);
     item.url = document.getElementById("edit-url").value.trim();
+    markLessonRecentlyEdited(item);
     saveLessons(true);
     closeModal("modal-edit-lesson");
     filterLessons(item.source);
