@@ -538,6 +538,39 @@
     text-decoration: underline;
   }
 
+
+  /* Badge trình độ (Level) hiện đại, sắc nét */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .level-toeic {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.08);
+  }
+  .level-bbc {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    box-shadow: 0 1px 2px rgba(13, 148, 136, 0.08);
+  }
+  .level-default {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
   /* Nhãn thống kê cột Số từ, cụm từ */
   .stats-pills {
     display: flex;
@@ -665,6 +698,124 @@
     cursor: pointer;
   }
 
+
+  /* ===== KHUNG XEM BÀI HỌC TRỰC TIẾP TRONG CÙNG TRANG ===== */
+  .hub-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .lesson-viewer-shell {
+    display: none;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 24px 28px;
+  }
+
+  .lesson-viewer-shell.open {
+    display: flex;
+  }
+
+  .viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 14px;
+  }
+
+  .viewer-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .btn-back-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .btn-back-list:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4f46e5;
+  }
+
+  .viewer-lesson-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .viewer-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .viewer-open-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .viewer-open-tab-link:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .lesson-iframe {
+    width: 100%;
+    height: calc(100vh - 165px);
+    min-height: 620px;
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 12px 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+
+  @media (max-width: 640px) {
+    .lesson-viewer-shell {
+      padding: 10px 10px 20px;
+    }
+    .lesson-iframe {
+      height: calc(100vh - 140px);
+      min-height: 520px;
+    }
+  }
+
   /* Toast thông báo */
   .toast {
     position: fixed;
@@ -694,7 +845,7 @@
   <!-- ===== HEADER ĐỒNG BỘ GITHUB ===== -->
   <header class="hub-header">
     <div class="hub-header-inner">
-      <div class="brand-area">
+      <div class="brand-area" onclick="closeLessonViewer()" style="cursor: pointer;" title="Quay về danh sách bài học">
         <div class="brand-logo">DD</div>
         <div class="brand-info">
           <div class="brand-title-row">
@@ -756,7 +907,7 @@
   </header>
 
   <!-- ===== NỘI DUNG CHÍNH ===== -->
-  <main class="main-container">
+  <main class="main-container" id="hub-main-list">
     <!-- Hàng thống kê tổng hợp + bộ lọc chuyên mục & tìm kiếm -->
     <div class="sub-toolbar">
       <div class="summary-pills">
@@ -796,12 +947,12 @@
       <table>
         <thead>
           <tr>
-            <th>Tên bài</th>
-            <th>Trình độ</th>
-            <th>Link Dailydictation/BBC</th>
-            <th>Số từ, cụm từ</th>
-            <th>Trạng thái</th>
-            <th>Ngày học</th>
+            <th>Lesson</th>
+            <th>Level</th>
+            <th>Source Link</th>
+            <th>Content Breakdown</th>
+            <th>Status</th>
+            <th>Study Date</th>
             <th style="text-align: center; width: 64px;"></th>
           </tr>
         </thead>
@@ -809,6 +960,31 @@
       </table>
     </div>
   </main>
+
+  <!-- ===== KHUNG HIỂN THỊ BÀI HỌC TRỰC TIẾP TRONG CÙNG TRANG ===== -->
+  <section class="lesson-viewer-shell" id="lesson-viewer-shell" aria-label="Nội dung bài học">
+    <div class="viewer-bar">
+      <div class="viewer-bar-left">
+        <button type="button" class="btn-back-list" onclick="closeLessonViewer()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Quay lại danh sách</span>
+        </button>
+        <span class="viewer-lesson-title" id="viewer-lesson-title">Đang mở bài học...</span>
+      </div>
+      <div class="viewer-bar-right">
+        <select id="viewer-status-select" class="status-select status-not-started" onchange="handleViewerStatusChange(this)" aria-label="Cập nhật trạng thái bài đang học">
+          <option value="Chưa học">Chưa học</option>
+          <option value="Đang học">Đang học</option>
+          <option value="Hoàn thành">Hoàn thành</option>
+        </select>
+        <a id="viewer-external-link" class="viewer-open-tab-link" href="#" target="_blank" rel="noopener" title="Mở bài này ở tab riêng nếu cần">
+          <span>Mở tab riêng ↗</span>
+        </a>
+      </div>
+    </div>
+    <iframe id="lesson-viewer-frame" class="lesson-iframe" title="Nội dung bài học"></iframe>
+  </section>
+
 
   <!-- ===== MODAL 1: THÊM LINK HỌC ===== -->
   <div class="modal-backdrop" id="modal-add-link" onclick="closeModalOnBackdrop(event, 'modal-add-link')">
@@ -1149,6 +1325,14 @@
     return dateStr;
   }
 
+  function renderLevelBadge(level, source) {
+    if (!level) return "—";
+    const upper = level.trim().toUpperCase();
+    const isToeic = upper.includes("TOEIC") || source === "dailydictation";
+    const cls = isToeic ? "level-toeic" : (source === "bbc" ? "level-bbc" : "level-default");
+    return `<span class="level-badge ${cls}">${level}</span>`;
+  }
+
   function renderStats(stats) {
     if (!stats) return "—";
     const parts = [];
@@ -1216,6 +1400,14 @@
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.source === source);
     });
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const mainList = document.getElementById("hub-main-list");
+    if (viewerShell && viewerShell.classList.contains("open")) {
+      viewerShell.classList.remove("open");
+      mainList.style.display = "";
+      document.getElementById("lesson-viewer-frame").src = "about:blank";
+      activeViewerLessonId = null;
+    }
     renderTable();
   }
 
@@ -1244,8 +1436,8 @@
       const inputDate = normalizeDateForInput(item.date || "");
       return `
         <tr>
-          <td><a class="title-link" href="${targetHtml}" target="_blank" rel="noopener" onclick="return handleOpenLesson(event, '${item.id}')">${item.title}</a></td>
-          <td>${item.level || "—"}</td>
+          <td><a class="title-link" href="${targetHtml}" onclick="return handleOpenLesson(event, '${item.id}')">${item.title}</a></td>
+          <td>${renderLevelBadge(item.level, item.source)}</td>
           <td>${item.url ? `<a class="lesson-link" href="${item.url}" target="_blank" rel="noopener">${item.url}</a>` : "—"}</td>
           <td>${renderStats(item.stats)}</td>
           <td>
@@ -1587,10 +1779,66 @@
     }
   }
 
-  function openHtmlContentInNewTab(htmlContent) {
-    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-    const blobUrl = URL.createObjectURL(blob);
-    window.open(blobUrl, "_blank", "noopener");
+  let activeViewerLessonId = null;
+  let activeViewerBlobUrl = null;
+
+  function openLessonInViewer(item, targetUrlOrHtml, isHtmlContent = false) {
+    const mainList = document.getElementById("hub-main-list");
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const iframe = document.getElementById("lesson-viewer-frame");
+    const titleEl = document.getElementById("viewer-lesson-title");
+    const statusSel = document.getElementById("viewer-status-select");
+    const extLink = document.getElementById("viewer-external-link");
+
+    if (activeViewerBlobUrl) {
+      URL.revokeObjectURL(activeViewerBlobUrl);
+      activeViewerBlobUrl = null;
+    }
+
+    activeViewerLessonId = item.id;
+    titleEl.textContent = item.title || "Bài học";
+
+    const st = item.status || "Chưa học";
+    statusSel.value = st;
+    statusSel.className = `status-select ${getStatusClass(st)}`;
+
+    if (isHtmlContent) {
+      const blob = new Blob([targetUrlOrHtml], { type: "text/html;charset=utf-8" });
+      activeViewerBlobUrl = URL.createObjectURL(blob);
+      iframe.src = activeViewerBlobUrl;
+      extLink.href = activeViewerBlobUrl;
+    } else {
+      iframe.src = targetUrlOrHtml;
+      extLink.href = targetUrlOrHtml;
+    }
+
+    mainList.style.display = "none";
+    viewerShell.classList.add("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeLessonViewer() {
+    const mainList = document.getElementById("hub-main-list");
+    const viewerShell = document.getElementById("lesson-viewer-shell");
+    const iframe = document.getElementById("lesson-viewer-frame");
+
+    if (!viewerShell.classList.contains("open")) return;
+
+    viewerShell.classList.remove("open");
+    mainList.style.display = "";
+    iframe.src = "about:blank";
+    activeViewerLessonId = null;
+    renderTable();
+  }
+
+  function handleViewerStatusChange(selectEl) {
+    if (!activeViewerLessonId) return;
+    const item = lessons.find(x => x.id === activeViewerLessonId);
+    if (!item) return;
+    item.status = selectEl.value;
+    selectEl.className = `status-select ${getStatusClass(item.status)}`;
+    saveLessons(true);
+    showToast(`Đã cập nhật trạng thái: ${item.status}`);
   }
 
   function resolveRepoFilePath(cfg, fileName) {
@@ -1780,31 +2028,42 @@
   }
 
   async function handleOpenLesson(e, id) {
+    // Cho phép Ctrl+Click hoặc chuột giữa mở tab mới nếu người dùng chủ động muốn
+    if (e && (e.ctrlKey || e.metaKey || e.button === 1)) {
+      return true;
+    }
+
     const item = lessons.find(x => x.id === id);
     if (!item) return true;
     const rawTarget = normalizeLessonHtmlUrl(item.htmlUrl || "");
     if (!rawTarget) {
-      if (item.url) return true;
+      if (item.url) {
+        e.preventDefault();
+        openLessonInViewer(item, item.url, false);
+        return false;
+      }
       e.preventDefault();
       openEditLessonModal(id);
       showToast("Bài này chưa có đường dẫn file HTML!");
       return false;
     }
 
-    // Nếu là link web ngoài đầy đủ (http/https) thì mở bình thường
+    e.preventDefault();
+
+    // Nếu là link web ngoài đầy đủ (http/https) thì nạp thẳng vào khung trong trang
     if (/^https?:/i.test(rawTarget)) {
-      return true;
+      openLessonInViewer(item, rawTarget, false);
+      return false;
     }
 
     const safeHref = buildSafeHref(rawTarget);
 
     // Trường hợp chạy trên HTTP/HTTPS (GitHub Pages / Live Server)
     if (/^https?:$/i.test(window.location.protocol)) {
-      e.preventDefault();
       try {
         const res = await fetch(safeHref, { method: "HEAD", cache: "no-store" });
         if (res.ok) {
-          window.open(safeHref, "_blank", "noopener");
+          openLessonInViewer(item, safeHref, false);
           return false;
         }
       } catch (_) {}
@@ -1823,17 +2082,17 @@
             item.htmlUrl = cand;
             saveLessons(true);
             renderTable();
-            window.open(candHref, "_blank", "noopener");
+            openLessonInViewer(item, candHref, false);
             showToast("Đã tự động cập nhật đúng tên file HTML!");
             return false;
           }
         } catch (_) {}
       }
 
-      // Nếu GitHub Pages chưa kịp build hoặc file mới nhập từ máy: mở từ bộ nhớ đệm IndexedDB!
+      // Nếu GitHub Pages chưa kịp build hoặc file mới nhập từ máy: mở từ bộ nhớ đệm IndexedDB ngay trong khung!
       const cached = await getHtmlFromLocalCache(rawTarget);
       if (cached) {
-        openHtmlContentInNewTab(cached);
+        openLessonInViewer(item, cached, true);
         showToast("Đang mở bản đã nhập từ bộ nhớ đệm trình duyệt!");
         return false;
       }
@@ -1846,12 +2105,12 @@
     // Trường hợp mở file trực tiếp từ ổ cứng (file://)
     const cachedLocal = await getHtmlFromLocalCache(rawTarget);
     if (cachedLocal) {
-      e.preventDefault();
-      openHtmlContentInNewTab(cachedLocal);
+      openLessonInViewer(item, cachedLocal, true);
       return false;
     }
 
-    return true;
+    openLessonInViewer(item, safeHref, false);
+    return false;
   }
 
   // Khởi tạo
