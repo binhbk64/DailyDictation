@@ -35,11 +35,14 @@
     background: var(--bg-page);
   }
 
-  /* ===== TOP HEADER BAR (GIỐNG MẪU) ===== */
+  /* ===== TOP HEADER BAR ===== */
   .hub-header {
     background: #ffffff;
     border-bottom: 1px solid var(--border-color);
     padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
   }
 
   .hub-header-inner {
@@ -177,49 +180,22 @@
     cursor: not-allowed;
   }
 
-  .btn-primary-indigo {
-    background: var(--dd-color);
-    color: #ffffff;
-  }
-  .btn-primary-indigo:hover:not(:disabled) {
-    background: var(--dd-hover);
-  }
+  .btn-primary-indigo { background: var(--dd-color); color: #ffffff; }
+  .btn-primary-indigo:hover:not(:disabled) { background: var(--dd-hover); }
 
-  .btn-soft-indigo {
-    background: #f5f3ff;
-    color: #4f46e5;
-    border-color: #ddd6fe;
-  }
-  .btn-soft-indigo:hover:not(:disabled) {
-    background: #ede9fe;
-  }
+  .btn-soft-indigo { background: #f5f3ff; color: #4f46e5; border-color: #ddd6fe; }
+  .btn-soft-indigo:hover:not(:disabled) { background: #ede9fe; }
 
-  .btn-soft-cyan {
-    background: #f0f9ff;
-    color: #0369a1;
-    border-color: #bae6fd;
-  }
-  .btn-soft-cyan:hover:not(:disabled) {
-    background: #e0f2fe;
-  }
+  .btn-soft-cyan { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+  .btn-soft-cyan:hover:not(:disabled) { background: #e0f2fe; }
 
-  .btn-primary-green {
-    background: var(--green-btn);
-    color: #ffffff;
-  }
-  .btn-primary-green:hover:not(:disabled) {
-    background: var(--green-hover);
-  }
+  .btn-primary-green { background: var(--green-btn); color: #ffffff; }
+  .btn-primary-green:hover:not(:disabled) { background: var(--green-hover); }
 
-  .btn-dark-slate {
-    background: var(--dark-btn);
-    color: #ffffff;
-  }
-  .btn-dark-slate:hover:not(:disabled) {
-    background: var(--dark-hover);
-  }
+  .btn-dark-slate { background: var(--dark-btn); color: #ffffff; }
+  .btn-dark-slate:hover:not(:disabled) { background: var(--dark-hover); }
 
-  /* Dropdown JSON ▾ */
+  /* Dropdown JSON */
   .json-dropdown {
     position: relative;
     display: inline-block;
@@ -239,9 +215,7 @@
     cursor: pointer;
     font-family: inherit;
   }
-  .btn-json:hover {
-    background: #e2e8f0;
-  }
+  .btn-json:hover { background: #e2e8f0; }
 
   .json-menu {
     position: absolute;
@@ -256,9 +230,7 @@
     z-index: 50;
     display: none;
   }
-  .json-menu.open {
-    display: block;
-  }
+  .json-menu.open { display: block; }
   .json-menu button {
     width: 100%;
     text-align: left;
@@ -274,9 +246,7 @@
     gap: 8px;
     font-family: inherit;
   }
-  .json-menu button:hover {
-    background: #f1f5f9;
-  }
+  .json-menu button:hover { background: #f1f5f9; }
 
   /* ===== MAIN CONTAINER ===== */
   .main-container {
@@ -285,7 +255,6 @@
     padding: 18px 24px 32px;
   }
 
-  /* Hàng thống kê & tìm kiếm */
   .sub-toolbar {
     display: flex;
     align-items: center;
@@ -340,9 +309,7 @@
     border-color: #4f46e5;
     box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
   }
-  .search-input {
-    min-width: 220px;
-  }
+  .search-input { min-width: 220px; }
 
   /* Thanh chuyển tab 2 nguồn */
   .source-tabs {
@@ -434,7 +401,6 @@
     white-space: nowrap;
   }
 
-  /* Phân bổ độ rộng 7 cột vừa khít 1 màn hình desktop mà không tràn ngang */
   th:nth-child(1), td:nth-child(1) { width: 23%; white-space: normal; word-break: break-word; line-height: 1.38; }
   th:nth-child(2), td:nth-child(2) { width: 8.5%; white-space: nowrap; }
   th:nth-child(3), td:nth-child(3) { width: 18.5%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -443,7 +409,6 @@
   th:nth-child(6), td:nth-child(6) { width: 11%; white-space: nowrap; }
   th:nth-child(7), td:nth-child(7) { width: 10%; min-width: 112px; text-align: center; padding-left: 4px; padding-right: 4px; }
 
-  /* Nút di chuyển lên/xuống & kéo thả hàng */
   .btn-move {
     display: inline-flex;
     align-items: center;
@@ -463,24 +428,12 @@
     border-color: #cbd5e1;
     color: #0f172a;
   }
-  .btn-move:disabled {
-    opacity: 0.28;
-    cursor: not-allowed;
-  }
+  .btn-move:disabled { opacity: 0.28; cursor: not-allowed; }
 
-  tr.draggable-row {
-    transition: background-color 0.12s ease, opacity 0.12s ease;
-  }
-  tr.draggable-row.dragging {
-    opacity: 0.45;
-    background: #eef2ff;
-  }
-  tr.draggable-row.drag-over-top {
-    box-shadow: inset 0 2px 0 0 #4f46e5;
-  }
-  tr.draggable-row.drag-over-bottom {
-    box-shadow: inset 0 -2px 0 0 #4f46e5;
-  }
+  tr.draggable-row { transition: background-color 0.12s ease, opacity 0.12s ease; }
+  tr.draggable-row.dragging { opacity: 0.45; background: #eef2ff; }
+  tr.draggable-row.drag-over-top { box-shadow: inset 0 2px 0 0 #4f46e5; }
+  tr.draggable-row.drag-over-bottom { box-shadow: inset 0 -2px 0 0 #4f46e5; }
 
   .drag-handle {
     display: inline-flex;
@@ -491,22 +444,12 @@
     vertical-align: middle;
     user-select: none;
   }
-  .drag-handle:hover {
-    color: #64748b;
-  }
-  .drag-handle:active {
-    cursor: grabbing;
-  }
+  .drag-handle:hover { color: #64748b; }
+  .drag-handle:active { cursor: grabbing; }
 
-  tr:last-child td {
-    border-bottom: none;
-  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f8fafc; }
 
-  tbody tr:hover {
-    background: #f8fafc;
-  }
-
-  /* Dropdown chọn 3 trạng thái */
   .status-select {
     appearance: none;
     -webkit-appearance: none;
@@ -528,7 +471,6 @@
   .status-doing { background-color: #fef3c7; color: #b45309; border-color: #fcd34d; }
   .status-done { background-color: #dcfce7; color: #15803d; border-color: #86efac; }
 
-  /* Ô chọn ngày tháng năm */
   .date-input {
     padding: 4px 6px;
     max-width: 100%;
@@ -544,7 +486,6 @@
   .date-input:hover { border-color: #94a3b8; }
   .date-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15); }
 
-  /* Nút sửa & xóa gọn */
   .btn-edit, .btn-delete {
     display: inline-flex;
     align-items: center;
@@ -559,26 +500,11 @@
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .btn-edit:hover {
-    background: #eef2ff;
-    border-color: #c7d2fe;
-    color: #4f46e5;
-  }
-  .btn-delete:hover {
-    background: #fff1f2;
-    border-color: #fecdd3;
-    color: #e11d48;
-  }
+  .btn-edit:hover { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
+  .btn-delete:hover { background: #fff1f2; border-color: #fecdd3; color: #e11d48; }
 
-  a.title-link {
-    color: #0f172a;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  a.title-link:hover {
-    color: #4f46e5;
-    text-decoration: underline;
-  }
+  a.title-link { color: #0f172a; font-weight: 700; text-decoration: none; }
+  a.title-link:hover { color: #4f46e5; text-decoration: underline; }
 
   a.lesson-link {
     color: #2563eb;
@@ -589,12 +515,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  a.lesson-link:hover {
-    text-decoration: underline;
-  }
+  a.lesson-link:hover { text-decoration: underline; }
 
-
-  /* Badge trình độ (Level) hiện đại, sắc nét */
   .level-badge {
     display: inline-flex;
     align-items: center;
@@ -620,19 +542,9 @@
     border: 1px solid #99f6e4;
     box-shadow: 0 1px 2px rgba(13, 148, 136, 0.08);
   }
-  .level-default {
-    background: #f1f5f9;
-    color: #334155;
-    border: 1px solid #cbd5e1;
-  }
+  .level-default { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
-  /* Nhãn thống kê cột Số từ, cụm từ */
-  .stats-pills {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
+  .stats-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .stat-chip {
     display: inline-block;
     padding: 2px 6px;
@@ -646,12 +558,7 @@
   .chip-grammar { background: #dcfce7; color: #15803d; }
   .chip-quiz { background: #fef3c7; color: #b45309; }
 
-  .empty-row {
-    text-align: center;
-    color: #64748b;
-    padding: 28px 14px;
-    font-style: italic;
-  }
+  .empty-row { text-align: center; color: #64748b; padding: 28px 14px; font-style: italic; }
 
   /* ===== MODAL DIALOGS ===== */
   .modal-backdrop {
@@ -664,9 +571,7 @@
     padding: 16px;
     z-index: 100;
   }
-  .modal-backdrop.open {
-    display: flex;
-  }
+  .modal-backdrop.open { display: flex; }
   .modal-card {
     background: #ffffff;
     border-radius: 14px;
@@ -682,35 +587,11 @@
     align-items: center;
     justify-content: space-between;
   }
-  .modal-header h3 {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .modal-close {
-    border: none;
-    background: transparent;
-    font-size: 20px;
-    color: #64748b;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .modal-body {
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .form-group label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #334155;
-  }
+  .modal-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .modal-close { border: none; background: transparent; font-size: 20px; color: #64748b; cursor: pointer; line-height: 1; }
+  .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12.5px; font-weight: 600; color: #334155; }
   .form-group input, .form-group select {
     padding: 8px 11px;
     border: 1px solid #cbd5e1;
@@ -723,16 +604,8 @@
     border-color: #4f46e5;
     box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
   }
-  .form-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .form-row-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .modal-footer {
     padding: 12px 20px;
     background: #f8fafc;
@@ -753,14 +626,7 @@
     cursor: pointer;
   }
 
-
   /* ===== KHUNG XEM BÀI HỌC TRỰC TIẾP TRONG CÙNG TRANG ===== */
-  .hub-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-
   .lesson-viewer-shell {
     display: none;
     flex-direction: column;
@@ -768,10 +634,7 @@
     margin: 0 auto;
     padding: 14px 24px 28px;
   }
-
-  .lesson-viewer-shell.open {
-    display: flex;
-  }
+  .lesson-viewer-shell.open { display: flex; }
 
   .viewer-bar {
     display: flex;
@@ -810,11 +673,7 @@
     font-family: inherit;
     transition: all 0.15s ease;
   }
-  .btn-back-list:hover {
-    background: #eef2ff;
-    border-color: #c7d2fe;
-    color: #4f46e5;
-  }
+  .btn-back-list:hover { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
 
   .viewer-lesson-title {
     font-size: 14.5px;
@@ -825,12 +684,7 @@
     white-space: nowrap;
   }
 
-  .viewer-bar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .viewer-bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .viewer-open-tab-link {
     display: inline-flex;
@@ -846,10 +700,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .viewer-open-tab-link:hover {
-    background: #f1f5f9;
-    color: #0f172a;
-  }
+  .viewer-open-tab-link:hover { background: #f1f5f9; color: #0f172a; }
 
   .lesson-iframe {
     width: 100%;
@@ -861,8 +712,12 @@
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   }
 
+  /* Nút làm mới danh sách gọn trên mobile */
+  .mobile-refresh-btn {
+    display: none;
+  }
+
   @media (max-width: 768px) {
-    /* Tối giản toàn bộ giao diện điện thoại: cả màn hình chính lẫn khi vào bài học */
     .hub-header {
       padding: 10px 14px;
       background: #ffffff;
@@ -872,12 +727,12 @@
       min-height: 28px;
       align-items: center;
       gap: 8px;
+      flex-wrap: nowrap;
     }
     .brand-area {
       min-width: 0;
       align-items: center;
     }
-    /* Ẩn toàn bộ cụm nút upload/GitHub/JSON, badge đồng bộ, mô tả phụ trên điện thoại */
     .sync-badge,
     .brand-subtitle,
     .header-actions {
@@ -889,6 +744,19 @@
       font-size: 13px;
       border-radius: 8px;
     }
+    body:not(.viewing-lesson) .mobile-refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
     .brand-title {
       font-size: 17px;
       font-weight: 800;
@@ -899,29 +767,18 @@
       gap: 6px;
     }
 
-    /* Khi vào bài học trên điện thoại: chỉ giữ chữ ← DailyDictation Hub ở trên cùng */
-    body.viewing-lesson .hub-header {
-      padding: 8px 14px;
-    }
-    body.viewing-lesson .brand-logo {
-      display: none !important;
-    }
-    body.viewing-lesson .brand-title {
-      font-size: 16px;
-    }
+    body.viewing-lesson .hub-header { padding: 8px 14px; }
+    body.viewing-lesson .brand-logo,
+    body.viewing-lesson .mobile-refresh-btn { display: none !important; }
+    body.viewing-lesson .brand-title { font-size: 16px; }
     body.viewing-lesson .brand-title::before {
       content: "←";
       font-size: 15px;
       color: #4f46e5;
       font-weight: 700;
     }
-    body.viewing-lesson .viewer-bar {
-      display: none !important;
-    }
-    body.viewing-lesson .lesson-viewer-shell {
-      padding: 0;
-      max-width: 100%;
-    }
+    body.viewing-lesson .viewer-bar { display: none !important; }
+    body.viewing-lesson .lesson-viewer-shell { padding: 0; max-width: 100%; }
     body.viewing-lesson .lesson-iframe {
       height: calc(100dvh - 38px);
       min-height: calc(100vh - 38px);
@@ -930,61 +787,18 @@
       box-shadow: none;
     }
 
-    /* Tối ưu lại phần danh sách & bảng trên điện thoại để không bị chèn chữ */
-    .main-container {
-      padding: 12px 12px 24px;
-    }
-    .sub-toolbar {
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .summary-pills {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .summary-pill {
-      flex: 1;
-      justify-content: center;
-      padding: 6px 8px;
-      font-size: 12px;
-    }
-    .filter-controls {
-      width: 100%;
-      gap: 8px;
-    }
-    .filter-select,
-    .search-input {
-      width: 100%;
-      min-width: 0;
-      font-size: 13px;
-    }
-    .source-tabs {
-      width: 100%;
-      display: flex;
-    }
-    .tab-btn {
-      flex: 1;
-      justify-content: center;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
+    .main-container { padding: 12px 12px 24px; }
+    .sub-toolbar { gap: 8px; margin-bottom: 12px; }
+    .summary-pills { width: 100%; justify-content: space-between; gap: 6px; }
+    .summary-pill { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12px; }
+    .filter-controls { width: 100%; gap: 8px; }
+    .filter-select, .search-input { width: 100%; min-width: 0; font-size: 13px; }
+    .source-tabs { width: 100%; display: flex; }
+    .tab-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 13px; }
 
-    /* Chuyển bảng 7 cột trên điện thoại thành dạng thẻ gọn gàng, dễ bấm học */
-    .table-wrap {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      overflow: visible;
-    }
-    table, thead, tbody, th, td, tr {
-      display: block;
-      width: 100% !important;
-      min-width: 0 !important;
-    }
-    thead {
-      display: none;
-    }
+    .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+    table, thead, tbody, th, td, tr { display: block; width: 100% !important; min-width: 0 !important; }
+    thead { display: none; }
     tbody tr.draggable-row {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -1000,34 +814,16 @@
       overflow: visible !important;
       text-overflow: clip !important;
     }
-    /* Ẩn cột link gốc dài & tay nắm kéo trên mobile cho thoáng */
-    tbody tr.draggable-row td:nth-child(3),
-    .drag-handle {
-      display: none !important;
-    }
-    /* Dòng 1: Tên bài học nổi bật, dễ chạm */
-    tbody tr.draggable-row td:nth-child(1) {
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-    /* Dòng 2: Badge trình độ + Trạng thái xếp ngang */
-    tbody tr.draggable-row td:nth-child(2),
-    tbody tr.draggable-row td:nth-child(5) {
+    tbody tr.draggable-row td:nth-child(3), .drag-handle { display: none !important; }
+    tbody tr.draggable-row td:nth-child(1) { font-size: 15px; margin-bottom: 4px; }
+    tbody tr.draggable-row td:nth-child(2), tbody tr.draggable-row td:nth-child(5) {
       display: inline-block;
       width: auto !important;
       margin-right: 8px;
       vertical-align: middle;
     }
-    /* Dòng 3: Các thẻ số từ/cụm/ngữ pháp/quiz */
-    tbody tr.draggable-row td:nth-child(4) {
-      margin-top: 6px;
-    }
-    /* Dòng cuối: Ngày học & nút thao tác gọn gàng */
-    tbody tr.draggable-row td:nth-child(6) {
-      display: inline-block;
-      width: auto !important;
-      margin-top: 8px;
-    }
+    tbody tr.draggable-row td:nth-child(4) { margin-top: 6px; }
+    tbody tr.draggable-row td:nth-child(6) { display: inline-block; width: auto !important; margin-top: 8px; }
     tbody tr.draggable-row td:nth-child(7) {
       display: inline-flex;
       width: auto !important;
@@ -1035,20 +831,13 @@
       margin-top: 8px;
       text-align: right;
     }
-    tbody tr.draggable-row::after {
-      content: "";
-      display: table;
-      clear: both;
-    }
+    tbody tr.draggable-row::after { content: ""; display: table; clear: both; }
   }
 
   @media (max-width: 640px) {
-    .lesson-viewer-shell:not(.open) {
-      padding: 10px 10px 20px;
-    }
+    .lesson-viewer-shell:not(.open) { padding: 10px 10px 20px; }
   }
 
-  /* Toast thông báo */
   .toast {
     position: fixed;
     bottom: 20px;
@@ -1066,10 +855,7 @@
     transition: all 0.2s ease;
     z-index: 200;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
@@ -1090,6 +876,10 @@
           <p class="brand-subtitle">Quản lý link học &amp; tự động đồng bộ đa thiết bị qua lessons.json</p>
         </div>
       </div>
+
+      <button type="button" class="mobile-refresh-btn" onclick="autoSyncFromPublicJson(true)" title="Cập nhật danh sách mới nhất" aria-label="Cập nhật danh sách">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+      </button>
 
       <div class="header-actions">
         <div class="action-row">
@@ -1140,7 +930,6 @@
 
   <!-- ===== NỘI DUNG CHÍNH ===== -->
   <main class="main-container" id="hub-main-list">
-    <!-- Hàng thống kê tổng hợp + bộ lọc chuyên mục & tìm kiếm -->
     <div class="sub-toolbar">
       <div class="summary-pills">
         <div class="summary-pill">Tổng bài: <span class="val-purple" id="stat-total-lessons">0</span></div>
@@ -1167,7 +956,6 @@
       </div>
     </div>
 
-    <!-- Thanh tab tách riêng 2 nguồn -->
     <div class="source-tabs" role="tablist">
       <button class="tab-btn active" data-source="dailydictation" onclick="filterLessons('dailydictation')">
         <span class="dot"></span>
@@ -1182,7 +970,6 @@
       </button>
     </div>
 
-    <!-- Bảng danh sách bài học -->
     <div class="table-wrap">
       <table>
         <thead>
@@ -1225,7 +1012,6 @@
     <iframe id="lesson-viewer-frame" class="lesson-iframe" title="Nội dung bài học"></iframe>
   </section>
 
-
   <!-- ===== MODAL 1: THÊM LINK HỌC ===== -->
   <div class="modal-backdrop" id="modal-add-link" onclick="closeModalOnBackdrop(event, 'modal-add-link')">
     <div class="modal-card">
@@ -1254,7 +1040,7 @@
           </div>
           <div class="form-group">
             <label>File HTML chi tiết (tên file trên GitHub Pages)</label>
-            <input type="text" id="add-htmlUrl" placeholder="VD: short_talk_22.html">
+            <input type="text" id="add-htmlUrl" placeholder="VD: DailyDictation_BBC/short_talk_22.html">
           </div>
           <div class="form-group">
             <label>Link gốc DailyDictation / BBC</label>
@@ -1316,7 +1102,7 @@
             </div>
             <div class="form-group">
               <label>Thư mục chứa bài học HTML</label>
-              <input type="text" id="gh-lessons-dir" value="DailyDictation_BBC" placeholder="VD: DailyDictation_BBC (để trống nếu ở gốc)">
+              <input type="text" id="gh-lessons-dir" value="DailyDictation_BBC" placeholder="VD: DailyDictation_BBC">
             </div>
           </div>
           <div class="form-group">
@@ -1339,7 +1125,6 @@
     </div>
   </div>
 
-  
   <!-- ===== MODAL 3: SỬA THÔNG TIN / ĐƯỜNG DẪN FILE HTML ===== -->
   <div class="modal-backdrop" id="modal-edit-lesson" onclick="closeModalOnBackdrop(event, 'modal-edit-lesson')">
     <div class="modal-card">
@@ -1368,8 +1153,8 @@
             <input type="text" id="edit-title" required>
           </div>
           <div class="form-group">
-            <label>Tên file HTML (cùng thư mục với Index trên GitHub / máy tính)</label>
-            <input type="text" id="edit-htmlUrl" placeholder="VD: short_talk_23.html">
+            <label>Tên file HTML (trên GitHub / máy tính)</label>
+            <input type="text" id="edit-htmlUrl" placeholder="VD: DailyDictation_BBC/short_talk_23.html">
           </div>
           <div class="form-group">
             <label>Link gốc DailyDictation / BBC</label>
@@ -1420,11 +1205,9 @@
   function normalizeLessonHtmlUrl(rawPath) {
     if (!rawPath) return "";
     let p = rawPath.trim();
-    // Chuyển đường dẫn Windows local (C:\... hoặc file:///...) thành tên file tương đối nếu cần
     if (/^[a-zA-Z]:\\|^file:\/\/\//i.test(p)) {
       p = p.replace(/^file:\/\/\//i, "").split(/[\\/]/).pop() || p;
     }
-    // Tự động sửa tên file mẫu cũ bị lệch hậu tố
     if (p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_3.html" ||
         p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed_2.html") {
       return "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html";
@@ -1436,28 +1219,20 @@
     return p;
   }
 
+  function decodeURIComponentSafe(s) {
+    try { return decodeURIComponent(s); } catch (_) { return s; }
+  }
+
   function buildSafeHref(rawUrl) {
     if (!rawUrl) return "#";
     const trimmed = rawUrl.trim();
     if (!trimmed) return "#";
-    // Nếu là URL đầy đủ (http://, https://, blob:, data:)
-    if (/^(https?:|blob:|data:)/i.test(trimmed)) {
-      return trimmed;
-    }
-    // Mã hóa từng phân đoạn đường dẫn tương đối (xử lý khoảng trắng, dấu ngoặc đơn, ký tự đặc biệt trên GitHub Pages)
+    if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
     return trimmed
       .replace(/^\.\/+/, "")
       .split("/")
       .map(seg => encodeURIComponent(decodeURIComponentSafe(seg)))
       .join("/");
-  }
-
-  function decodeURIComponentSafe(s) {
-    try {
-      return decodeURIComponent(s);
-    } catch (_) {
-      return s;
-    }
   }
 
   let lessons = (() => {
@@ -1665,18 +1440,11 @@
   function handleSortChange(mode) {
     currentSortMode = mode;
     if (mode !== "custom") {
-      // Áp dụng thứ tự sắp xếp vào danh sách hiện tại và lưu lại để đồng bộ GitHub
       const statusRank = { "Chưa học": 0, "Đang học": 1, "Hoàn thành": 2 };
       lessons.sort((a, b) => {
-        if (mode === "title-asc") {
-          return (a.title || "").localeCompare(b.title || "", undefined, { numeric: true, sensitivity: "base" });
-        }
-        if (mode === "title-desc") {
-          return (b.title || "").localeCompare(a.title || "", undefined, { numeric: true, sensitivity: "base" });
-        }
-        if (mode === "status") {
-          return (statusRank[a.status || "Chưa học"] ?? 9) - (statusRank[b.status || "Chưa học"] ?? 9);
-        }
+        if (mode === "title-asc") return (a.title || "").localeCompare(b.title || "", undefined, { numeric: true, sensitivity: "base" });
+        if (mode === "title-desc") return (b.title || "").localeCompare(a.title || "", undefined, { numeric: true, sensitivity: "base" });
+        if (mode === "status") return (statusRank[a.status || "Chưa học"] ?? 9) - (statusRank[b.status || "Chưa học"] ?? 9);
         if (mode === "date-desc") {
           const da = normalizeDateForInput(a.date || "");
           const db = normalizeDateForInput(b.date || "");
@@ -1702,7 +1470,6 @@
   }
 
   function moveLessonOrder(id, direction) {
-    // Tìm các bài thuộc nguồn hiện tại để di chuyển đúng vị trí hiển thị
     const sourceIndices = [];
     lessons.forEach((item, idx) => {
       if (item.source === currentSource) sourceIndices.push(idx);
@@ -1778,7 +1545,7 @@
     showToast("Đã cập nhật thứ tự bài học!");
   }
 
-  function handleRowDragEnd(e) {
+  function handleRowDragEnd() {
     draggedLessonId = null;
     document.querySelectorAll(".draggable-row").forEach(r => {
       r.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
@@ -1865,15 +1632,9 @@
   }
 
   /* ===== MODAL HELPERS ===== */
-  function openModal(id) {
-    document.getElementById(id).classList.add("open");
-  }
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("open");
-  }
-  function closeModalOnBackdrop(e, id) {
-    if (e.target.id === id) closeModal(id);
-  }
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
   function openAddLinkModal() {
     document.getElementById("add-source").value = currentSource;
@@ -1882,11 +1643,8 @@
   }
 
   function autoDetectSourceFromUrl(val) {
-    if (val.includes("bbc.co")) {
-      document.getElementById("add-source").value = "bbc";
-    } else if (val.includes("dailydictation.com")) {
-      document.getElementById("add-source").value = "dailydictation";
-    }
+    if (val.includes("bbc.co")) document.getElementById("add-source").value = "bbc";
+    else if (val.includes("dailydictation.com")) document.getElementById("add-source").value = "dailydictation";
   }
 
   function submitAddLink(e) {
@@ -1916,13 +1674,11 @@
     let grammarCount = undefined;
     let quizCount = undefined;
 
-    // 1. Ưu tiên đọc trực tiếp từ DOM badge/counter trên giao diện (nếu có)
     const countVocabText = doc.getElementById("count-vocab")?.textContent?.trim();
     const countPhrasesText = doc.getElementById("count-phrases")?.textContent?.trim();
     if (countVocabText && /^\d+$/.test(countVocabText)) wordsCount = Number(countVocabText);
     if (countPhrasesText && /^\d+$/.test(countPhrasesText)) phrasesCount = Number(countPhrasesText);
 
-    // 2. Bóc tách mảng VOCAB_DATA & QUIZ_DATA trong thẻ <script> (cho các trang render động bằng JS)
     const vocabCategories = [...content.matchAll(/category\s*:\s*['"](vocab|phrases)['"]/g)];
     if (vocabCategories.length > 0) {
       const vCount = vocabCategories.filter(m => m[1] === "vocab").length;
@@ -1931,7 +1687,6 @@
       if (phrasesCount === undefined && pCount > 0) phrasesCount = pCount;
     }
 
-    // Đếm số thẻ ngữ pháp (article bên trong #grammar-highlights-section hoặc tiêu đề)
     const grammarArticles = doc.querySelectorAll("#grammar-highlights-section article").length;
     if (grammarArticles > 0) {
       grammarCount = grammarArticles;
@@ -1940,7 +1695,6 @@
       if (grammarTitleMatch) grammarCount = Number(grammarTitleMatch[1]);
     }
 
-    // Đếm số câu trắc nghiệm trong QUIZ_DATA hoặc #quiz-score-value
     const quizIds = [...content.matchAll(/\bid\s*:\s*['"]q\d+['"]/g)];
     if (quizIds.length > 0) {
       quizCount = quizIds.length;
@@ -1950,7 +1704,6 @@
       if (qMatch) quizCount = Number(qMatch[1]);
     }
 
-    // 3. Dự phòng: Nếu trang HTML dùng bảng tĩnh <table> có sẵn <tr> trong <tbody>
     if (wordsCount === undefined && phrasesCount === undefined) {
       const tables = doc.querySelectorAll("table");
       if (tables.length >= 1) {
@@ -1963,12 +1716,7 @@
       }
     }
 
-    return {
-      words: wordsCount,
-      phrases: phrasesCount,
-      grammar: grammarCount,
-      quiz: quizCount
-    };
+    return { words: wordsCount, phrases: phrasesCount, grammar: grammarCount, quiz: quizCount };
   }
 
   async function handleHtmlFilesUpload(e) {
@@ -1982,7 +1730,6 @@
 
     for (const file of files) {
       const content = await file.text();
-      // 1. Lưu ngay vào IndexedDB để bấm mở được tức thì trên máy này (kể cả khi GitHub Pages chưa build xong hoặc mở file offline)
       await saveHtmlToLocalCache(file.name, content);
 
       const doc = new DOMParser().parseFromString(content, "text/html");
@@ -1993,7 +1740,6 @@
       const sourceUrl = sourceUrlMatch ? sourceUrlMatch[0] : "";
       const isBbc = sourceUrl.includes("bbc.co") || /bbc|6 minute english/i.test(rawTitle + " " + file.name);
 
-      // Bóc tách trình độ từ badge đầu trang nếu có (vd: B1–B2, B1, A2...)
       const badgeText = doc.querySelector("header .rounded-full")?.textContent || "";
       const levelMatch = badgeText.match(/Trình độ\s*([A-C][1-2](?:\s*[–-]\s*[A-C][1-2])?)/i);
       const detectedLevel = levelMatch
@@ -2004,7 +1750,6 @@
       const lessonRelPath = buildLessonHtmlPath(cfg, file.name);
       await saveHtmlToLocalCache(lessonRelPath, content);
 
-      // Cập nhật nếu trùng tên file (cả bản cũ ở gốc lẫn bản trong thư mục) hoặc thêm mới nếu chưa có
       const existingIdx = lessons.findIndex(x => {
         const norm = normalizeLessonHtmlUrl(x.htmlUrl || "");
         return norm === lessonRelPath || norm.split("/").pop() === file.name;
@@ -2039,7 +1784,6 @@
         });
       }
 
-      // 2. Nếu đã cấu hình GitHub, tự động đẩy luôn file HTML bài học vào thư mục đích (vd: DailyDictation_BBC/...)
       if (canUploadToGh) {
         try {
           showToast(`Đang tải "${lessonRelPath}" lên GitHub...`);
@@ -2091,7 +1835,7 @@
     try {
       const parsed = JSON.parse(await file.text());
       if (!Array.isArray(parsed)) throw new Error("Định dạng JSON không hợp lệ");
-      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || '') }));
+      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || "") }));
       saveLessons(true);
       renderTable();
       showToast(`Đã nhập ${lessons.length} bài từ file JSON`);
@@ -2109,7 +1853,7 @@
     showToast("Đã khôi phục dữ liệu mẫu");
   }
 
-  /* ===== ĐỒNG BỘ GITHUB API (TẢI & ĐẨY lessons.json) ===== */
+  /* ===== ĐỒNG BỘ GITHUB API & TỰ ĐỘNG TẢI PUBLIC lessons.json ===== */
   function normalizeLessonsDir(dir) {
     if (!dir) return "";
     return dir.trim().replace(/^\/+|\/+$/g, "");
@@ -2142,7 +1886,7 @@
     showToast("Đã lưu cấu hình GitHub!");
   }
 
-  /* ===== BỘ NHỚ ĐỆM HTML CỤC BỘ (INDEXEDDB) & ĐẨY FILE HTML LÊN GITHUB ===== */
+  /* ===== BỘ NHỚ ĐỆM HTML CỤC BỘ (INDEXEDDB) ===== */
   const HTML_CACHE_DB = "dd_hub_html_cache_v1";
   const HTML_CACHE_STORE = "html_files";
 
@@ -2267,7 +2011,6 @@
   }
 
   function resolveRepoFilePath(cfg, fileName) {
-    // Nếu fileName đã có đường dẫn thư mục (vd: DailyDictation_BBC/abc.html) thì giữ nguyên
     if (fileName.includes("/")) return fileName.replace(/^\/+/, "");
     return buildLessonHtmlPath(cfg, fileName);
   }
@@ -2275,7 +2018,6 @@
   async function fetchGitHubFileFresh(cfg, repoFilePath) {
     const branch = cfg.branch || "main";
     const encodedPath = repoFilePath.split("/").map(encodeURIComponent).join("/");
-    // Phá cache 60s của GitHub Contents API bằng timestamp & cache: "no-store"
     const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
 
     const res = await fetch(apiUrl, {
@@ -2323,12 +2065,9 @@
         body: JSON.stringify(payload)
       });
 
-      if (putRes.ok) {
-        return await putRes.json();
-      }
+      if (putRes.ok) return await putRes.json();
 
       const errBody = await putRes.json().catch(() => ({}));
-      // Tự động chờ và thử lại nếu gặp HTTP 409 Conflict (lệch SHA do CDN chưa đồng bộ kịp)
       if (putRes.status === 409 && attempt < maxRetries) {
         await new Promise(r => setTimeout(r, 450 * attempt));
         continue;
@@ -2367,7 +2106,7 @@
       const parsed = JSON.parse(decoded);
       if (!Array.isArray(parsed)) throw new Error("Nội dung lessons.json không phải mảng");
 
-      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || '') }));
+      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || "") }));
       hasUnsyncedChanges = false;
       saveLessons(false);
       updateSyncBadge("synced", "Đã đồng bộ 2 chiều");
@@ -2409,6 +2148,62 @@
     }
   }
 
+  /* ===== TỰ ĐỘNG TẢI lessons.json TỪ GITHUB PAGES / RAW GITHUB KHI MỞ TRÊN ĐIỆN THOẠI ===== */
+  async function autoSyncFromPublicJson(manualTrigger = false) {
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+
+    const cfg = getGhConfig();
+    // Nếu trên thiết bị này đang có thay đổi cục bộ chưa đẩy lên GitHub thì không tự ghi đè
+    if (!manualTrigger && hasUnsyncedChanges) return;
+
+    const ts = Date.now();
+    const candidateUrls = [`./lessons.json?t=${ts}`];
+
+    // Suy đoán thêm URL raw.githubusercontent.com để vượt qua độ trễ cache 1-2 phút của GitHub Pages CDN
+    const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if (hostMatch) {
+      const owner = (cfg && cfg.owner) || hostMatch[1];
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      const repo = (cfg && cfg.repo) || pathParts[0] || "DailyDictation";
+      const branch = (cfg && cfg.branch) || "main";
+      const jsonPath = (cfg && cfg.path) || "lessons.json";
+      candidateUrls.unshift(`https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${jsonPath}?t=${ts}`);
+    }
+
+    for (const url of candidateUrls) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const parsed = await res.json();
+        if (!Array.isArray(parsed) || parsed.length === 0) continue;
+
+        // Giữ lại trạng thái/ngày học đã đánh dấu cục bộ trên điện thoại nếu bài đó đã tồn tại
+        const localMap = new Map(lessons.map(item => [item.id, item]));
+        lessons = parsed.map(remoteItem => {
+          const localItem = localMap.get(remoteItem.id);
+          return {
+            ...remoteItem,
+            htmlUrl: normalizeLessonHtmlUrl(remoteItem.htmlUrl || ""),
+            status: (localItem && localItem.status && localItem.status !== "Chưa học")
+              ? localItem.status
+              : (remoteItem.status || "Chưa học"),
+            date: (localItem && localItem.date) ? localItem.date : (remoteItem.date || "")
+          };
+        });
+
+        saveLessons(false);
+        renderTable();
+        if (manualTrigger) {
+          showToast(`Đã cập nhật ${lessons.length} bài học mới nhất!`);
+        }
+        return;
+      } catch (_) {}
+    }
+
+    if (manualTrigger) {
+      showToast("Chưa tải được bản mới, vui lòng thử lại sau vài giây.");
+    }
+  }
 
   function openEditLessonModal(id) {
     const item = lessons.find(x => x.id === id);
@@ -2439,7 +2234,6 @@
   }
 
   async function handleOpenLesson(e, id) {
-    // Cho phép Ctrl+Click hoặc chuột giữa mở tab mới nếu người dùng chủ động muốn
     if (e && (e.ctrlKey || e.metaKey || e.button === 1)) {
       return true;
     }
@@ -2461,7 +2255,6 @@
 
     e.preventDefault();
 
-    // Nếu là link web ngoài đầy đủ (http/https) thì nạp thẳng vào khung trong trang
     if (/^https?:/i.test(rawTarget)) {
       openLessonInViewer(item, rawTarget, false);
       return false;
@@ -2469,7 +2262,6 @@
 
     const safeHref = buildSafeHref(rawTarget);
 
-    // Trường hợp chạy trên HTTP/HTTPS (GitHub Pages / Live Server)
     if (/^https?:$/i.test(window.location.protocol)) {
       try {
         const res = await fetch(safeHref, { method: "HEAD", cache: "no-store" });
@@ -2479,7 +2271,6 @@
         }
       } catch (_) {}
 
-      // Thử biến thể đường dẫn (trong thư mục DailyDictation_BBC/ hoặc ở gốc) trên server
       const cfgNow = getGhConfig();
       const dirNow = getEffectiveLessonsDir(cfgNow);
       const baseOnly = rawTarget.split("/").pop();
@@ -2490,22 +2281,21 @@
         rawTarget.replace(/_fixed\.html$/i, ".html"),
         rawTarget.replace(/_\d+\.html$/i, ".html")
       ].filter(c => c && c !== rawTarget);
+
       for (const cand of candidates) {
         try {
           const candHref = buildSafeHref(cand);
           const r = await fetch(candHref, { method: "HEAD", cache: "no-store" });
           if (r.ok) {
             item.htmlUrl = cand;
-            saveLessons(true);
+            saveLessons(false);
             renderTable();
             openLessonInViewer(item, candHref, false);
-            showToast("Đã tự động cập nhật đúng tên file HTML!");
             return false;
           }
         } catch (_) {}
       }
 
-      // Nếu GitHub Pages chưa kịp build hoặc file mới nhập từ máy: mở từ bộ nhớ đệm IndexedDB ngay trong khung!
       const cached = (await getHtmlFromLocalCache(rawTarget)) || (await getHtmlFromLocalCache(baseOnly));
       if (cached) {
         openLessonInViewer(item, cached, true);
@@ -2514,11 +2304,10 @@
       }
 
       openEditLessonModal(id);
-      showToast(`Chưa có file "${rawTarget}" trên GitHub. Hãy dùng "Nhập trang HTML" để đẩy file lên!`);
+      showToast(`Chưa có file "${rawTarget}" trên GitHub. Hãy dùng "Nhập trang HTML" trên máy tính!`);
       return false;
     }
 
-    // Trường hợp mở file trực tiếp từ ổ cứng (file://)
     const cachedLocal = await getHtmlFromLocalCache(rawTarget);
     if (cachedLocal) {
       openLessonInViewer(item, cachedLocal, true);
@@ -2533,6 +2322,7 @@
   updateSyncBadge();
   updateSummaryStats();
   filterLessons("dailydictation");
+  autoSyncFromPublicJson(false);
 </script>
 </body>
 </html>
