@@ -405,10 +405,10 @@
     white-space: nowrap;
   }
 
-  th:nth-child(1), td:nth-child(1) { width: 23%; white-space: normal; word-break: break-word; line-height: 1.38; }
+  th:nth-child(1), td:nth-child(1) { width: 23%; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; line-height: 1.38; }
   th:nth-child(2), td:nth-child(2) { width: 8.5%; white-space: nowrap; }
   th:nth-child(3), td:nth-child(3) { width: 18.5%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  th:nth-child(4), td:nth-child(4) { width: 19%; white-space: normal; }
+  th:nth-child(4), td:nth-child(4) { width: 19%; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; }
   th:nth-child(5), td:nth-child(5) { width: 10%; white-space: nowrap; }
   th:nth-child(6), td:nth-child(6) { width: 11%; white-space: nowrap; }
   th:nth-child(7), td:nth-child(7) { width: 10%; min-width: 112px; text-align: center; padding-left: 4px; padding-right: 4px; }
@@ -507,7 +507,7 @@
   .btn-edit:hover { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
   .btn-delete:hover { background: #fff1f2; border-color: #fecdd3; color: #e11d48; }
 
-  a.title-link { color: #0f172a; font-weight: 700; text-decoration: none; }
+  a.title-link { color: #0f172a; font-weight: 700; text-decoration: none; word-break: normal; overflow-wrap: normal; hyphens: none; }
   a.title-link:hover { color: #4f46e5; text-decoration: underline; }
 
   a.lesson-link {
@@ -818,6 +818,8 @@
       border: none;
       padding: 4px 0;
       white-space: normal !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
       overflow: visible !important;
       text-overflow: clip !important;
     }
@@ -1774,6 +1776,7 @@
     const helperTag = `
 <!-- dd-hub-mobile-audio-patch -->
 <style>
+  * { word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important; }
   .dd-hub-home-bar {
     position: sticky;
     top: 0;
@@ -1814,6 +1817,8 @@
   window.__ddHubAudioPatched = true;
 
   var cachedVoices = [];
+  var engineWarmedUp = false;
+
   function refreshVoices() {
     try {
       if ("speechSynthesis" in window) {
@@ -1842,19 +1847,67 @@
     );
   }
 
+  function warmUpSpeechEngine(force) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      refreshVoices();
+      if (!engineWarmedUp || force) {
+        engineWarmedUp = true;
+        var u = new SpeechSynthesisUtterance("hello");
+        var voice = pickEnglishVoice();
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) || "en-US";
+        u.volume = 0.01;
+        u.rate = 1.15;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
   function speakFallbackText(text) {
     if (!("speechSynthesis" in window)) return false;
     var clean = String(text || "").replace(/\s+/g, " ").trim();
     if (!clean) return false;
     try {
       if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-      window.speechSynthesis.cancel();
+      refreshVoices();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+
       var utter = new SpeechSynthesisUtterance(clean);
+      window.__ddHubActiveUtter = utter;
       var voice = pickEnglishVoice();
       if (voice) utter.voice = voice;
       utter.lang = (voice && voice.lang) || "en-US";
       utter.rate = 0.92;
+      utter.volume = 1.0;
+
+      var started = false;
+      utter.onstart = function() { started = true; };
+      utter.onend = function() { if (window.__ddHubActiveUtter === utter) window.__ddHubActiveUtter = null; };
+      utter.onerror = function() { if (window.__ddHubActiveUtter === utter) window.__ddHubActiveUtter = null; };
+
       window.speechSynthesis.speak(utter);
+
+      setTimeout(function() {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          if (!started && !window.speechSynthesis.speaking) {
+            var retry = new SpeechSynthesisUtterance(clean);
+            window.__ddHubActiveUtter = retry;
+            if (voice) retry.voice = voice;
+            retry.lang = (voice && voice.lang) || "en-US";
+            retry.rate = 0.92;
+            retry.volume = 1.0;
+            window.speechSynthesis.speak(retry);
+          }
+        } catch (e) {}
+      }, 140);
+
       return true;
     } catch (e) {
       return false;
@@ -1870,7 +1923,6 @@
     }
   });
 
-  var unlocked = false;
   function unlockIOSAudio() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -1880,20 +1932,12 @@
           window.__ddHubAudioCtx.resume();
         }
       }
-      if ("speechSynthesis" in window) {
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        refreshVoices();
-        if (!unlocked) {
-          unlocked = true;
-          var u = new SpeechSynthesisUtterance("");
-          u.volume = 0;
-          window.speechSynthesis.speak(u);
-        }
-      }
+      warmUpSpeechEngine(false);
     } catch (e) {}
   }
   document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
   document.addEventListener("touchend", unlockIOSAudio, { passive: true });
+  document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
   document.addEventListener("click", unlockIOSAudio, { passive: true });
 
   var origPlay = HTMLMediaElement.prototype.play;
@@ -2195,6 +2239,7 @@
 
   let activeViewerLessonId = null;
   let activeViewerBlobUrl = null;
+  let hubEngineWarmedUp = false;
 
   function isMobileDevice() {
     return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
@@ -2204,15 +2249,22 @@
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
-        const ctx = new AudioCtx();
-        if (ctx.state === "suspended") ctx.resume();
+        if (!window.__ddHubMainAudioCtx) window.__ddHubMainAudioCtx = new AudioCtx();
+        if (window.__ddHubMainAudioCtx.state === "suspended") {
+          window.__ddHubMainAudioCtx.resume();
+        }
       }
       if ("speechSynthesis" in window) {
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.getVoices();
-        const prime = new SpeechSynthesisUtterance("");
-        prime.volume = 0;
-        window.speechSynthesis.speak(prime);
+        if (!hubEngineWarmedUp) {
+          hubEngineWarmedUp = true;
+          const prime = new SpeechSynthesisUtterance("hello");
+          prime.lang = "en-US";
+          prime.volume = 0.01;
+          prime.rate = 1.15;
+          window.speechSynthesis.speak(prime);
+        }
       }
     } catch (_) {}
   }
