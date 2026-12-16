@@ -1018,7 +1018,7 @@
         </a>
       </div>
     </div>
-    <iframe id="lesson-viewer-frame" class="lesson-iframe" allow="autoplay; fullscreen" title="Nội dung bài học"></iframe>
+    <iframe id="lesson-viewer-frame" class="lesson-iframe" allow="autoplay; fullscreen; microphone; web-share" title="Nội dung bài học"></iframe>
   </section>
 
   <!-- ===== MODAL 1: THÊM LINK HỌC ===== -->
@@ -1813,6 +1813,54 @@
   if (window.__ddHubAudioPatched) return;
   window.__ddHubAudioPatched = true;
 
+  var cachedVoices = [];
+  function refreshVoices() {
+    try {
+      if ("speechSynthesis" in window) {
+        var v = window.speechSynthesis.getVoices();
+        if (v && v.length) cachedVoices = v;
+      }
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickEnglishVoice() {
+    var list = cachedVoices.length ? cachedVoices : (("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : []);
+    if (!list || !list.length) return null;
+    return (
+      list.find(function(x) { return /en[-_]US/i.test(x.lang) && /natural|premium|samantha|ava|aaron/i.test(x.name); }) ||
+      list.find(function(x) { return /en[-_]US/i.test(x.lang); }) ||
+      list.find(function(x) { return /^en/i.test(x.lang); }) ||
+      null
+    );
+  }
+
+  function speakFallbackText(text) {
+    if (!("speechSynthesis" in window)) return false;
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return false;
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(clean);
+      var voice = pickEnglishVoice();
+      if (voice) utter.voice = voice;
+      utter.lang = (voice && voice.lang) || "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function() {
     if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
       var bar = document.createElement("div");
@@ -1824,40 +1872,45 @@
 
   var unlocked = false;
   function unlockIOSAudio() {
-    if (unlocked) return;
-    unlocked = true;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
-        var ctx = new AC();
-        if (ctx.state === "suspended") ctx.resume();
+        if (!window.__ddHubAudioCtx) window.__ddHubAudioCtx = new AC();
+        if (window.__ddHubAudioCtx.state === "suspended") {
+          window.__ddHubAudioCtx.resume();
+        }
       }
       if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-        var u = new SpeechSynthesisUtterance("");
-        u.volume = 0;
-        window.speechSynthesis.speak(u);
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        refreshVoices();
+        if (!unlocked) {
+          unlocked = true;
+          var u = new SpeechSynthesisUtterance("");
+          u.volume = 0;
+          window.speechSynthesis.speak(u);
+        }
       }
     } catch (e) {}
   }
   document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
+  document.addEventListener("touchend", unlockIOSAudio, { passive: true });
   document.addEventListener("click", unlockIOSAudio, { passive: true });
 
   var origPlay = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function() {
     var mediaEl = this;
+    unlockIOSAudio();
     var p = origPlay.apply(this, arguments);
     if (p && typeof p.catch === "function") {
       return p.catch(function(err) {
-        var src = mediaEl.currentSrc || mediaEl.src || "";
-        var m = src.match(/\/([a-zA-Z_-]+)\.mp3/i);
-        if (m && "speechSynthesis" in window) {
-          var word = m[1].replace(/[_-]+/g, " ");
-          window.speechSynthesis.cancel();
-          var utter = new SpeechSynthesisUtterance(word);
-          utter.lang = "en-US";
-          utter.rate = 0.92;
-          window.speechSynthesis.speak(utter);
+        var src = decodeURIComponent(mediaEl.currentSrc || mediaEl.src || "");
+        var fileMatch = src.match(/\/([^/?#]+)\.(mp3|ogg|wav|m4a)(?:[?#]|$)/i);
+        var fallbackPhrase = mediaEl.dataset && (mediaEl.dataset.speakText || mediaEl.dataset.text || mediaEl.dataset.phrase);
+        if (!fallbackPhrase && fileMatch) {
+          fallbackPhrase = fileMatch[1].replace(/[_-]+/g, " ").replace(/\b(uk|us|gb|audio|pron)\b/gi, "").trim();
+        }
+        if (fallbackPhrase && speakFallbackText(fallbackPhrase)) {
+          return Promise.resolve();
         }
         throw err;
       });
@@ -2155,18 +2208,17 @@
         if (ctx.state === "suspended") ctx.resume();
       }
       if ("speechSynthesis" in window) {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.getVoices();
+        const prime = new SpeechSynthesisUtterance("");
+        prime.volume = 0;
+        window.speechSynthesis.speak(prime);
       }
     } catch (_) {}
   }
 
   function openLessonInViewer(item, targetUrlOrHtml, isHtmlContent = false) {
     unlockMobileAudio();
-
-    if (isMobileDevice() && !isHtmlContent && targetUrlOrHtml && targetUrlOrHtml !== "#") {
-      window.location.href = targetUrlOrHtml;
-      return;
-    }
 
     const mainList = document.getElementById("hub-main-list");
     const viewerShell = document.getElementById("lesson-viewer-shell");
@@ -2467,19 +2519,26 @@
     }
 
     const safeHref = buildSafeHref(rawTarget);
+    const baseOnly = rawTarget.split("/").pop();
+
+    const cachedLocal = (await getHtmlFromLocalCache(rawTarget)) || (await getHtmlFromLocalCache(baseOnly));
+    if (cachedLocal) {
+      openLessonInViewer(item, enhanceLessonHtmlForMobileAndHome(cachedLocal), true);
+      return false;
+    }
 
     if (/^https?:$/i.test(window.location.protocol)) {
       try {
-        const res = await fetch(safeHref, { method: "HEAD", cache: "no-store" });
+        const res = await fetch(safeHref, { method: "GET", cache: "no-store" });
         if (res.ok) {
-          openLessonInViewer(item, safeHref, false);
+          const htmlText = await res.text();
+          openLessonInViewer(item, enhanceLessonHtmlForMobileAndHome(htmlText), true);
           return false;
         }
       } catch (_) {}
 
       const cfgNow = getGhConfig();
       const dirNow = getEffectiveLessonsDir(cfgNow);
-      const baseOnly = rawTarget.split("/").pop();
       const candidates = [
         dirNow && !rawTarget.startsWith(dirNow + "/") ? `${dirNow}/${baseOnly}` : "",
         rawTarget.includes("/") ? baseOnly : "",
@@ -2491,32 +2550,20 @@
       for (const cand of candidates) {
         try {
           const candHref = buildSafeHref(cand);
-          const r = await fetch(candHref, { method: "HEAD", cache: "no-store" });
+          const r = await fetch(candHref, { method: "GET", cache: "no-store" });
           if (r.ok) {
+            const candHtml = await r.text();
             item.htmlUrl = cand;
             saveLessons(false);
             renderTable();
-            openLessonInViewer(item, candHref, false);
+            openLessonInViewer(item, enhanceLessonHtmlForMobileAndHome(candHtml), true);
             return false;
           }
         } catch (_) {}
       }
 
-      const cached = (await getHtmlFromLocalCache(rawTarget)) || (await getHtmlFromLocalCache(baseOnly));
-      if (cached) {
-        openLessonInViewer(item, cached, true);
-        showToast("Đang mở bản đã nhập từ bộ nhớ đệm trình duyệt!");
-        return false;
-      }
-
       openEditLessonModal(id);
       showToast(`Chưa có file "${rawTarget}" trên GitHub. Hãy dùng "Nhập trang HTML" trên máy tính!`);
-      return false;
-    }
-
-    const cachedLocal = await getHtmlFromLocalCache(rawTarget);
-    if (cachedLocal) {
-      openLessonInViewer(item, cachedLocal, true);
       return false;
     }
 
