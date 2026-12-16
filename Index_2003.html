@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Trung Tâm Luyện Tiếng Anh — Hub Cá Nhân (GitHub Ready)</title>
+<style>
+  :root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-soft: #eef3f9;
+    --text-main: #182230;
+    --text-muted: #5b6b82;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --accent: #0f766e;
+    --border: #dbe4f0;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100%;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .top-header h1 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .top-header p {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.92;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--bg-soft);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-ghost-light {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #fff;
+  }
+
+  .btn-ghost-light:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .toolbar {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .search-box {
+    flex: 1 1 240px;
+    display: flex;
+    align-items: center;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+  }
+
+  .search-box input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 9px 8px;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    outline: none;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .lesson-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lesson-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    background: var(--bg-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .lesson-title {
+    margin: 0 0 6px;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .lesson-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--bg-soft);
+  }
+
+  .status-banner {
+    margin-top: 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .viewer-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-main);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+  }
+
+  .viewer-overlay.open {
+    display: flex;
+  }
+
+  .viewer-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .viewer-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  #lesson-viewer-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    flex: 1;
+    background: #fff;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    max-width: 540px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+  }
+
+  .modal-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+  }
+
+  .field-group {
+    margin-bottom: 12px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+
+  .field-group textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .top-header {
+      padding: 16px;
+    }
+    .top-header h1 {
+      font-size: 1.18rem;
+    }
+    .btn {
+      padding: 8px 11px;
+      font-size: 0.84rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div>
+      <h1>Hub Luyện Nghe &amp; Từ Vựng Tiếng Anh</h1>
+      <p>Sẵn sàng cho GitHub Pages &bull; Tối ưu phát âm chuẩn Mỹ (en-US) &amp; iPhone / Mobile</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost-light" id="btn-test-voice">Kiểm tra giọng đọc</button>
+      <button type="button" class="btn btn-primary" id="btn-open-add">+ Thêm bài học</button>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Bộ lọc bài học">
+    <div class="search-box">
+      <input type="search" id="search-input" placeholder="Tìm theo tên bài, mã bài hoặc từ khóa...">
+    </div>
+    <div class="filter-pills" id="category-pills">
+      <button type="button" class="pill active" data-cat="all">Tất cả</button>
+      <button type="button" class="pill" data-cat="DailyDictation">DailyDictation</button>
+      <button type="button" class="pill" data-cat="6 Minute English">6 Minute English</button>
+      <button type="button" class="pill" data-cat="Custom">Tùy chỉnh</button>
+    </div>
+  </section>
+
+  <main class="lessons-grid" id="lessons-grid"></main>
+
+  <div class="status-banner" id="status-banner">
+    <span id="status-text">Đang khởi tạo trình phát âm thanh en-US...</span>
+    <span id="voice-indicator">Giọng đọc: Đang kiểm tra</span>
+  </div>
+</div>
+
+<!-- Khung xem bài học toàn màn hình -->
+<div class="viewer-overlay" id="viewer-overlay" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <button type="button" class="btn" id="btn-back-home">&larr; Trang chủ Hub</button>
+    <div class="viewer-title" id="viewer-title">Đang mở bài học</div>
+    <button type="button" class="btn btn-primary" id="btn-stop-speech">Dừng đọc</button>
+  </div>
+  <iframe id="lesson-viewer-frame" title="Nội dung bài học" allow="autoplay"></iframe>
+</div>
+
+<!-- Modal thêm bài học nhanh -->
+<div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+  <div class="modal-card">
+    <h2 id="add-modal-title">Thêm bài học vào Hub</h2>
+    <div class="field-group">
+      <label for="lesson-title-input">Tên bài học</label>
+      <input type="text" id="lesson-title-input" placeholder="Ví dụ: DailyDictation - Conversation 27.1081">
+    </div>
+    <div class="field-group">
+      <label for="lesson-cat-input">Danh mục</label>
+      <select id="lesson-cat-input">
+        <option value="DailyDictation">DailyDictation</option>
+        <option value="6 Minute English">6 Minute English</option>
+        <option value="Custom">Tùy chỉnh</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="lesson-path-input">Đường dẫn tương đối trên GitHub (hoặc để trống nếu dán HTML bên dưới)</label>
+      <input type="text" id="lesson-path-input" placeholder="Ví dụ: lessons/conversation-27-1081.html">
+    </div>
+    <div class="field-group">
+      <label for="lesson-html-input">Hoặc dán nội dung HTML / văn bản tiếng Anh cần luyện đọc</label>
+      <textarea id="lesson-html-input" placeholder="Dán mã HTML bài học hoặc đoạn hội thoại tiếng Anh..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" id="btn-cancel-add">Hủy</button>
+      <button type="button" class="btn btn-primary" id="btn-save-lesson">Lưu bài học</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "gh_english_hub_lessons_v1";
+  let audioCtxInstance = null;
+  let speechKeepAliveTimer = null;
+  let voicesCache = [];
+  let currentFilter = "all";
+  let currentSearch = "";
+  let activeBlobUrl = null;
+
+  const DEFAULT_LESSONS = [
+    {
+      id: "sample-receptionist",
+      title: "Conversation 27.1081 — Student Receptionist Job Inquiry",
+      category: "DailyDictation",
+      path: "",
+      summary: "Mẫu bài luyện nghe & đọc chuẩn Mỹ (en-US) với cơ chế chống kẹt speechSynthesis trên iOS/Android.",
+      html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Receptionist Job Inquiry</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .phrase { font-size: 1.02rem; font-weight: 600; margin-bottom: 6px; }
+  .ipa { font-size: 0.85rem; color: #475569; margin-bottom: 8px; }
+  .vi { font-size: 0.9rem; color: #0f766e; margin-bottom: 10px; }
+  button { border: 1px solid #cbd5e1; background: #1d4ed8; color: #fff; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  button:active { transform: scale(0.98); }
+</style>
+</head>
+<body>
+  <h3>Student Receptionist Job Inquiry — Luyện Đọc en-US</h3>
+  <div class="card">
+    <div class="phrase">I'm calling about the part-time receptionist position at the campus center.</div>
+    <div class="ipa">/aɪm ˈkɑːlɪŋ əˈbaʊt ðə ˈpɑːrt taɪm rɪˈsepʃənɪst pəˈzɪʃn ət ðə ˈkæmpəs ˈsentər/</div>
+    <div class="vi">Tôi gọi để hỏi về vị trí lễ tân bán thời gian tại trung tâm trong khuôn viên trường.</div>
+    <button type="button" data-speak="I'm calling about the part-time receptionist position at the campus center.">Nghe câu này (en-US)</button>
+  </div>
+  <div class="card">
+    <div class="phrase">Could you let me know what hours you need coverage on weekdays?</div>
+    <div class="ipa">/kəd juː let mi noʊ wʌt ˈaʊərz ju niːd ˈkʌvərɪdʒ ɑːn ˈwiːkdeɪz/</div>
+    <div class="vi">Bạn có thể cho tôi biết cần trực những khung giờ nào vào các ngày trong tuần không?</div>
+    <button type="button" data-speak="Could you let me know what hours you need coverage on weekdays?">Nghe câu này (en-US)</button>
+  </div>
+  <script>
+    document.querySelectorAll("[data-speak]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-speak") || "";
+        if (window.parent && typeof window.parent.hubSpeakEnUS === "function") {
+          window.parent.hubSpeakEnUS(text);
+        } else if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = 0.95;
+          window.speechSynthesis.speak(u);
+        }
+      });
+    });
+  <\/script>
+</body>
+</html>`
+    },
+    {
+      id: "sample-6me-coffee",
+      title: "6 Minute English — The Future of Vietnam's Coffee (Ep. 261210)",
+      category: "6 Minute English",
+      path: "",
+      summary: "Cấu trúc ngữ pháp, từ vựng & cụm từ thông dụng kèm nút nghe phát âm en-US ổn định trên điện thoại.",
+      html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Future of Vietnam's Coffee</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
+  .item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .word { font-weight: 700; color: #1e3a8a; }
+  .sub { font-size: 0.86rem; color: #475569; }
+  button { border: 0; background: #0f766e; color: #fff; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+</style>
+</head>
+<body>
+  <h3>Key Vocabulary &amp; Phrases — Vietnam's Coffee</h3>
+  <div class="item">
+    <div>
+      <div class="word">climate resilience</div>
+      <div class="sub">Khả năng chống chịu và thích ứng với biến đổi khí hậu</div>
+    </div>
+    <button type="button" data-speak="climate resilience">Đọc</button>
+  </div>
+  <div class="item">
+    <div>
+      <div class="word">specialty coffee growers</div>
+      <div class="sub">Những người trồng cà phê đặc sản</div>
+    </div>
+    <button type="button" data-speak="specialty coffee growers">Đọc</button>
+  </div>
+  <script>
+    document.querySelectorAll("[data-speak]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-speak") || "";
+        if (window.parent && typeof window.parent.hubSpeakEnUS === "function") {
+          window.parent.hubSpeakEnUS(text);
+        }
+      });
+    });
+  <\/script>
+</body>
+</html>`
+    }
+  ];
+
+  function refreshVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    try {
+      const list = window.speechSynthesis.getVoices();
+      if (Array.isArray(list) && list.length > 0) {
+        voicesCache = list;
+      }
+    } catch (_) {}
+    return voicesCache;
+  }
+
+  function pickUSVoice() {
+    const voices = refreshVoices();
+    if (!voices.length) return null;
+    const preferred = [
+      (v) => /en[-_]US/i.test(v.lang) && /natural|neural|samantha|ava|allison|google us english/i.test(v.name),
+      (v) => /en[-_]US/i.test(v.lang),
+      (v) => /^en/i.test(v.lang)
+    ];
+    for (const matcher of preferred) {
+      const found = voices.find(matcher);
+      if (found) return found;
+    }
+    return voices[0];
+  }
+
+  function clearSpeechKeepAlive() {
+    if (speechKeepAliveTimer !== null) {
+      clearInterval(speechKeepAliveTimer);
+      speechKeepAliveTimer = null;
+    }
+  }
+
+  function stopAllSpeech() {
+    clearSpeechKeepAlive();
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (_) {}
+  }
+
+  // Mồi âm thanh an toàn cho mobile (dùng khoảng trắng ' ' thay vì chuỗi rỗng '')
+  function unlockMobileAudio() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        if (!audioCtxInstance) {
+          audioCtxInstance = new AudioCtx();
+        }
+        if (audioCtxInstance.state === "suspended") {
+          audioCtxInstance.resume().catch(() => {});
+        }
+      }
+      if ("speechSynthesis" in window) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        refreshVoices();
+        window.speechSynthesis.cancel();
+        const prime = new SpeechSynthesisUtterance(" ");
+        prime.lang = "en-US";
+        prime.volume = 0;
+        prime.rate = 10;
+        window.speechSynthesis.speak(prime);
+      }
+      updateVoiceIndicator();
+    } catch (_) {}
+  }
+
+  function speakEnUS(text, rate = 0.95) {
+    const cleanText = String(text || "").replace(/\s+/g, " ").trim();
+    if (!cleanText) return false;
+    if (!("speechSynthesis" in window)) {
+      setStatus("Trình duyệt này không hỗ trợ Web Speech API.");
+      return false;
+    }
+
+    try {
+      stopAllSpeech();
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const voice = pickUSVoice();
+      if (voice) {
+        utter.voice = voice;
+      }
+      utter.lang = (voice && voice.lang) || "en-US";
+      utter.rate = rate;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+
+      // Chống treo trạng thái trên iOS Safari / Chrome mobile
+      speechKeepAliveTimer = setInterval(() => {
+        try {
+          if (!("speechSynthesis" in window)) {
+            clearSpeechKeepAlive();
+            return;
+          }
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+          if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+            clearSpeechKeepAlive();
+          }
+        } catch (_) {
+          clearSpeechKeepAlive();
+        }
+      }, 350);
+
+      utter.onend = () => {
+        clearSpeechKeepAlive();
+      };
+      utter.onerror = () => {
+        clearSpeechKeepAlive();
+      };
+
+      window.speechSynthesis.speak(utter);
+      setStatus("Đang đọc (en-US): " + cleanText.slice(0, 72) + (cleanText.length > 72 ? "..." : ""));
+      return true;
+    } catch (err) {
+      clearSpeechKeepAlive();
+      setStatus("Không thể phát âm thanh lúc này. Hãy chạm lại vào màn hình để kích hoạt.");
+      return false;
+    }
+  }
+
+  // Phơi hàm global cho các bài học chạy bên trong iframe hoặc trang con
+  window.hubSpeakEnUS = function (text, rate) {
+    unlockMobileAudio();
+    return speakEnUS(text, rate || 0.95);
+  };
+  window.hubStopSpeech = stopAllSpeech;
+
+  function setStatus(msg) {
+    const el = document.getElementById("status-text");
+    if (el) el.textContent = msg;
+  }
+
+  function updateVoiceIndicator() {
+    const el = document.getElementById("voice-indicator");
+    if (!el) return;
+    const v = pickUSVoice();
+    if (v) {
+      el.textContent = "Giọng đọc: " + v.name + " (" + v.lang + ")";
+    } else {
+      el.textContent = "Giọng đọc: Mặc định en-US (sẽ nạp khi chạm màn hình)";
+    }
+  }
+
+  function loadLessons() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return DEFAULT_LESSONS.slice();
+  }
+
+  function saveLessons(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderLessons() {
+    const grid = document.getElementById("lessons-grid");
+    if (!grid) return;
+    const list = loadLessons();
+    const q = currentSearch.trim().toLowerCase();
+
+    const filtered = list.filter((item) => {
+      const matchCat = currentFilter === "all" || item.category === currentFilter;
+      const hay = ((item.title || "") + " " + (item.category || "") + " " + (item.summary || "") + " " + (item.path || "")).toLowerCase();
+      const matchSearch = !q || hay.includes(q);
+      return matchCat && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="lesson-card"><p class="lesson-desc">Không tìm thấy bài học phù hợp. Hãy thử từ khóa khác hoặc bấm "+ Thêm bài học".</p></div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((item) => {
+      const hasPath = Boolean(item.path && item.path.trim());
+      return `
+        <article class="lesson-card" data-id="${escapeHtml(item.id)}">
+          <div>
+            <div class="lesson-meta">
+              <span class="badge">${escapeHtml(item.category || "Custom")}</span>
+              <span>${hasPath ? escapeHtml(item.path) : "Bài học tích hợp"}</span>
+            </div>
+            <h2 class="lesson-title">${escapeHtml(item.title)}</h2>
+            <p class="lesson-desc">${escapeHtml(item.summary || "Nhấn Mở bài học để xem và luyện nghe/đọc.")}</p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary btn-open-lesson" data-id="${escapeHtml(item.id)}">Mở bài học</button>
+            <button type="button" class="btn btn-preview-title" data-id="${escapeHtml(item.id)}">Đọc tiêu đề</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll(".btn-open-lesson").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        unlockMobileAudio();
+        const found = loadLessons().find((x) => x.id === btn.getAttribute("data-id"));
+        if (found) openLesson(found);
+      });
+    });
+
+    grid.querySelectorAll(".btn-preview-title").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        unlockMobileAudio();
+        const found = loadLessons().find((x) => x.id === btn.getAttribute("data-id"));
+        if (found) speakEnUS(found.title);
+      });
+    });
+  }
+
+  function revokeActiveBlob() {
+    if (activeBlobUrl) {
+      try {
+        URL.revokeObjectURL(activeBlobUrl);
+      } catch (_) {}
+      activeBlobUrl = null;
+    }
+  }
+
+  function openLesson(lesson) {
+    stopAllSpeech();
+    revokeActiveBlob();
+
+    const overlay = document.getElementById("viewer-overlay");
+    const frame = document.getElementById("lesson-viewer-frame");
+    const titleEl = document.getElementById("viewer-title");
+
+    if (titleEl) titleEl.textContent = lesson.title || "Bài học";
+
+    if (lesson.path && lesson.path.trim()) {
+      // Dùng đường dẫn tương đối để tương thích hoàn hảo với GitHub Pages
+      const cleanPath = lesson.path.trim().replace(/^\/+/, "");
+      frame.removeAttribute("srcdoc");
+      frame.src = encodeURI(cleanPath);
+    } else if (lesson.html && lesson.html.trim()) {
+      const blob = new Blob([lesson.html], { type: "text/html;charset=utf-8" });
+      activeBlobUrl = URL.createObjectURL(blob);
+      frame.removeAttribute("srcdoc");
+      frame.src = activeBlobUrl;
+    } else {
+      const fallbackHtml = `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:20px;"><h3>${escapeHtml(lesson.title)}</h3><p>${escapeHtml(lesson.summary || "")}</p></body></html>`;
+      const blob = new Blob([fallbackHtml], { type: "text/html;charset=utf-8" });
+      activeBlobUrl = URL.createObjectURL(blob);
+      frame.src = activeBlobUrl;
+    }
+
+    overlay.classList.add("open");
+  }
+
+  function closeLessonViewer() {
+    stopAllSpeech();
+    const overlay = document.getElementById("viewer-overlay");
+    const frame = document.getElementById("lesson-viewer-frame");
+    overlay.classList.remove("open");
+    frame.src = "about:blank";
+    revokeActiveBlob();
+    setStatus("Đã quay lại trang chủ Hub.");
+  }
+
+  function bindEvents() {
+    // Kích hoạt unlock âm thanh ngay lần chạm/nhấn đầu tiên trên mobile
+    ["pointerdown", "touchstart", "keydown"].forEach((evtName) => {
+      document.addEventListener(evtName, () => {
+        unlockMobileAudio();
+      }, { passive: true });
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        refreshVoices();
+        updateVoiceIndicator();
+      });
+    }
+
+    document.getElementById("btn-test-voice").addEventListener("click", () => {
+      unlockMobileAudio();
+      speakEnUS("American English voice check is ready for your study session.");
+    });
+
+    document.getElementById("btn-back-home").addEventListener("click", closeLessonViewer);
+    document.getElementById("btn-stop-speech").addEventListener("click", () => {
+      stopAllSpeech();
+      setStatus("Đã dừng phát âm.");
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      currentSearch = e.target.value || "";
+      renderLessons();
+    });
+
+    document.querySelectorAll("#category-pills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#category-pills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.getAttribute("data-cat") || "all";
+        renderLessons();
+      });
+    });
+
+    const addModal = document.getElementById("add-modal");
+    document.getElementById("btn-open-add").addEventListener("click", () => {
+      addModal.classList.add("open");
+      document.getElementById("lesson-title-input").focus();
+    });
+
+    document.getElementById("btn-cancel-add").addEventListener("click", () => {
+      addModal.classList.remove("open");
+    });
+
+    addModal.addEventListener("click", (e) => {
+      if (e.target === addModal) {
+        addModal.classList.remove("open");
+      }
+    });
+
+    document.getElementById("btn-save-lesson").addEventListener("click", () => {
+      const titleVal = document.getElementById("lesson-title-input").value.trim();
+      const catVal = document.getElementById("lesson-cat-input").value;
+      const pathVal = document.getElementById("lesson-path-input").value.trim();
+      const htmlVal = document.getElementById("lesson-html-input").value.trim();
+
+      if (!titleVal) {
+        alert("Vui lòng nhập tên bài học.");
+        return;
+      }
+
+      const list = loadLessons();
+      const newItem = {
+        id: "lesson-" + Date.now(),
+        title: titleVal,
+        category: catVal,
+        path: pathVal,
+        summary: pathVal ? ("File trên GitHub: " + pathVal) : "Bài học tùy chỉnh lưu trong trình duyệt",
+        html: htmlVal || ""
+      };
+      list.unshift(newItem);
+      saveLessons(list);
+      renderLessons();
+
+      document.getElementById("lesson-title-input").value = "";
+      document.getElementById("lesson-path-input").value = "";
+      document.getElementById("lesson-html-input").value = "";
+      addModal.classList.remove("open");
+      setStatus("Đã thêm bài học: " + titleVal);
+    });
+  }
+
+  bindEvents();
+  refreshVoices();
+  updateVoiceIndicator();
+  renderLessons();
+  setStatus("Sẵn sàng trên GitHub Pages. Nhấn 'Mở bài học' hoặc 'Kiểm tra giọng đọc'.");
+})();
+</script>
+</body>
+</html>
