@@ -917,33 +917,33 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  const STORAGE_KEY = "english_lessons_table_v2";
+  const STORAGE_KEY = "english_lessons_table_v3";
   const GH_CONFIG_KEY = "dd_hub_github_config_v1";
   let currentSource = "dailydictation";
   let hasUnsyncedChanges = false;
 
   const defaultLessons = [
     {
-      id: "dd_st19",
+      id: "dd_st23",
       source: "dailydictation",
-      title: "Short Talk 19: Chicago Annual Marathon Road Closure Notice",
-      htmlUrl: "luy_n_t_v_ng_dictation_short_talk_19_chicago_annual_marathon_road_closure_notice.html",
+      title: "Short Talk 23: Welcome to Your Internship",
+      htmlUrl: "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_3.html",
       level: "TOEIC B1",
-      url: "https://dailydictation.com/exercises/toeic/short-talk-19.1073/listen-and-type",
-      stats: { words: 9, phrases: 8, grammar: 5, quiz: 6 },
-      status: "Đang học",
-      date: "2026-12-12"
+      url: "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
+      stats: { words: 11, phrases: 7, grammar: 5, quiz: 6 },
+      status: "Chưa học",
+      date: ""
     },
     {
       id: "bbc_ep261210",
       source: "bbc",
       title: "6 Minute English (Ep. 261210): The future of Vietnam's coffee",
-      htmlUrl: "bbc_6_minute_english_ep_261210_vietnam_coffee.html",
+      htmlUrl: "BBC Learning English_The future of Vietnam's coffee (Ep. 261210)_2.html",
       level: "B1-B2",
       url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
       stats: { words: 15, phrases: 13, grammar: 10, quiz: 12 },
-      status: "Hoàn thành",
-      date: "2026-12-19"
+      status: "Chưa học",
+      date: ""
     }
   ];
 
@@ -1279,7 +1279,9 @@
       const content = await file.text();
       const doc = new DOMParser().parseFromString(content, "text/html");
       const rawTitle = (doc.querySelector("h1")?.textContent || doc.title || file.name.replace(/\.html?$/i, "")).trim();
-      const sourceUrlMatch = content.match(/https?:\/\/(?:www\.)?(?:dailydictation\.com|bbc\.co\.uk)[^\s"'<>]+/i);
+      const headerSection = content.split(/<footer/i)[0];
+      const sourceUrlMatch = headerSection.match(/https?:\/\/(?:www\.)?(?:dailydictation\.com|bbc\.co\.uk)[^\s"'<>]+/i)
+        || content.match(/https?:\/\/(?:www\.)?(?:dailydictation\.com|bbc\.co\.uk)[^\s"'<>]+/i);
       const sourceUrl = sourceUrlMatch ? sourceUrlMatch[0] : "";
       const isBbc = sourceUrl.includes("bbc.co") || /bbc|6 minute english/i.test(rawTitle + " " + file.name);
 
