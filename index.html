@@ -1776,12 +1776,72 @@
     const helperTag = `
 <!-- dd-hub-mobile-audio-patch -->
 <style>
-  * { word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important; }
+  /* Giữ nguyên từ nguyên vẹn, không bẻ gãy giữa từ/cụm từ */
+  * {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+  }
+
+  /* Không ngắt từ/cụm từ chính, phiên âm, từ loại */
   .dd-single-word,
-  #vocab-table-body td:nth-child(2) > div > div > span:first-child,
-  #vocab-table-body td:nth-child(3) > div > div > span:first-child {
+  .dd-no-wrap-item,
+  #vocab-table-body td:nth-child(2) span,
+  #vocab-table-body td:nth-child(2) a,
+  #vocab-table-body td:nth-child(3),
+  #vocab-table-body td:nth-child(4) {
     white-space: nowrap !important;
   }
+
+  /* Trên màn hình điện thoại: chuyển bảng 7 cột thành dạng thẻ xếp dọc hoặc cuộn ngang mượt */
+  @media (max-width: 768px) {
+    .dd-hub-mobile-table-wrap {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      width: 100% !important;
+    }
+
+    /* Ép bảng dùng tự động co giãn theo nội dung thay vì table-fixed bị bóp cột */
+    #vocab-table,
+    #vocab-table-body,
+    table {
+      table-layout: auto !important;
+      width: 100% !important;
+      min-width: 640px !important;
+    }
+
+    th, td {
+      padding: 8px 10px !important;
+      font-size: 13px !important;
+      line-height: 1.42 !important;
+      vertical-align: top !important;
+    }
+
+    /* Các cột chữ giải thích dài có độ rộng tối thiểu hợp lý để chữ không bị xếp thành từng chữ một */
+    #vocab-table-body td:nth-child(2) {
+      min-width: 118px !important;
+    }
+    #vocab-table-body td:nth-child(3) {
+      min-width: 112px !important;
+    }
+    #vocab-table-body td:nth-child(4) {
+      min-width: 52px !important;
+    }
+    #vocab-table-body td:nth-child(5) {
+      min-width: 105px !important;
+      white-space: normal !important;
+    }
+    #vocab-table-body td:nth-child(6) {
+      min-width: 165px !important;
+      white-space: normal !important;
+    }
+    #vocab-table-body td:nth-child(7) {
+      min-width: 175px !important;
+      white-space: normal !important;
+    }
+  }
+
   /* Đồng bộ giao diện gọn gàng kiểu BBC cho bài DailyDictation */
   .dd-hub-bbc-style-sync #btn-play-all {
     background-color: #4f46e5 !important;
@@ -1960,10 +2020,17 @@
     if (isDailyDictation && document.body) {
       document.body.classList.add("dd-hub-bbc-style-sync");
     }
-    document.querySelectorAll("#vocab-table-body tr").forEach(function(tr) {
+
+    document.querySelectorAll("table").forEach(function(tbl) {
+      if (tbl.parentElement && !tbl.parentElement.classList.contains("dd-hub-mobile-table-wrap")) {
+        tbl.parentElement.classList.add("dd-hub-mobile-table-wrap");
+      }
+    });
+
+    document.querySelectorAll("#vocab-table-body tr, tbody tr").forEach(function(tr) {
       tr.querySelectorAll("span, a, strong").forEach(function(node) {
         var t = (node.textContent || "").trim();
-        if (/^[A-Za-z][A-Za-z'-]{1,28}$/.test(t) && !/^(Cambridge|Collins|Phrase|Audio)$/i.test(t)) {
+        if (t && t.length <= 36 && /^[A-Za-z0-9][A-Za-z0-9\s'/-]{0,35}$/.test(t) && !/^(Cambridge|Collins|Phrase|Audio|US Audio)$/i.test(t)) {
           node.classList.add("dd-single-word");
         }
       });
@@ -1972,6 +2039,7 @@
 
   document.addEventListener("DOMContentLoaded", function() {
     syncDailyDictationLayout();
+    setTimeout(syncDailyDictationLayout, 250);
     if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
       var bar = document.createElement("div");
       bar.className = "dd-hub-home-bar";
@@ -1996,7 +2064,6 @@
   document.addEventListener("touchend", unlockIOSAudio, { passive: true });
   document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
 
-  // Bắt click trực tiếp trên nút phát từ đơn để đảm bảo phát được ngay cả khi audio ngoài lỗi/chậm
   document.addEventListener("click", function(e) {
     unlockIOSAudio();
     var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id]") : null;
