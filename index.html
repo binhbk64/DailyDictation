@@ -1776,7 +1776,7 @@
     const helperTag = `
 <!-- dd-hub-mobile-audio-patch -->
 <style>
-  /* Giữ nguyên từ nguyên vẹn, không bẻ gãy giữa từ/cụm từ */
+  /* Giữ nguyên từ, tuyệt đối không bẻ gãy giữa chữ */
   * {
     word-break: normal !important;
     overflow-wrap: normal !important;
@@ -1784,17 +1784,19 @@
     -webkit-hyphens: none !important;
   }
 
-  /* Không ngắt từ/cụm từ chính, phiên âm, từ loại */
-  .dd-single-word,
-  .dd-no-wrap-item,
-  #vocab-table-body td:nth-child(2) span,
-  #vocab-table-body td:nth-child(2) a,
-  #vocab-table-body td:nth-child(3),
-  #vocab-table-body td:nth-child(4) {
+  /* Không bao giờ ngắt dòng ở cột Từ / Cụm từ, Phiên âm (US) và Từ loại */
+  table td:nth-child(2),
+  table th:nth-child(2),
+  table td:nth-child(3),
+  table th:nth-child(3),
+  table td:nth-child(4),
+  table th:nth-child(4),
+  .dd-no-wrap-cell,
+  .dd-single-word {
     white-space: nowrap !important;
   }
 
-  /* Trên màn hình điện thoại: chuyển bảng 7 cột thành dạng thẻ xếp dọc hoặc cuộn ngang mượt */
+  /* Trên điện thoại: đồng bộ bố cục & khoảng cách các cột của DailyDictation y hệt bên BBC */
   @media (max-width: 768px) {
     .dd-hub-mobile-table-wrap {
       overflow-x: auto !important;
@@ -1802,42 +1804,80 @@
       width: 100% !important;
     }
 
-    /* Ép bảng dùng tự động co giãn theo nội dung thay vì table-fixed bị bóp cột */
-    #vocab-table,
-    #vocab-table-body,
     table {
       table-layout: auto !important;
-      width: 100% !important;
-      min-width: 640px !important;
+      width: max-content !important;
+      min-width: 100% !important;
+      border-collapse: collapse !important;
     }
 
-    th, td {
-      padding: 8px 10px !important;
-      font-size: 13px !important;
-      line-height: 1.42 !important;
+    table th,
+    table td {
+      padding: 12px 14px !important;
+      font-size: 13.5px !important;
+      line-height: 1.5 !important;
       vertical-align: top !important;
     }
 
-    /* Các cột chữ giải thích dài có độ rộng tối thiểu hợp lý để chữ không bị xếp thành từng chữ một */
-    #vocab-table-body td:nth-child(2) {
-      min-width: 118px !important;
+    /* Cột 1: Nghe */
+    table th:nth-child(1),
+    table td:nth-child(1) {
+      width: 56px !important;
+      min-width: 56px !important;
+      text-align: center !important;
+      white-space: nowrap !important;
     }
-    #vocab-table-body td:nth-child(3) {
-      min-width: 112px !important;
-    }
-    #vocab-table-body td:nth-child(4) {
-      min-width: 52px !important;
-    }
-    #vocab-table-body td:nth-child(5) {
-      min-width: 105px !important;
-      white-space: normal !important;
-    }
-    #vocab-table-body td:nth-child(6) {
-      min-width: 165px !important;
-      white-space: normal !important;
-    }
-    #vocab-table-body td:nth-child(7) {
+
+    /* Cột 2: Từ / Cụm từ - tuyệt đối không ngắt dòng, khoảng cách thoáng như BBC */
+    table th:nth-child(2),
+    table td:nth-child(2) {
       min-width: 175px !important;
+      white-space: nowrap !important;
+      padding-right: 18px !important;
+    }
+    table td:nth-child(2) * {
+      white-space: nowrap !important;
+    }
+
+    /* Cột 3: Phiên âm (US) - không ngắt dòng */
+    table th:nth-child(3),
+    table td:nth-child(3) {
+      min-width: 150px !important;
+      white-space: nowrap !important;
+      padding-right: 18px !important;
+    }
+
+    /* Cột 4: Từ loại - không ngắt dòng */
+    table th:nth-child(4),
+    table td:nth-child(4) {
+      min-width: 76px !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+    }
+
+    /* Cột 5: Nghĩa tiếng Việt */
+    table th:nth-child(5),
+    table td:nth-child(5) {
+      min-width: 175px !important;
+      max-width: 230px !important;
+      white-space: normal !important;
+      padding-right: 18px !important;
+    }
+
+    /* Cột 6: Ghi chú nghe & nối âm */
+    table th:nth-child(6),
+    table td:nth-child(6) {
+      min-width: 245px !important;
+      max-width: 310px !important;
+      white-space: normal !important;
+      padding-right: 18px !important;
+    }
+
+    /* Cột 7: Sắc thái / Ngữ dụng */
+    table th:nth-child(7),
+    table td:nth-child(7) {
+      min-width: 255px !important;
+      max-width: 320px !important;
       white-space: normal !important;
     }
   }
@@ -1925,11 +1965,18 @@
   function warmUpSpeechEngine(force) {
     if (!("speechSynthesis" in window)) return;
     try {
-      // iOS Chrome/Safari: chỉ resume và nạp danh sách voice.
-      // Không phát utterance rỗng vì có thể chiếm hàng đợi/gesture đầu tiên.
       if (window.speechSynthesis.paused) window.speechSynthesis.resume();
       refreshVoices();
-      engineWarmedUp = true;
+      if (!engineWarmedUp || force) {
+        engineWarmedUp = true;
+        var u = new SpeechSynthesisUtterance(" ");
+        var voice = pickEnglishVoice();
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) || "en-US";
+        u.volume = 0.01;
+        u.rate = 1.2;
+        window.speechSynthesis.speak(u);
+      }
     } catch (e) {}
   }
 
@@ -2018,21 +2065,21 @@
       if (tbl.parentElement && !tbl.parentElement.classList.contains("dd-hub-mobile-table-wrap")) {
         tbl.parentElement.classList.add("dd-hub-mobile-table-wrap");
       }
-    });
-
-    document.querySelectorAll("#vocab-table-body tr, tbody tr").forEach(function(tr) {
-      tr.querySelectorAll("span, a, strong").forEach(function(node) {
-        var t = (node.textContent || "").trim();
-        if (t && t.length <= 36 && /^[A-Za-z0-9][A-Za-z0-9\s'/-]{0,35}$/.test(t) && !/^(Cambridge|Collins|Phrase|Audio|US Audio)$/i.test(t)) {
-          node.classList.add("dd-single-word");
-        }
+      tbl.querySelectorAll("tr").forEach(function(tr) {
+        var cells = tr.querySelectorAll("th, td");
+        [1, 2, 3].forEach(function(colIdx) {
+          if (cells[colIdx]) {
+            cells[colIdx].classList.add("dd-no-wrap-cell");
+          }
+        });
       });
     });
   }
 
   document.addEventListener("DOMContentLoaded", function() {
     syncDailyDictationLayout();
-    setTimeout(syncDailyDictationLayout, 250);
+    setTimeout(syncDailyDictationLayout, 200);
+    setTimeout(syncDailyDictationLayout, 600);
     if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
       var bar = document.createElement("div");
       bar.className = "dd-hub-home-bar";
@@ -2056,36 +2103,18 @@
   document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
   document.addEventListener("touchend", unlockIOSAudio, { passive: true });
   document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
-  document.addEventListener("visibilitychange", function() {
-    if (!document.hidden && window.speechSynthesis && window.speechSynthesis.paused) {
-      try { window.speechSynthesis.resume(); } catch (e) {}
-    }
-  });
 
   document.addEventListener("click", function(e) {
     unlockIOSAudio();
-    var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id], [aria-label*='Listen'], [aria-label*='Nghe']") : null;
-    if (!btn) return;
-
-    var wordText = extractWordFromRowOrButton(btn);
-    if (!wordText) return;
-    wordText = String(wordText).replace(/\s+/g, " ").trim();
-    if (!/^[A-Za-z][A-Za-z\s'’-]{0,55}$/.test(wordText)) return;
-
-    var rateEl = document.getElementById("speech-rate");
-    var rate = (rateEl && parseFloat(rateEl.value)) || window.speechRate || 0.95;
-    window.__ddHubLastClickedWord = wordText;
-    window.__ddHubLastClickedRate = rate;
-
-    // iPhone Chrome runs on WebKit. Speak synchronously within the user's tap,
-    // rather than relying only on an audio element's play() promise rejection.
-    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (isIOS && ("speechSynthesis" in window) && typeof window.SpeechSynthesisUtterance !== "undefined") {
-      e.preventDefault();
-      e.stopPropagation();
-      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
-      speakEnglishNow(wordText, rate);
+    var btn = e.target && e.target.closest ? e.target.closest(".speaker-btn, .play-row-btn, [data-play-id]") : null;
+    if (btn) {
+      var wordText = extractWordFromRowOrButton(btn);
+      if (wordText && /^[A-Za-z][A-Za-z\s'-]{0,40}$/.test(wordText)) {
+        var rateEl = document.getElementById("speech-rate");
+        var rate = (rateEl && parseFloat(rateEl.value)) || window.speechRate || 0.95;
+        window.__ddHubLastClickedWord = wordText;
+        window.__ddHubLastClickedRate = rate;
+      }
     }
   }, true);
 
