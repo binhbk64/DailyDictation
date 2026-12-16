@@ -435,13 +435,13 @@
   }
 
   /* Phân bổ độ rộng 7 cột vừa khít 1 màn hình desktop mà không tràn ngang */
-  th:nth-child(1), td:nth-child(1) { width: 25%; white-space: normal; word-break: break-word; line-height: 1.38; }
+  th:nth-child(1), td:nth-child(1) { width: 24%; white-space: normal; word-break: break-word; line-height: 1.38; }
   th:nth-child(2), td:nth-child(2) { width: 9%; white-space: nowrap; }
-  th:nth-child(3), td:nth-child(3) { width: 21%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  th:nth-child(4), td:nth-child(4) { width: 21%; white-space: normal; }
+  th:nth-child(3), td:nth-child(3) { width: 20%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th:nth-child(4), td:nth-child(4) { width: 20%; white-space: normal; }
   th:nth-child(5), td:nth-child(5) { width: 10%; white-space: nowrap; }
   th:nth-child(6), td:nth-child(6) { width: 11%; white-space: nowrap; }
-  th:nth-child(7), td:nth-child(7) { width: 3%; min-width: 40px; text-align: center; padding-left: 4px; padding-right: 4px; }
+  th:nth-child(7), td:nth-child(7) { width: 6%; min-width: 68px; text-align: center; padding-left: 4px; padding-right: 4px; }
 
   tr:last-child td {
     border-bottom: none;
@@ -489,20 +489,25 @@
   .date-input:hover { border-color: #94a3b8; }
   .date-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15); }
 
-  /* Nút xóa thùng rác gọn */
-  .btn-delete {
+  /* Nút sửa & xóa gọn */
+  .btn-edit, .btn-delete {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 7px;
     background: transparent;
     color: #94a3b8;
     cursor: pointer;
     transition: all 0.15s ease;
+  }
+  .btn-edit:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4f46e5;
   }
   .btn-delete:hover {
     background: #fff1f2;
@@ -914,6 +919,51 @@
     </div>
   </div>
 
+  
+  <!-- ===== MODAL 3: SỬA THÔNG TIN / ĐƯỜNG DẪN FILE HTML ===== -->
+  <div class="modal-backdrop" id="modal-edit-lesson" onclick="closeModalOnBackdrop(event, 'modal-edit-lesson')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Chỉnh sửa bài học &amp; đường dẫn HTML</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-edit-lesson')">&times;</button>
+      </div>
+      <form onsubmit="submitEditLesson(event)">
+        <input type="hidden" id="edit-id">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Nguồn học</label>
+              <select id="edit-source">
+                <option value="dailydictation">DailyDictation</option>
+                <option value="bbc">BBC Learning English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Trình độ</label>
+              <input type="text" id="edit-level" placeholder="VD: TOEIC B1, B1-B2">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tên bài học *</label>
+            <input type="text" id="edit-title" required>
+          </div>
+          <div class="form-group">
+            <label>Tên file HTML (cùng thư mục với Index trên GitHub / máy tính)</label>
+            <input type="text" id="edit-htmlUrl" placeholder="VD: short_talk_23.html">
+          </div>
+          <div class="form-group">
+            <label>Link gốc DailyDictation / BBC</label>
+            <input type="url" id="edit-url" placeholder="https://...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-edit-lesson')">Hủy</button>
+          <button type="submit" class="hdr-btn btn-primary-indigo">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
 <script>
@@ -927,7 +977,7 @@
       id: "dd_st23",
       source: "dailydictation",
       title: "Short Talk 23: Welcome to Your Internship",
-      htmlUrl: "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_3.html",
+      htmlUrl: "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html",
       level: "TOEIC B1",
       url: "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
       stats: { words: 11, phrases: 7, grammar: 5, quiz: 6 },
@@ -938,7 +988,7 @@
       id: "bbc_ep261210",
       source: "bbc",
       title: "6 Minute English (Ep. 261210): The future of Vietnam's coffee",
-      htmlUrl: "BBC Learning English_The future of Vietnam's coffee (Ep. 261210)_2.html",
+      htmlUrl: "BBC Learning English_The future of Vietnam's coffee (Ep. 261210).html",
       level: "B1-B2",
       url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
       stats: { words: 15, phrases: 13, grammar: 10, quiz: 12 },
@@ -947,12 +997,70 @@
     }
   ];
 
+  function normalizeLessonHtmlUrl(rawPath) {
+    if (!rawPath) return "";
+    let p = rawPath.trim();
+    // Chuyển đường dẫn Windows local (C:\... hoặc file:///...) thành tên file tương đối nếu cần
+    if (/^[a-zA-Z]:\\|^file:\/\/\//i.test(p)) {
+      p = p.replace(/^file:\/\/\//i, "").split(/[\\/]/).pop() || p;
+    }
+    // Tự động sửa tên file mẫu cũ bị lệch hậu tố
+    if (p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_3.html" ||
+        p === "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed_2.html") {
+      return "luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html";
+    }
+    if (p === "BBC Learning English_The future of Vietnam's coffee (Ep. 261210)_2.html" ||
+        p === "BBC Learning English_The future of Vietnam's coffee (Ep. 261210)_3.html") {
+      return "BBC Learning English_The future of Vietnam's coffee (Ep. 261210).html";
+    }
+    return p;
+  }
+
+  function buildSafeHref(rawUrl) {
+    if (!rawUrl) return "#";
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return "#";
+    // Nếu là URL đầy đủ (http://, https://, blob:, data:)
+    if (/^(https?:|blob:|data:)/i.test(trimmed)) {
+      return trimmed;
+    }
+    // Mã hóa từng phân đoạn đường dẫn tương đối (xử lý khoảng trắng, dấu ngoặc đơn, ký tự đặc biệt trên GitHub Pages)
+    return trimmed
+      .replace(/^\.\/+/, "")
+      .split("/")
+      .map(seg => encodeURIComponent(decodeURIComponentSafe(seg)))
+      .join("/");
+  }
+
+  function decodeURIComponentSafe(s) {
+    try {
+      return decodeURIComponent(s);
+    } catch (_) {
+      return s;
+    }
+  }
+
   let lessons = (() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          let migrated = false;
+          parsed.forEach(item => {
+            if (item && item.htmlUrl) {
+              const fixed = normalizeLessonHtmlUrl(item.htmlUrl);
+              if (fixed !== item.htmlUrl) {
+                item.htmlUrl = fixed;
+                migrated = true;
+              }
+            }
+          });
+          if (migrated) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+          }
+          return parsed;
+        }
       }
     } catch (_) {}
     return [...defaultLessons];
@@ -1075,7 +1183,7 @@
       id: newItem.id || `lesson_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       source: detectedSource,
       title: (newItem.title || "").trim(),
-      htmlUrl: (newItem.htmlUrl || "").trim(),
+      htmlUrl: normalizeLessonHtmlUrl(newItem.htmlUrl || ""),
       level: (newItem.level || "").trim(),
       url: url,
       stats: newItem.stats || {
@@ -1131,11 +1239,12 @@
     tbody.innerHTML = filtered.map(item => {
       const statusValue = item.status || "Chưa học";
       const statusClass = getStatusClass(statusValue);
-      const targetHtml = item.htmlUrl || item.url || "#";
+      const rawTarget = normalizeLessonHtmlUrl(item.htmlUrl || "") || item.url || "#";
+      const targetHtml = buildSafeHref(rawTarget);
       const inputDate = normalizeDateForInput(item.date || "");
       return `
         <tr>
-          <td><a class="title-link" href="${targetHtml}" target="_blank" rel="noopener">${item.title}</a></td>
+          <td><a class="title-link" href="${targetHtml}" target="_blank" rel="noopener" onclick="return handleOpenLesson(event, '${item.id}')">${item.title}</a></td>
           <td>${item.level || "—"}</td>
           <td>${item.url ? `<a class="lesson-link" href="${item.url}" target="_blank" rel="noopener">${item.url}</a>` : "—"}</td>
           <td>${renderStats(item.stats)}</td>
@@ -1149,9 +1258,15 @@
           <td>
             <input type="date" class="date-input" value="${inputDate}" onchange="handleDateChange('${item.id}', this.value)" aria-label="Ngày học">
           </td>
-          <td style="text-align: center;">
+          <td style="text-align: center; white-space: nowrap;">
+            <button type="button" class="btn-edit" onclick="openEditLessonModal('${item.id}')" title="Sửa tên file HTML / thông tin bài" aria-label="Sửa bài học">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
             <button type="button" class="btn-delete" onclick="deleteLesson('${item.id}')" title="Xóa bài học này" aria-label="Xóa bài học này">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6"></polyline>
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                 <line x1="10" y1="11" x2="10" y2="17"></line>
@@ -1335,7 +1450,7 @@
     try {
       const parsed = JSON.parse(await file.text());
       if (!Array.isArray(parsed)) throw new Error("Định dạng JSON không hợp lệ");
-      lessons = parsed;
+      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || '') }));
       saveLessons(true);
       renderTable();
       showToast(`Đã nhập ${lessons.length} bài từ file JSON`);
@@ -1416,7 +1531,7 @@
       const parsed = JSON.parse(decoded);
       if (!Array.isArray(parsed)) throw new Error("Nội dung lessons.json không phải mảng");
 
-      lessons = parsed;
+      lessons = parsed.map(x => ({ ...x, htmlUrl: normalizeLessonHtmlUrl(x.htmlUrl || '') }));
       hasUnsyncedChanges = false;
       saveLessons(false);
       updateSyncBadge("synced", "Đã đồng bộ 2 chiều");
@@ -1487,6 +1602,84 @@
     } finally {
       btn.disabled = false;
     }
+  }
+
+
+  function openEditLessonModal(id) {
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    document.getElementById("edit-id").value = item.id;
+    document.getElementById("edit-source").value = item.source || "dailydictation";
+    document.getElementById("edit-level").value = item.level || "";
+    document.getElementById("edit-title").value = item.title || "";
+    document.getElementById("edit-htmlUrl").value = item.htmlUrl || "";
+    document.getElementById("edit-url").value = item.url || "";
+    openModal("modal-edit-lesson");
+  }
+
+  function submitEditLesson(e) {
+    e.preventDefault();
+    const id = document.getElementById("edit-id").value;
+    const item = lessons.find(x => x.id === id);
+    if (!item) return;
+    item.source = document.getElementById("edit-source").value;
+    item.level = document.getElementById("edit-level").value.trim();
+    item.title = document.getElementById("edit-title").value.trim();
+    item.htmlUrl = normalizeLessonHtmlUrl(document.getElementById("edit-htmlUrl").value);
+    item.url = document.getElementById("edit-url").value.trim();
+    saveLessons(true);
+    closeModal("modal-edit-lesson");
+    filterLessons(item.source);
+    showToast("Đã cập nhật thông tin bài học!");
+  }
+
+  async function handleOpenLesson(e, id) {
+    const item = lessons.find(x => x.id === id);
+    if (!item) return true;
+    const rawTarget = normalizeLessonHtmlUrl(item.htmlUrl || "");
+    if (!rawTarget) {
+      if (item.url) return true;
+      e.preventDefault();
+      openEditLessonModal(id);
+      showToast("Bài này chưa có đường dẫn file HTML!");
+      return false;
+    }
+    const safeHref = buildSafeHref(rawTarget);
+    // Trên HTTP/HTTPS (GitHub Pages hoặc Live Server), kiểm tra nhanh HEAD để tránh trang trắng 404
+    if (/^https?:$/i.test(window.location.protocol) && !/^https?:/i.test(rawTarget)) {
+      e.preventDefault();
+      try {
+        const res = await fetch(safeHref, { method: "HEAD" });
+        if (res.ok) {
+          window.open(safeHref, "_blank", "noopener");
+          return false;
+        }
+      } catch (_) {}
+      // Thử tìm biến thể tên file phổ biến nếu file chưa khớp hậu tố
+      const candidates = [
+        rawTarget.replace(/\.html$/i, "_fixed.html"),
+        rawTarget.replace(/_fixed\.html$/i, ".html"),
+        rawTarget.replace(/_\d+\.html$/i, ".html")
+      ].filter(c => c !== rawTarget);
+      for (const cand of candidates) {
+        try {
+          const candHref = buildSafeHref(cand);
+          const r = await fetch(candHref, { method: "HEAD" });
+          if (r.ok) {
+            item.htmlUrl = cand;
+            saveLessons(true);
+            renderTable();
+            window.open(candHref, "_blank", "noopener");
+            showToast("Đã tự động cập nhật đúng tên file HTML!");
+            return false;
+          }
+        } catch (_) {}
+      }
+      openEditLessonModal(id);
+      showToast(`Không tìm thấy file "${rawTarget}" trên máy chủ. Hãy kiểm tra lại tên file!`);
+      return false;
+    }
+    return true;
   }
 
   // Khởi tạo
