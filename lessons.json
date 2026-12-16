@@ -16,6 +16,22 @@
     "date": ""
   },
   {
+    "id": "lesson_1797427853975_plm8",
+    "source": "dailydictation",
+    "title": "Short Talk 17: Conference Agenda Schedule Change",
+    "htmlUrl": "DailyDictation_BBC/luy_n_t_v_ng_dictation_short_talk_17_conference_agenda_schedule_change.html",
+    "level": "TOEIC B1-B2",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-17.1071/listen-and-type",
+    "stats": {
+      "words": 10,
+      "phrases": 8,
+      "grammar": 5,
+      "quiz": 6
+    },
+    "status": "Chưa học",
+    "date": ""
+  },
+  {
     "id": "lesson_1797426990960_est3",
     "source": "bbc",
     "title": "The future of Vietnam’s coffee",
@@ -94,21 +110,5 @@
     },
     "status": "Hoàn thành",
     "date": "2026-12-13"
-  },
-  {
-    "id": "lesson_1797414136486_i53q",
-    "source": "dailydictation",
-    "title": "Short Talk 17: Conference Schedule Updates",
-    "htmlUrl": "DailyDictation_BBC/luy_n_t_v_ng_dictation_short_talk_17_conference_schedule_updates.html",
-    "level": "TOEIC B2",
-    "url": "https://dailydictation.com/exercises/toeic/short-talk-17.1071/listen-and-type",
-    "stats": {
-      "words": 10,
-      "phrases": 8,
-      "grammar": 5,
-      "quiz": 6
-    },
-    "status": "Hoàn thành",
-    "date": "2026-12-11"
   }
 ]
