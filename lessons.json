@@ -1,5 +1,336 @@
 [
   {
+    "id": "lesson_1797392179262_m705",
+    "title": "Short Talk 23: Welcome to Your Internship",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
+    "category": "TOEIC Listening",
+    "level": "B1",
+    "status": "in_progress",
+    "pinned": false,
+    "addedAt": 1797392179262,
+    "createdAt": "2026-12-16",
+    "vocab": [
+      {
+        "id": "imp_w1_0",
+        "word": "interns",
+        "speakText": "interns",
+        "ipa": "/ˈɪn.tɝːnz/",
+        "pos": "n",
+        "meaning": "thực tập sinh",
+        "note": "Trọng âm rơi vào âm tiết đầu (IN-terns); nguyên âm /ɝː/ uốn lưỡi giọng Mỹ.",
+        "usage": "Từ khóa nhân sự chỉ sinh viên hoặc người mới ra trường làm việc theo kỳ hạn để tích lũy kinh nghiệm thực tế.",
+        "cambridgeSlug": "intern"
+      },
+      {
+        "id": "imp_w2_1",
+        "word": "personally",
+        "speakText": "personally",
+        "ipa": "/ˈpɝː.sən.əl.i/",
+        "pos": "adv",
+        "meaning": "đích thân, cá nhân tôi",
+        "note": "Trọng âm âm tiết đầu (PER-); âm giữa đọc lướt nhanh còn 3 âm tiết (/ˈpɝː.snə.li/).",
+        "usage": "Dùng trong lời chào trang trọng (\"personally welcome\") để nhấn mạnh sự trân trọng trực tiếp từ người lãnh đạo.",
+        "cambridgeSlug": "personally"
+      },
+      {
+        "id": "imp_w3_2",
+        "word": "researcher",
+        "speakText": "researcher",
+        "ipa": "/ˈriː.sɝː.tʃɚ/",
+        "pos": "n",
+        "meaning": "nhà nghiên cứu",
+        "note": "Trong tiếng Anh-Mỹ thường nhấn trọng âm âm tiết đầu (RE-search-er).",
+        "usage": "Chức danh chuyên môn phổ biến tại các phòng thí nghiệm (BioLabs), viện khoa học hoặc bộ phận R&D.",
+        "cambridgeSlug": "researcher"
+      },
+      {
+        "id": "imp_w4_3",
+        "word": "internship",
+        "speakText": "internship",
+        "ipa": "/ˈɪn.tɝːn.ʃɪp/",
+        "pos": "n",
+        "meaning": "kỳ thực tập, chương trình thực tập",
+        "note": "3 âm tiết, trọng âm âm tiết đầu (IN-tern-ship); âm /ʃ/ rõ ở cuối.",
+        "usage": "Chỉ chương trình đào tạo thực tế tại doanh nghiệp (\"summer internship\"), tiền đề cho sự nghiệp chính thức.",
+        "cambridgeSlug": "internship"
+      },
+      {
+        "id": "imp_w5_4",
+        "word": "knowledge",
+        "speakText": "knowledge",
+        "ipa": "/ˈnɑː.lɪdʒ/",
+        "pos": "n",
+        "meaning": "kiến thức, sự hiểu biết",
+        "note": "Chữ k đầu câm; trọng âm âm tiết đầu với nguyên âm mở /ɑː/ giọng Mỹ.",
+        "usage": "Danh từ không đếm được, thường đi kèm \"apply / use knowledge\" (vận dụng kiến thức vào công việc).",
+        "cambridgeSlug": "knowledge"
+      },
+      {
+        "id": "imp_w6_5",
+        "word": "diseases",
+        "speakText": "diseases",
+        "ipa": "/dɪˈziː.zɪz/",
+        "pos": "n",
+        "meaning": "các loại bệnh tật",
+        "note": "Trọng âm rơi vào âm tiết 2 (-ZEE-); đuôi -es thêm thành âm tiết /zɪz/.",
+        "usage": "Thuật ngữ y sinh học phù hợp với bối cảnh diễn giả làm việc tại phòng nghiên cứu sinh học BioLabs.",
+        "cambridgeSlug": "disease"
+      },
+      {
+        "id": "imp_w7_6",
+        "word": "experiments",
+        "speakText": "experiments",
+        "ipa": "/ɪkˈsper.ə.mənts/",
+        "pos": "n",
+        "meaning": "các cuộc thí nghiệm",
+        "note": "4 âm tiết, trọng âm âm tiết 2 (-SPER-); âm /ɪk/ đầu đọc gọn nhẹ.",
+        "usage": "Đi với tính từ \"real-life\" để nhấn mạnh trải nghiệm thực hành phòng lab khác hẳn lý thuyết trên giảng đường.",
+        "cambridgeSlug": "experiment"
+      },
+      {
+        "id": "imp_w8_7",
+        "word": "multitask",
+        "speakText": "multitask",
+        "ipa": "/ˌmʌl.tiˈtæsk/",
+        "pos": "v",
+        "meaning": "làm nhiều việc cùng lúc, đa nhiệm",
+        "note": "Trọng âm chính rơi vào âm tiết cuối (-TASK); âm /æ/ mở rộng giọng Mỹ.",
+        "usage": "Kỹ năng mềm đắt giá trong môi trường công sở hiện đại có nhịp độ làm việc cao.",
+        "cambridgeSlug": "multitask"
+      },
+      {
+        "id": "imp_w9_8",
+        "word": "collaborating",
+        "speakText": "collaborating",
+        "ipa": "/kəˈlæb.ə.reɪ.t̬ɪŋ/",
+        "pos": "v",
+        "meaning": "cộng tác, hợp tác làm việc",
+        "note": "Trọng âm âm tiết 2 (-LAB-); chữ t cuối biến thành Flap T /t̬/ trước -ing.",
+        "usage": "Từ vựng công sở trang trọng chỉ việc phối hợp nhóm để hoàn thành dự án hoặc nghiên cứu chung.",
+        "cambridgeSlug": "collaborate"
+      },
+      {
+        "id": "imp_w10_9",
+        "word": "coworkers",
+        "speakText": "coworkers",
+        "ipa": "/ˈkoʊˌwɝː.kɚz/",
+        "pos": "n",
+        "meaning": "các đồng nghiệp",
+        "note": "Trọng âm chính ở đầu (CO-) và trọng âm phụ ở (-WORK-); đồng nghĩa với colleagues.",
+        "usage": "Cách gọi tự nhiên, phổ biến trong tiếng Anh-Mỹ chỉ những người làm việc chung một cơ quan/đội nhóm.",
+        "cambridgeSlug": "coworker"
+      },
+      {
+        "id": "imp_w11_10",
+        "word": "guarantee",
+        "speakText": "guarantee",
+        "ipa": "/ˌɡer.ənˈtiː/",
+        "pos": "v",
+        "meaning": "cam đoan, đảm bảo chắc chắn",
+        "note": "3 âm tiết, trọng âm rơi vào âm tiết cuối (-TEE) với nguyên âm dài /iː/.",
+        "usage": "Động từ khẳng định đầy tự tin của người đi trước nhằm khích lệ tinh thần thực tập sinh mới.",
+        "cambridgeSlug": "guarantee"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "imp_p1_11",
+        "word": "each and every one of you",
+        "speakText": "each and every one of you",
+        "ipa": "/iːtʃ‿ən ˈev.ri wʌ.nəv juː/",
+        "pos": "phr",
+        "meaning": "từng người một trong số các bạn",
+        "note": "\"and\" giảm âm thành /ən/; âm /n/ cuối \"one\" nối sang \"of\".",
+        "usage": "Cụm nhấn mạnh giàu tình cảm trong bài phát biểu mở đầu để mọi người nghe đều cảm thấy được trân trọng."
+      },
+      {
+        "id": "imp_p2_12",
+        "word": "believe it or not",
+        "speakText": "believe it or not",
+        "ipa": "/bɪˈliː.vɪ.t̬ɚ nɑːt/",
+        "pos": "idiom",
+        "meaning": "tin hay không thì tùy",
+        "note": "Nối âm liên tục /v/ -> it -> Flap T -> or (/ɚ/) nghe rất lướt.",
+        "usage": "Cụm chuyển ý tự nhiên dùng trước một thông tin gây bất ngờ nhưng hoàn toàn có thật về bản thân người nói."
+      },
+      {
+        "id": "imp_p3_13",
+        "word": "real-life experiments",
+        "speakText": "real-life experiments",
+        "ipa": "/ˌriːlˈlaɪf ɪkˈsper.ə.mənts/",
+        "pos": "n.phr",
+        "meaning": "các thí nghiệm thực tế ngoài đời",
+        "note": "Âm /f/ cuối \"life\" nối nhẹ sang nguyên âm /ɪ/ của \"experiments\".",
+        "usage": "Làm nổi bật giá trị thực tiễn của kỳ thực tập so với môi trường học thuật thuần túy ở đại học."
+      },
+      {
+        "id": "imp_p4_14",
+        "word": "work ethic",
+        "speakText": "work ethic",
+        "ipa": "/ˈwɝːk ˌeθ.ɪk/",
+        "pos": "n.phr",
+        "meaning": "tác phong làm việc, đạo đức nghề nghiệp",
+        "note": "Trọng âm rơi vào \"WORK\"; âm /k/ nối nhẹ sang nguyên âm /e/ của \"ethic\".",
+        "usage": "Collocation chuẩn mực trong tuyển dụng và đánh giá nhân sự, chỉ tinh thần kỷ luật, chăm chỉ và trách nhiệm."
+      },
+      {
+        "id": "imp_p5_15",
+        "word": "stuck with me",
+        "speakText": "stuck with me",
+        "ipa": "/stʌk wɪθ miː/",
+        "pos": "phr.v",
+        "meaning": "gắn bó, theo suốt tôi (qua nhiều năm)",
+        "note": "\"stuck\" là quá khứ/phân từ 2 của \"stick\"; âm /k/ chặn hơi trước /w/.",
+        "usage": "Diễn đạt giàu hình ảnh về một thói quen tốt hay bài học khắc sâu và đồng hành lâu dài trong sự nghiệp."
+      },
+      {
+        "id": "imp_p6_16",
+        "word": "worth it",
+        "speakText": "worth it",
+        "ipa": "/ˈwɝː.θɪt/",
+        "pos": "adj.phr",
+        "meaning": "xứng đáng với công sức bỏ ra",
+        "note": "Âm vô thanh /θ/ cuối \"worth\" nối sang \"it\" thành /ˈwɝː.θɪt/.",
+        "usage": "Cách nói ngắn gọn, tự nhiên khi cân nhắc xem nỗ lực vất vả có đem lại kết quả tương xứng hay không."
+      },
+      {
+        "id": "imp_p7_17",
+        "word": "building blocks",
+        "speakText": "building blocks",
+        "ipa": "/ˈbɪl.dɪŋ blɑːks/",
+        "pos": "n.phr",
+        "meaning": "những viên gạch nền tảng",
+        "note": "Trọng âm rơi vào \"BUILD-\" và \"BLOCKS\"; cụm phụ âm /bl/ bật rõ.",
+        "usage": "Ẩn dụ tích cực chỉ những kỹ năng và kinh nghiệm cốt lõi làm bệ phóng cho sự nghiệp tương lai."
+      }
+    ],
+    "tips": [],
+    "analysis": [],
+    "grammar": [
+      {
+        "badge": "1. Hiện tại hoàn thành với \"for over + khoảng thời gian\"",
+        "title": "Diễn tả thâm niên công tác kéo dài đến hiện tại",
+        "formula": "S + have/has been + N (nghề nghiệp) + for over + thời gian",
+        "example": "\"Now, I have been a researcher at BioLabs for over ten years.\"",
+        "speakText": "Now, I have been a researcher at BioLabs for over ten years.",
+        "explanation": "Khi có cụm for over + khoảng thời gian (hơn 10 năm), động từ bắt buộc chia ở thì Hiện tại hoàn thành (have been), không dùng am hay was."
+      },
+      {
+        "badge": "2. So sánh hơn với trợ động từ thay thế \"did\"",
+        "title": "Tránh lặp động từ trong câu so sánh quá khứ",
+        "formula": "S + V (quá khứ) + more about + N + than + S + did",
+        "example": "\"...I learned more about diseases than I did at university...\"",
+        "speakText": "During that summer, I learned more about diseases than I did at university.",
+        "explanation": "Trợ động từ did thay thế cho động từ thường ở thì quá khứ learned; không dùng was hay do trong vế so sánh cùng mốc quá khứ."
+      },
+      {
+        "badge": "3. Mệnh đề quan hệ xác định với \"That\"",
+        "title": "Bổ nghĩa cho cụm danh từ chỉ phẩm chất nghề nghiệp",
+        "formula": "N (vật/khái niệm) + that + have/has + V3/ed",
+        "example": "\"I developed a work ethic that has stuck with me through the years.\"",
+        "speakText": "I developed a work ethic that has stuck with me through the years.",
+        "explanation": "Đại từ quan hệ that đóng vai trò chủ ngữ số ít thay cho a work ethic nên động từ chia số ít (has stuck, phân từ 2 của stick)."
+      },
+      {
+        "badge": "4. Động từ đi với giới từ: \"collaborate with\"",
+        "title": "Diễn đạt sự hợp tác với đồng nghiệp / đối tác",
+        "formula": "collaborate + with + someone + (on something)",
+        "example": "\"...and I also was collaborating with coworkers for the first time.\"",
+        "speakText": "I learned that I can multitask, and I also was collaborating with coworkers for the first time.",
+        "explanation": "Nội động từ collaborate không đi trực tiếp với tân ngữ chỉ người mà luôn cần giới từ with (collaborate with coworkers)."
+      },
+      {
+        "badge": "5. Mệnh đề danh ngữ với \"wonder if\" & Cấu trúc \"be worth it\"",
+        "title": "Diễn đạt sự băn khoăn và giá trị xứng đáng của công việc",
+        "formula": "S + will wonder if + S + is + worth it / worth + V-ing",
+        "example": "\"...and sometimes you will wonder if it is worth it.\"",
+        "speakText": "These next three months will be a lot of work, and sometimes you will wonder if it is worth it.",
+        "explanation": "Sau wonder if / whether (\"tự hỏi liệu rằng...\"), trật tự từ giữ nguyên dạng khẳng định (it is, không đảo ngữ thành is it); tính từ worth cộng trực tiếp danh từ/đại từ (worth it) hoặc V-ing mà không có to."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "part": "Part 4 • Đối tượng người nghe (Audience)",
+        "question": "1. Who is the speaker most likely addressing?",
+        "options": [
+          "(A) Newly hired summer interns",
+          "(B) Senior laboratory researchers",
+          "(C) University medical professors",
+          "(D) Visiting corporate executives"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đáp án đúng: (A) — Ngay câu mở đầu, diễn giả chào mừng các thực tập sinh mới (\"Welcome, all of our interns! I would like to personally welcome each and every one of you\")."
+      },
+      {
+        "id": "q2",
+        "part": "Part 4 • Chi tiết về diễn giả (Speaker Background)",
+        "question": "2. What does the speaker mention about her own background?",
+        "options": [
+          "(A) She recently graduated from university.",
+          "(B) She began her career at BioLabs as a summer intern.",
+          "(C) She will supervise the interns for six months.",
+          "(D) She prefers academic lectures to lab experiments."
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) — Diễn giả chia sẻ mình cũng từng là thực tập sinh mùa hè và hiện đã làm nhà nghiên cứu tại BioLabs hơn 10 năm (\"I was once a summer intern, as well. Now, I have been a researcher at BioLabs for over ten years\")."
+      },
+      {
+        "id": "q3",
+        "part": "Part 4 • Nội dung chính / Ý đồ diễn giả",
+        "question": "3. What is the main purpose of the talk?",
+        "options": [
+          "(A) To explain safety rules for handling diseases",
+          "(B) To announce an extension of the internship program",
+          "(C) To welcome interns and encourage them about upcoming work",
+          "(D) To evaluate the results of recent lab experiments"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) — Diễn giả chào đón thực tập sinh, chia sẻ lợi ích thực tế của kỳ thực tập (tác phong làm việc, đa nhiệm, cộng tác) và khích lệ họ nỗ lực trong 3 tháng sắp tới."
+      },
+      {
+        "id": "q4",
+        "part": "Part 5 • Thì Hiện tại hoàn thành với khoảng thời gian",
+        "question": "4. Dr. Vance _______ a lead researcher at BioLabs for over ten years before being promoted to department director.",
+        "options": [
+          "(A) is",
+          "(B) has been",
+          "(C) was being",
+          "(D) will be"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) has been — Cụm chỉ khoảng thời gian kéo dài for over ten years là dấu hiệu chuẩn của thì Hiện tại hoàn thành."
+      },
+      {
+        "id": "q5",
+        "part": "Part 5 • Giới từ đi kèm Động từ (Collocation)",
+        "question": "5. During the three-month program, interns will have the opportunity to collaborate _______ experienced scientists on real-life projects.",
+        "options": [
+          "(A) at",
+          "(B) into",
+          "(C) with",
+          "(D) toward"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đáp án đúng: (C) with — Cấu trúc cố định: collaborate with someone (on something) = cộng tác với ai về việc gì."
+      },
+      {
+        "id": "q6",
+        "part": "Part 5 • Từ vựng công sở (Vocabulary)",
+        "question": "6. Developing a strong _______ early in your career will help you earn the trust of supervisors and coworkers.",
+        "options": [
+          "(A) disease",
+          "(B) work ethic",
+          "(C) experiment",
+          "(D) building block"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đáp án đúng: (B) work ethic — Cụm danh từ work ethic (tác phong làm việc / đạo đức nghề nghiệp) phù hợp nhất về nghĩa trong ngữ cảnh xây dựng sự tin cậy nơi công sở."
+      }
+    ],
+    "rawHtml": null
+  },
+  {
     "id": "lesson_1797326670525_fnr4",
     "title": "Conversation 31: Declining Sales Discussion",
     "url": "https://dailydictation.com/exercises/toeic/conversation-31.1098/listen-and-type",
