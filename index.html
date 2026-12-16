@@ -861,13 +861,61 @@
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   }
 
-  @media (max-width: 640px) {
-    .lesson-viewer-shell {
-      padding: 10px 10px 20px;
+  @media (max-width: 768px) {
+    /* Tối giản tuyệt đối giao diện điện thoại khi đang vào xem bài học */
+    body.viewing-lesson .hub-header {
+      padding: 8px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
     }
-    .lesson-iframe {
-      height: calc(100vh - 140px);
-      min-height: 520px;
+    body.viewing-lesson .hub-header-inner {
+      min-height: 28px;
+      align-items: center;
+    }
+    body.viewing-lesson .brand-area {
+      min-width: 0;
+      align-items: center;
+    }
+    body.viewing-lesson .brand-logo,
+    body.viewing-lesson .sync-badge,
+    body.viewing-lesson .brand-subtitle,
+    body.viewing-lesson .header-actions {
+      display: none !important;
+    }
+    body.viewing-lesson .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.viewing-lesson .brand-title::before {
+      content: "←";
+      font-size: 15px;
+      color: #4f46e5;
+      font-weight: 700;
+    }
+    body.viewing-lesson .viewer-bar {
+      display: none !important;
+    }
+    body.viewing-lesson .lesson-viewer-shell {
+      padding: 0;
+      max-width: 100%;
+    }
+    body.viewing-lesson .lesson-iframe {
+      height: calc(100dvh - 38px);
+      min-height: calc(100vh - 38px);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .lesson-viewer-shell:not(.open) {
+      padding: 10px 10px 20px;
     }
   }
 
@@ -1469,6 +1517,7 @@
     const viewerShell = document.getElementById("lesson-viewer-shell");
     const mainList = document.getElementById("hub-main-list");
     if (viewerShell && viewerShell.classList.contains("open")) {
+      document.body.classList.remove("viewing-lesson");
       viewerShell.classList.remove("open");
       mainList.style.display = "";
       document.getElementById("lesson-viewer-frame").src = "about:blank";
@@ -2028,6 +2077,7 @@
       extLink.href = targetUrlOrHtml;
     }
 
+    document.body.classList.add("viewing-lesson");
     mainList.style.display = "none";
     viewerShell.classList.add("open");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2040,6 +2090,7 @@
 
     if (!viewerShell.classList.contains("open")) return;
 
+    document.body.classList.remove("viewing-lesson");
     viewerShell.classList.remove("open");
     mainList.style.display = "";
     iframe.src = "about:blank";
