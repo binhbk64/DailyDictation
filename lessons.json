@@ -1,21 +1,5 @@
 [
   {
-    "id": "lesson_1797418852084_ox1g",
-    "source": "dailydictation",
-    "title": "Short Talk 23: Welcome to Your Internship",
-    "htmlUrl": "DailyDictation_BBC/luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html",
-    "level": "TOEIC B1",
-    "url": "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
-    "stats": {
-      "words": 11,
-      "phrases": 8,
-      "grammar": 5,
-      "quiz": 6
-    },
-    "status": "Chưa học",
-    "date": ""
-  },
-  {
     "id": "lesson_1797419896701_0w1z",
     "source": "dailydictation",
     "title": "Short Talk 22: Dishwasher Error and Service Request",
@@ -30,6 +14,22 @@
     },
     "status": "Hoàn thành",
     "date": "2026-12-16"
+  },
+  {
+    "id": "lesson_1797418852084_ox1g",
+    "source": "dailydictation",
+    "title": "Short Talk 23: Welcome to Your Internship",
+    "htmlUrl": "DailyDictation_BBC/luy_n_t_v_ng_dictation_short_talk_23_welcome_to_your_internship_fixed.html",
+    "level": "TOEIC B1",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
+    "stats": {
+      "words": 11,
+      "phrases": 8,
+      "grammar": 5,
+      "quiz": 6
+    },
+    "status": "Chưa học",
+    "date": ""
   },
   {
     "id": "lesson_1797415718343_mhtm",
