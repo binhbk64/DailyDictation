@@ -862,34 +862,52 @@
   }
 
   @media (max-width: 768px) {
-    /* Tối giản tuyệt đối giao diện điện thoại khi đang vào xem bài học */
-    body.viewing-lesson .hub-header {
-      padding: 8px 14px;
+    /* Tối giản toàn bộ giao diện điện thoại: cả màn hình chính lẫn khi vào bài học */
+    .hub-header {
+      padding: 10px 14px;
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
     }
-    body.viewing-lesson .hub-header-inner {
+    .hub-header-inner {
       min-height: 28px;
       align-items: center;
+      gap: 8px;
     }
-    body.viewing-lesson .brand-area {
+    .brand-area {
       min-width: 0;
       align-items: center;
     }
-    body.viewing-lesson .brand-logo,
-    body.viewing-lesson .sync-badge,
-    body.viewing-lesson .brand-subtitle,
-    body.viewing-lesson .header-actions {
+    /* Ẩn toàn bộ cụm nút upload/GitHub/JSON, badge đồng bộ, mô tả phụ trên điện thoại */
+    .sync-badge,
+    .brand-subtitle,
+    .header-actions {
       display: none !important;
     }
-    body.viewing-lesson .brand-title {
-      font-size: 16px;
+    body:not(.viewing-lesson) .brand-logo {
+      width: 30px;
+      height: 30px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .brand-title {
+      font-size: 17px;
       font-weight: 800;
       color: #0f172a;
       line-height: 1.2;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    /* Khi vào bài học trên điện thoại: chỉ giữ chữ ← DailyDictation Hub ở trên cùng */
+    body.viewing-lesson .hub-header {
+      padding: 8px 14px;
+    }
+    body.viewing-lesson .brand-logo {
+      display: none !important;
+    }
+    body.viewing-lesson .brand-title {
+      font-size: 16px;
     }
     body.viewing-lesson .brand-title::before {
       content: "←";
@@ -910,6 +928,117 @@
       border: none;
       border-radius: 0;
       box-shadow: none;
+    }
+
+    /* Tối ưu lại phần danh sách & bảng trên điện thoại để không bị chèn chữ */
+    .main-container {
+      padding: 12px 12px 24px;
+    }
+    .sub-toolbar {
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .summary-pills {
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .summary-pill {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .filter-controls {
+      width: 100%;
+      gap: 8px;
+    }
+    .filter-select,
+    .search-input {
+      width: 100%;
+      min-width: 0;
+      font-size: 13px;
+    }
+    .source-tabs {
+      width: 100%;
+      display: flex;
+    }
+    .tab-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    /* Chuyển bảng 7 cột trên điện thoại thành dạng thẻ gọn gàng, dễ bấm học */
+    .table-wrap {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+    table, thead, tbody, th, td, tr {
+      display: block;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr.draggable-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    tbody tr.draggable-row td {
+      border: none;
+      padding: 4px 0;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+    }
+    /* Ẩn cột link gốc dài & tay nắm kéo trên mobile cho thoáng */
+    tbody tr.draggable-row td:nth-child(3),
+    .drag-handle {
+      display: none !important;
+    }
+    /* Dòng 1: Tên bài học nổi bật, dễ chạm */
+    tbody tr.draggable-row td:nth-child(1) {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    /* Dòng 2: Badge trình độ + Trạng thái xếp ngang */
+    tbody tr.draggable-row td:nth-child(2),
+    tbody tr.draggable-row td:nth-child(5) {
+      display: inline-block;
+      width: auto !important;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    /* Dòng 3: Các thẻ số từ/cụm/ngữ pháp/quiz */
+    tbody tr.draggable-row td:nth-child(4) {
+      margin-top: 6px;
+    }
+    /* Dòng cuối: Ngày học & nút thao tác gọn gàng */
+    tbody tr.draggable-row td:nth-child(6) {
+      display: inline-block;
+      width: auto !important;
+      margin-top: 8px;
+    }
+    tbody tr.draggable-row td:nth-child(7) {
+      display: inline-flex;
+      width: auto !important;
+      float: right;
+      margin-top: 8px;
+      text-align: right;
+    }
+    tbody tr.draggable-row::after {
+      content: "";
+      display: table;
+      clear: both;
     }
   }
 
@@ -1173,11 +1302,11 @@
           <div class="form-row-2">
             <div class="form-group">
               <label>GitHub Username / Owner *</label>
-              <input type="text" id="gh-owner" placeholder="VD: vuongthanhbinh" required>
+              <input type="text" id="gh-owner" value="binhbk64" placeholder="VD: binhbk64" required>
             </div>
             <div class="form-group">
               <label>Tên Repository *</label>
-              <input type="text" id="gh-repo" placeholder="VD: english-hub" required>
+              <input type="text" id="gh-repo" value="DailyDictation" placeholder="VD: DailyDictation" required>
             </div>
           </div>
           <div class="form-row-2">
@@ -1186,9 +1315,13 @@
               <input type="text" id="gh-branch" value="main" placeholder="main">
             </div>
             <div class="form-group">
-              <label>Đường dẫn file JSON</label>
-              <input type="text" id="gh-path" value="lessons.json" placeholder="lessons.json">
+              <label>Thư mục chứa bài học HTML</label>
+              <input type="text" id="gh-lessons-dir" value="DailyDictation_BBC" placeholder="VD: DailyDictation_BBC (để trống nếu ở gốc)">
             </div>
+          </div>
+          <div class="form-group">
+            <label>Đường dẫn file JSON đồng bộ</label>
+            <input type="text" id="gh-path" value="lessons.json" placeholder="lessons.json">
           </div>
           <div class="form-group">
             <label>Personal Access Token (Classic hoặc Fine-grained có quyền Contents: Read &amp; Write) *</label>
@@ -1868,15 +2001,20 @@
         : (isBbc ? "B1-B2" : "TOEIC B1");
 
       const extractedStats = extractLessonStatsFromHtml(content, doc);
+      const lessonRelPath = buildLessonHtmlPath(cfg, file.name);
+      await saveHtmlToLocalCache(lessonRelPath, content);
 
-      // Cập nhật nếu trùng tên file hoặc thêm mới nếu chưa có
-      const existingIdx = lessons.findIndex(x => normalizeLessonHtmlUrl(x.htmlUrl || "") === file.name);
+      // Cập nhật nếu trùng tên file (cả bản cũ ở gốc lẫn bản trong thư mục) hoặc thêm mới nếu chưa có
+      const existingIdx = lessons.findIndex(x => {
+        const norm = normalizeLessonHtmlUrl(x.htmlUrl || "");
+        return norm === lessonRelPath || norm.split("/").pop() === file.name;
+      });
       if (existingIdx >= 0) {
         const updatedLesson = {
           ...lessons[existingIdx],
           source: isBbc ? "bbc" : "dailydictation",
           title: rawTitle,
-          htmlUrl: file.name,
+          htmlUrl: lessonRelPath,
           level: detectedLevel,
           url: sourceUrl || lessons[existingIdx].url,
           stats: extractedStats
@@ -1892,7 +2030,7 @@
         addLesson({
           source: isBbc ? "bbc" : "dailydictation",
           title: rawTitle,
-          htmlUrl: file.name,
+          htmlUrl: lessonRelPath,
           level: detectedLevel,
           url: sourceUrl,
           stats: extractedStats,
@@ -1901,15 +2039,15 @@
         });
       }
 
-      // 2. Nếu đã cấu hình GitHub, tự động đẩy luôn file HTML bài học lên repo GitHub
+      // 2. Nếu đã cấu hình GitHub, tự động đẩy luôn file HTML bài học vào thư mục đích (vd: DailyDictation_BBC/...)
       if (canUploadToGh) {
         try {
-          showToast(`Đang tải "${file.name}" lên GitHub...`);
-          const repoFilePath = resolveRepoFilePath(cfg, file.name);
-          await uploadSingleFileToGitHub(cfg, repoFilePath, content, `Add lesson ${file.name} via DailyDictation Hub`);
+          showToast(`Đang tải "${lessonRelPath}" lên GitHub...`);
+          const repoFilePath = resolveRepoFilePath(cfg, lessonRelPath);
+          await uploadSingleFileToGitHub(cfg, repoFilePath, content, `Add lesson ${repoFilePath} via DailyDictation Hub`);
           uploadedCount++;
         } catch (err) {
-          uploadErrors.push(`${file.name}: ${err.message}`);
+          uploadErrors.push(`${lessonRelPath}: ${err.message}`);
         }
       }
     }
@@ -1972,11 +2110,17 @@
   }
 
   /* ===== ĐỒNG BỘ GITHUB API (TẢI & ĐẨY lessons.json) ===== */
+  function normalizeLessonsDir(dir) {
+    if (!dir) return "";
+    return dir.trim().replace(/^\/+|\/+$/g, "");
+  }
+
   function openGithubConfigModal() {
     const cfg = getGhConfig() || {};
-    document.getElementById("gh-owner").value = cfg.owner || "";
-    document.getElementById("gh-repo").value = cfg.repo || "";
+    document.getElementById("gh-owner").value = cfg.owner || "binhbk64";
+    document.getElementById("gh-repo").value = cfg.repo || "DailyDictation";
     document.getElementById("gh-branch").value = cfg.branch || "main";
+    document.getElementById("gh-lessons-dir").value = cfg.lessonsDir !== undefined ? cfg.lessonsDir : "DailyDictation_BBC";
     document.getElementById("gh-path").value = cfg.path || "lessons.json";
     document.getElementById("gh-token").value = cfg.token || "";
     openModal("modal-gh-config");
@@ -1988,6 +2132,7 @@
       owner: document.getElementById("gh-owner").value.trim(),
       repo: document.getElementById("gh-repo").value.trim(),
       branch: document.getElementById("gh-branch").value.trim() || "main",
+      lessonsDir: normalizeLessonsDir(document.getElementById("gh-lessons-dir").value),
       path: document.getElementById("gh-path").value.trim() || "lessons.json",
       token: document.getElementById("gh-token").value.trim()
     };
@@ -2108,11 +2253,23 @@
     showToast(`Đã cập nhật trạng thái: ${item.status}`);
   }
 
+  function getEffectiveLessonsDir(cfg) {
+    if (cfg && typeof cfg.lessonsDir === "string") {
+      return normalizeLessonsDir(cfg.lessonsDir);
+    }
+    return "DailyDictation_BBC";
+  }
+
+  function buildLessonHtmlPath(cfg, fileName) {
+    const cleanName = fileName.split("/").pop();
+    const dir = getEffectiveLessonsDir(cfg);
+    return dir ? `${dir}/${cleanName}` : cleanName;
+  }
+
   function resolveRepoFilePath(cfg, fileName) {
-    const jsonPath = (cfg.path || "lessons.json").trim();
-    const slashIdx = jsonPath.lastIndexOf("/");
-    const baseDir = slashIdx >= 0 ? jsonPath.slice(0, slashIdx + 1) : "";
-    return `${baseDir}${fileName}`;
+    // Nếu fileName đã có đường dẫn thư mục (vd: DailyDictation_BBC/abc.html) thì giữ nguyên
+    if (fileName.includes("/")) return fileName.replace(/^\/+/, "");
+    return buildLessonHtmlPath(cfg, fileName);
   }
 
   async function fetchGitHubFileFresh(cfg, repoFilePath) {
@@ -2322,12 +2479,17 @@
         }
       } catch (_) {}
 
-      // Thử biến thể tên file phổ biến trên server
+      // Thử biến thể đường dẫn (trong thư mục DailyDictation_BBC/ hoặc ở gốc) trên server
+      const cfgNow = getGhConfig();
+      const dirNow = getEffectiveLessonsDir(cfgNow);
+      const baseOnly = rawTarget.split("/").pop();
       const candidates = [
+        dirNow && !rawTarget.startsWith(dirNow + "/") ? `${dirNow}/${baseOnly}` : "",
+        rawTarget.includes("/") ? baseOnly : "",
         rawTarget.replace(/\.html$/i, "_fixed.html"),
         rawTarget.replace(/_fixed\.html$/i, ".html"),
         rawTarget.replace(/_\d+\.html$/i, ".html")
-      ].filter(c => c !== rawTarget);
+      ].filter(c => c && c !== rawTarget);
       for (const cand of candidates) {
         try {
           const candHref = buildSafeHref(cand);
@@ -2344,7 +2506,7 @@
       }
 
       // Nếu GitHub Pages chưa kịp build hoặc file mới nhập từ máy: mở từ bộ nhớ đệm IndexedDB ngay trong khung!
-      const cached = await getHtmlFromLocalCache(rawTarget);
+      const cached = (await getHtmlFromLocalCache(rawTarget)) || (await getHtmlFromLocalCache(baseOnly));
       if (cached) {
         openLessonInViewer(item, cached, true);
         showToast("Đang mở bản đã nhập từ bộ nhớ đệm trình duyệt!");
