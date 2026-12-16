@@ -145,7 +145,6 @@
     line-height: 1.4;
   }
 
-  /* Nhóm nút hành động bên phải header */
   .header-actions {
     display: flex;
     flex-direction: column;
@@ -195,7 +194,6 @@
   .btn-dark-slate { background: var(--dark-btn); color: #ffffff; }
   .btn-dark-slate:hover:not(:disabled) { background: var(--dark-hover); }
 
-  /* Dropdown JSON */
   .json-dropdown {
     position: relative;
     display: inline-block;
@@ -311,7 +309,6 @@
   }
   .search-input { min-width: 220px; }
 
-  /* Thanh chuyển tab 2 nguồn */
   .source-tabs {
     display: inline-flex;
     align-items: center;
@@ -371,7 +368,6 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
   }
 
-  /* Bảng dữ liệu */
   .table-wrap {
     overflow-x: auto;
     background: #ffffff;
@@ -712,7 +708,6 @@
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   }
 
-  /* Nút làm mới danh sách gọn trên mobile */
   .mobile-refresh-btn {
     display: none;
   }
@@ -1009,7 +1004,7 @@
         </a>
       </div>
     </div>
-    <iframe id="lesson-viewer-frame" class="lesson-iframe" title="Nội dung bài học"></iframe>
+    <iframe id="lesson-viewer-frame" class="lesson-iframe" allow="autoplay; fullscreen" title="Nội dung bài học"></iframe>
   </section>
 
   <!-- ===== MODAL 1: THÊM LINK HỌC ===== -->
@@ -1936,7 +1931,33 @@
   let activeViewerLessonId = null;
   let activeViewerBlobUrl = null;
 
+  function isMobileDevice() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
+  }
+
+  // Mở khóa AudioContext & Web Speech API trên iOS Safari ngay khi chạm mở bài
+  function unlockMobileAudio() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
+    } catch (_) {}
+  }
+
   function openLessonInViewer(item, targetUrlOrHtml, isHtmlContent = false) {
+    unlockMobileAudio();
+
+    // Trên iPhone/Android: điều hướng trực tiếp sang trang bài học để iOS Safari cấp quyền phát âm thanh (Web Speech API & Audio) đầy đủ
+    if (isMobileDevice() && !isHtmlContent && targetUrlOrHtml && targetUrlOrHtml !== "#") {
+      window.location.href = targetUrlOrHtml;
+      return;
+    }
+
     const mainList = document.getElementById("hub-main-list");
     const viewerShell = document.getElementById("lesson-viewer-shell");
     const iframe = document.getElementById("lesson-viewer-frame");
@@ -2148,18 +2169,15 @@
     }
   }
 
-  /* ===== TỰ ĐỘNG TẢI lessons.json TỪ GITHUB PAGES / RAW GITHUB KHI MỞ TRÊN ĐIỆN THOẠI ===== */
   async function autoSyncFromPublicJson(manualTrigger = false) {
     if (!/^https?:$/i.test(window.location.protocol)) return;
 
     const cfg = getGhConfig();
-    // Nếu trên thiết bị này đang có thay đổi cục bộ chưa đẩy lên GitHub thì không tự ghi đè
     if (!manualTrigger && hasUnsyncedChanges) return;
 
     const ts = Date.now();
     const candidateUrls = [`./lessons.json?t=${ts}`];
 
-    // Suy đoán thêm URL raw.githubusercontent.com để vượt qua độ trễ cache 1-2 phút của GitHub Pages CDN
     const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
     if (hostMatch) {
       const owner = (cfg && cfg.owner) || hostMatch[1];
@@ -2177,7 +2195,6 @@
         const parsed = await res.json();
         if (!Array.isArray(parsed) || parsed.length === 0) continue;
 
-        // Giữ lại trạng thái/ngày học đã đánh dấu cục bộ trên điện thoại nếu bài đó đã tồn tại
         const localMap = new Map(lessons.map(item => [item.id, item]));
         lessons = parsed.map(remoteItem => {
           const localItem = localMap.get(remoteItem.id);
