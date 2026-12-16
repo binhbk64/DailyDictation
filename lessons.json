@@ -6,7 +6,7 @@
     "category": "TOEIC Listening",
     "level": "B1",
     "status": "in_progress",
-    "pinned": false,
+    "pinned": true,
     "addedAt": 1797326670525,
     "createdAt": "2026-12-15",
     "vocab": [
@@ -327,7 +327,8 @@
         "explanation": "Đáp án đúng: (A) dedicated — Tính từ dedicated (tận tụy, hết lòng) phù hợp nhất về nghĩa để miêu tả một trưởng nhóm luôn nỗ lực giúp nhân viên đạt chỉ tiêu."
       }
     ],
-    "rawHtml": null
+    "rawHtml": null,
+    "pinnedAt": 1797389597285
   },
   {
     "id": "lesson_1797250009619_gbiu",
@@ -336,7 +337,7 @@
     "category": "TOEIC Listening",
     "level": "B1",
     "status": "done",
-    "pinned": false,
+    "pinned": true,
     "addedAt": 1797250009619,
     "createdAt": "2026-12-14",
     "vocab": [
@@ -697,7 +698,8 @@
         "explanation": "Đáp án đúng: (C) available — Tính từ available (rảnh, có mặt để hỗ trợ) phù hợp hoàn hảo với ngữ cảnh hỏi thời điểm kỹ thuật viên có thể đến kiểm tra máy."
       }
     ],
-    "rawHtml": null
+    "rawHtml": null,
+    "pinnedAt": 1797389598883
   },
   {
     "id": "lesson_1797238561825_r2nr",
