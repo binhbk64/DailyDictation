@@ -1390,8 +1390,16 @@
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
 
+    const cfg = getGhConfig();
+    const canUploadToGh = Boolean(cfg && cfg.token && cfg.owner && cfg.repo);
+    let uploadedCount = 0;
+    let uploadErrors = [];
+
     for (const file of files) {
       const content = await file.text();
+      // 1. Lưu ngay vào IndexedDB để bấm mở được tức thì trên máy này (kể cả khi GitHub Pages chưa build xong hoặc mở file offline)
+      await saveHtmlToLocalCache(file.name, content);
+
       const doc = new DOMParser().parseFromString(content, "text/html");
       const rawTitle = (doc.querySelector("h1")?.textContent || doc.title || file.name.replace(/\.html?$/i, "")).trim();
       const headerSection = content.split(/<footer/i)[0];
@@ -1409,20 +1417,58 @@
 
       const extractedStats = extractLessonStatsFromHtml(content, doc);
 
-      addLesson({
-        source: isBbc ? "bbc" : "dailydictation",
-        title: rawTitle,
-        htmlUrl: file.name,
-        level: detectedLevel,
-        url: sourceUrl,
-        stats: extractedStats,
-        status: "Chưa học",
-        date: ""
-      });
+      // Cập nhật nếu trùng tên file hoặc thêm mới nếu chưa có
+      const existingIdx = lessons.findIndex(x => normalizeLessonHtmlUrl(x.htmlUrl || "") === file.name);
+      if (existingIdx >= 0) {
+        lessons[existingIdx] = {
+          ...lessons[existingIdx],
+          source: isBbc ? "bbc" : "dailydictation",
+          title: rawTitle,
+          htmlUrl: file.name,
+          level: detectedLevel,
+          url: sourceUrl || lessons[existingIdx].url,
+          stats: extractedStats
+        };
+        saveLessons(true);
+        filterLessons(lessons[existingIdx].source);
+      } else {
+        addLesson({
+          source: isBbc ? "bbc" : "dailydictation",
+          title: rawTitle,
+          htmlUrl: file.name,
+          level: detectedLevel,
+          url: sourceUrl,
+          stats: extractedStats,
+          status: "Chưa học",
+          date: ""
+        });
+      }
+
+      // 2. Nếu đã cấu hình GitHub, tự động đẩy luôn file HTML bài học lên repo GitHub
+      if (canUploadToGh) {
+        try {
+          showToast(`Đang tải "${file.name}" lên GitHub...`);
+          const repoFilePath = resolveRepoFilePath(cfg, file.name);
+          await uploadSingleFileToGitHub(cfg, repoFilePath, content, `Add lesson ${file.name} via DailyDictation Hub`);
+          uploadedCount++;
+        } catch (err) {
+          uploadErrors.push(`${file.name}: ${err.message}`);
+        }
+      }
     }
 
     e.target.value = "";
-    showToast(`Đã nhập ${files.length} trang HTML vào danh sách!`);
+
+    if (canUploadToGh) {
+      if (uploadErrors.length === 0) {
+        await pushToGitHub();
+        showToast(`Đã nhập & đẩy ${uploadedCount} file HTML + lessons.json lên GitHub!`);
+      } else {
+        showToast(`Đã lưu cục bộ, nhưng lỗi đẩy GitHub: ${uploadErrors[0]}`);
+      }
+    } else {
+      showToast(`Đã nhập ${files.length} trang HTML (bấm vào tên bài để mở ngay)!`);
+    }
   }
 
   /* ===== JSON MENU EXPORT / IMPORT ===== */
@@ -1492,6 +1538,106 @@
     closeModal("modal-gh-config");
     updateSyncBadge();
     showToast("Đã lưu cấu hình GitHub!");
+  }
+
+  /* ===== BỘ NHỚ ĐỆM HTML CỤC BỘ (INDEXEDDB) & ĐẨY FILE HTML LÊN GITHUB ===== */
+  const HTML_CACHE_DB = "dd_hub_html_cache_v1";
+  const HTML_CACHE_STORE = "html_files";
+
+  function openHtmlCacheDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("IndexedDB không khả dụng"));
+      const req = indexedDB.open(HTML_CACHE_DB, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(HTML_CACHE_STORE)) {
+          db.createObjectStore(HTML_CACHE_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveHtmlToLocalCache(fileName, content) {
+    if (!fileName || !content) return;
+    try {
+      const db = await openHtmlCacheDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(HTML_CACHE_STORE, "readwrite");
+        tx.objectStore(HTML_CACHE_STORE).put(content, fileName);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  async function getHtmlFromLocalCache(fileName) {
+    if (!fileName) return null;
+    try {
+      const db = await openHtmlCacheDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(HTML_CACHE_STORE, "readonly");
+        const req = tx.objectStore(HTML_CACHE_STORE).get(fileName);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function openHtmlContentInNewTab(htmlContent) {
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const blobUrl = URL.createObjectURL(blob);
+    window.open(blobUrl, "_blank", "noopener");
+  }
+
+  function resolveRepoFilePath(cfg, fileName) {
+    const jsonPath = (cfg.path || "lessons.json").trim();
+    const slashIdx = jsonPath.lastIndexOf("/");
+    const baseDir = slashIdx >= 0 ? jsonPath.slice(0, slashIdx + 1) : "";
+    return `${baseDir}${fileName}`;
+  }
+
+  async function uploadSingleFileToGitHub(cfg, repoFilePath, textContent, commitMessage) {
+    const branch = cfg.branch || "main";
+    const encodedPath = repoFilePath.split("/").map(encodeURIComponent).join("/");
+    const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}`;
+
+    let sha = undefined;
+    const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (checkRes.ok) {
+      const existing = await checkRes.json();
+      sha = existing.sha;
+    }
+
+    const payload = {
+      message: commitMessage,
+      content: utf8ToBase64(textContent),
+      branch: branch
+    };
+    if (sha) payload.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!putRes.ok) {
+      const errBody = await putRes.json().catch(() => ({}));
+      throw new Error(errBody.message || `HTTP ${putRes.status}`);
+    }
   }
 
   function utf8ToBase64(str) {
@@ -1644,18 +1790,26 @@
       showToast("Bài này chưa có đường dẫn file HTML!");
       return false;
     }
+
+    // Nếu là link web ngoài đầy đủ (http/https) thì mở bình thường
+    if (/^https?:/i.test(rawTarget)) {
+      return true;
+    }
+
     const safeHref = buildSafeHref(rawTarget);
-    // Trên HTTP/HTTPS (GitHub Pages hoặc Live Server), kiểm tra nhanh HEAD để tránh trang trắng 404
-    if (/^https?:$/i.test(window.location.protocol) && !/^https?:/i.test(rawTarget)) {
+
+    // Trường hợp chạy trên HTTP/HTTPS (GitHub Pages / Live Server)
+    if (/^https?:$/i.test(window.location.protocol)) {
       e.preventDefault();
       try {
-        const res = await fetch(safeHref, { method: "HEAD" });
+        const res = await fetch(safeHref, { method: "HEAD", cache: "no-store" });
         if (res.ok) {
           window.open(safeHref, "_blank", "noopener");
           return false;
         }
       } catch (_) {}
-      // Thử tìm biến thể tên file phổ biến nếu file chưa khớp hậu tố
+
+      // Thử biến thể tên file phổ biến trên server
       const candidates = [
         rawTarget.replace(/\.html$/i, "_fixed.html"),
         rawTarget.replace(/_fixed\.html$/i, ".html"),
@@ -1664,7 +1818,7 @@
       for (const cand of candidates) {
         try {
           const candHref = buildSafeHref(cand);
-          const r = await fetch(candHref, { method: "HEAD" });
+          const r = await fetch(candHref, { method: "HEAD", cache: "no-store" });
           if (r.ok) {
             item.htmlUrl = cand;
             saveLessons(true);
@@ -1675,10 +1829,28 @@
           }
         } catch (_) {}
       }
+
+      // Nếu GitHub Pages chưa kịp build hoặc file mới nhập từ máy: mở từ bộ nhớ đệm IndexedDB!
+      const cached = await getHtmlFromLocalCache(rawTarget);
+      if (cached) {
+        openHtmlContentInNewTab(cached);
+        showToast("Đang mở bản đã nhập từ bộ nhớ đệm trình duyệt!");
+        return false;
+      }
+
       openEditLessonModal(id);
-      showToast(`Không tìm thấy file "${rawTarget}" trên máy chủ. Hãy kiểm tra lại tên file!`);
+      showToast(`Chưa có file "${rawTarget}" trên GitHub. Hãy dùng "Nhập trang HTML" để đẩy file lên!`);
       return false;
     }
+
+    // Trường hợp mở file trực tiếp từ ổ cứng (file://)
+    const cachedLocal = await getHtmlFromLocalCache(rawTarget);
+    if (cachedLocal) {
+      e.preventDefault();
+      openHtmlContentInNewTab(cachedLocal);
+      return false;
+    }
+
     return true;
   }
 
