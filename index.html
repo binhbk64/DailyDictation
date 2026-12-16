@@ -2064,42 +2064,67 @@
     return `${baseDir}${fileName}`;
   }
 
-  async function uploadSingleFileToGitHub(cfg, repoFilePath, textContent, commitMessage) {
+  async function fetchGitHubFileFresh(cfg, repoFilePath) {
+    const branch = cfg.branch || "main";
+    const encodedPath = repoFilePath.split("/").map(encodeURIComponent).join("/");
+    // Phá cache 60s của GitHub Contents API bằng timestamp & cache: "no-store"
+    const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+
+    const res = await fetch(apiUrl, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      }
+    });
+
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.message || `HTTP ${res.status}`);
+    }
+    return await res.json();
+  }
+
+  async function uploadSingleFileToGitHub(cfg, repoFilePath, textContent, commitMessage, maxRetries = 4) {
     const branch = cfg.branch || "main";
     const encodedPath = repoFilePath.split("/").map(encodeURIComponent).join("/");
     const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}`;
 
-    let sha = undefined;
-    const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-      headers: {
-        "Authorization": `Bearer ${cfg.token}`,
-        "Accept": "application/vnd.github+json"
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      const existing = await fetchGitHubFileFresh(cfg, repoFilePath);
+      const payload = {
+        message: commitMessage,
+        content: utf8ToBase64(textContent),
+        branch: branch
+      };
+      if (existing && existing.sha) {
+        payload.sha = existing.sha;
       }
-    });
-    if (checkRes.ok) {
-      const existing = await checkRes.json();
-      sha = existing.sha;
-    }
 
-    const payload = {
-      message: commitMessage,
-      content: utf8ToBase64(textContent),
-      branch: branch
-    };
-    if (sha) payload.sha = sha;
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        body: JSON.stringify(payload)
+      });
 
-    const putRes = await fetch(apiUrl, {
-      method: "PUT",
-      headers: {
-        "Authorization": `Bearer ${cfg.token}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
+      if (putRes.ok) {
+        return await putRes.json();
+      }
 
-    if (!putRes.ok) {
       const errBody = await putRes.json().catch(() => ({}));
+      // Tự động chờ và thử lại nếu gặp HTTP 409 Conflict (lệch SHA do CDN chưa đồng bộ kịp)
+      if (putRes.status === 409 && attempt < maxRetries) {
+        await new Promise(r => setTimeout(r, 450 * attempt));
+        continue;
+      }
       throw new Error(errBody.message || `HTTP ${putRes.status}`);
     }
   }
@@ -2128,15 +2153,8 @@
     const btn = document.getElementById("btn-pull-gh");
     btn.disabled = true;
     try {
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch || "main")}`;
-      const res = await fetch(apiUrl, {
-        headers: {
-          "Authorization": `Bearer ${cfg.token}`,
-          "Accept": "application/vnd.github+json"
-        }
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const data = await fetchGitHubFileFresh(cfg, cfg.path || "lessons.json");
+      if (!data) throw new Error("Không tìm thấy file lessons.json trên GitHub");
       const decoded = base64ToUtf8(data.content);
       const parsed = JSON.parse(decoded);
       if (!Array.isArray(parsed)) throw new Error("Nội dung lessons.json không phải mảng");
@@ -2165,43 +2183,12 @@
     const btn = document.getElementById("btn-push-gh");
     btn.disabled = true;
     try {
-      const branch = cfg.branch || "main";
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
-
-      // Lấy SHA hiện tại của file (nếu file đã tồn tại trên repo)
-      let sha = undefined;
-      const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-        headers: {
-          "Authorization": `Bearer ${cfg.token}`,
-          "Accept": "application/vnd.github+json"
-        }
-      });
-      if (checkRes.ok) {
-        const existing = await checkRes.json();
-        sha = existing.sha;
-      }
-
-      const payload = {
-        message: `Update ${cfg.path} via DailyDictation Hub`,
-        content: utf8ToBase64(JSON.stringify(lessons, null, 2)),
-        branch: branch
-      };
-      if (sha) payload.sha = sha;
-
-      const putRes = await fetch(apiUrl, {
-        method: "PUT",
-        headers: {
-          "Authorization": `Bearer ${cfg.token}`,
-          "Accept": "application/vnd.github+json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!putRes.ok) {
-        const errBody = await putRes.json().catch(() => ({}));
-        throw new Error(errBody.message || `HTTP ${putRes.status}`);
-      }
+      await uploadSingleFileToGitHub(
+        cfg,
+        cfg.path || "lessons.json",
+        JSON.stringify(lessons, null, 2),
+        `Update ${cfg.path || "lessons.json"} via DailyDictation Hub`
+      );
 
       hasUnsyncedChanges = false;
       updateSyncBadge("synced", "Đã đồng bộ 2 chiều");
