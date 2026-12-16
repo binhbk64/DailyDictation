@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Từ Vựng Dictation: Conversation 27 - Student Receptionist Job Inquiry</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono cho phiên âm -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast / Thông báo trạng thái (thay thế hoàn toàn alert) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+            TOEIC Listening • Vocab level: B1
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Conversation 27: Student Receptionist Job Inquiry
+          </h1>
+          <p class="text-sm text-slate-500 mt-1">
+            Bấm trực tiếp vào <span class="font-medium text-indigo-600">nút loa</span> để nghe phát âm tiếng Anh-Mỹ: ưu tiên <span class="font-medium text-sky-700">Cambridge US Audio</span> cho từ đơn và <span class="font-medium text-indigo-700">Web Speech en-US</span> cho cụm từ.
+          </p>
+        </div>
+
+        <!-- Huy hiệu trạng thái âm thanh -->
+        <div id="speech-status-badge" class="self-start md:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium transition-colors">
+          <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <span id="speech-status-text">Sẵn sàng: Cambridge US + en-US</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Thanh điều khiển phía trên bảng (Control Bar) -->
+    <section aria-label="Bảng điều khiển âm thanh" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        
+        <!-- Nhóm nút Play All / Stop -->
+        <div class="lg:col-span-4 flex flex-wrap items-center gap-2.5">
+          <button id="btn-play-all" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+            </svg>
+            <span>Nghe tất cả</span>
+          </button>
+
+          <button id="btn-stop" type="button" disabled class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-semibold text-sm transition disabled:opacity-60 disabled:cursor-not-allowed enabled:bg-rose-50 enabled:text-rose-600 enabled:border-rose-200 enabled:hover:bg-rose-100 enabled:cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/>
+            </svg>
+            <span>Dừng</span>
+          </button>
+        </div>
+
+        <!-- Nhóm chọn tốc độ đọc (Speech Rate) -->
+        <div class="lg:col-span-4 flex items-center justify-between sm:justify-start gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200/80">
+          <span class="text-xs font-semibold text-slate-600 pl-2 whitespace-nowrap">Tốc độ đọc:</span>
+          <div class="inline-flex rounded-lg bg-slate-200/70 p-1 w-full sm:w-auto" role="group" aria-label="Chọn tốc độ đọc">
+            <button type="button" data-rate="0.75" class="rate-btn flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+              🐢 Chậm (0.75x)
+            </button>
+            <button type="button" data-rate="1.0" class="rate-btn flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition bg-white text-indigo-700 shadow-sm cursor-pointer">
+              ⚡ Thường (1.0x)
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ chọn giọng đọc (Voice Selector en-US) -->
+        <div class="lg:col-span-4 flex flex-col sm:flex-row sm:items-center gap-2">
+          <label for="voice-select" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Giọng Web Speech:</label>
+          <select id="voice-select" class="w-full text-xs sm:text-sm bg-white border border-slate-300 text-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 truncate">
+            <option value="">Đang tải danh sách giọng en-US...</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Hàng điều khiển phụ: Chế độ luyện chép chính tả (Dictation Test Mode) & Tùy chọn nghỉ -->
+      <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-dictation-mode" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+            <span id="dictation-mode-label">Chế độ tập chép chính tả: Tắt</span>
+          </button>
+
+          <div id="dictation-score-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+            <span>Đúng:</span>
+            <span id="dictation-score-text">0 / 21</span>
+          </div>
+
+          <button id="btn-clear-all-dictation" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 text-xs font-semibold transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Xóa tất cả bài làm</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <label for="pause-duration" class="font-medium whitespace-nowrap">Khoảng nghỉ "Nghe tất cả":</label>
+          <select id="pause-duration" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="800">0.8 giây (Nghe lướt)</option>
+            <option value="1500" selected>1.5 giây (Nhẩm theo)</option>
+            <option value="3000">3.0 giây (Kịp chép tay)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs chuyển đổi 3 phần dữ liệu -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+      <div class="inline-flex flex-wrap p-1 bg-slate-200/70 rounded-xl self-start gap-1" role="tablist">
+        <button id="tab-all" role="tab" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm cursor-pointer">
+          Tất cả (<span id="count-all">21</span>)
+        </button>
+        <button id="tab-vocab" role="tab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+          Từ vựng trọng tâm • Cambridge US (<span id="count-vocab">13</span>)
+        </button>
+        <button id="tab-phrases" role="tab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+          Cụm từ thông dụng • Web Speech en-US (<span id="count-phrases">8</span>)
+        </button>
+      </div>
+
+      <!-- Ô tìm kiếm nhanh trong tab hiện tại -->
+      <div class="relative w-full md:w-64">
+        <input id="search-input" type="text" placeholder="Lọc nhanh từ hoặc nghĩa..." class="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Khu vực hiển thị Bảng từ vựng / cụm từ -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/90 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th class="py-3.5 px-4 w-20 text-center">Nghe</th>
+              <th class="py-3.5 px-4 min-w-[210px]">Từ / Cụm từ</th>
+              <th class="py-3.5 px-4 min-w-[155px]">Phiên âm (US)</th>
+              <th class="py-3.5 px-4 w-28">Từ loại</th>
+              <th class="py-3.5 px-4 min-w-[190px]">Nghĩa tiếng Việt</th>
+              <th class="py-3.5 px-4 min-w-[240px]">Ghi chú nghe &amp; chính tả</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body" class="divide-y divide-slate-100 text-sm">
+            <!-- Dữ liệu được render bằng JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Trạng thái trống khi tìm kiếm không khớp -->
+      <div id="empty-state" class="hidden py-12 px-4 text-center">
+        <p class="text-slate-500 text-sm">Không tìm thấy từ vựng hoặc cụm từ nào khớp với từ khóa tìm kiếm.</p>
+      </div>
+    </section>
+
+    <!-- Section: Mẹo nghe nối âm & biến âm trong bài -->
+    <section aria-label="Mẹo nghe nối âm và biến âm" class="bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/80 rounded-2xl border border-indigo-100 p-4 sm:p-6 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-3">
+        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Mẹo nghe nối âm &amp; biến âm trong Conversation 27</h2>
+          <p class="text-xs text-slate-500">Nắm trước các điểm nối âm giọng Mỹ (Connected Speech) để không bị gõ thiếu từ khi chép chính tả</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="font-bold text-indigo-700 mb-1">1. I saw on <span class="font-mono font-normal text-slate-500">/aɪ sɔː‿wɑːn/</span></div>
+          <p class="text-slate-600 leading-relaxed">Nối âm <code class="text-slate-700">/w/</code> nhẹ giữa nguyên âm cuối của <em>saw</em> và nguyên âm đầu của <em>on</em>.</p>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="font-bold text-indigo-700 mb-1">2. looking to hire <span class="font-mono font-normal text-slate-500">/ˈlʊk.ɪŋ tə ˈhaɪr/</span></div>
+          <p class="text-slate-600 leading-relaxed">Giới từ <em>to</em> đọc giảm âm nhanh thành <code class="text-slate-700">/tə/</code> (<em>looking-tə-hire</em>).</p>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="font-bold text-indigo-700 mb-1">3. haven't filled <span class="font-mono font-normal text-slate-500">/ˈhæv.ənt fɪld/</span></div>
+          <p class="text-slate-600 leading-relaxed">Chữ <strong>t</strong> cuối <em>haven't</em> bị chặn hơi (unreleased <code class="text-slate-700">/t/</code>), nghe gần như <em>haven' filled</em>.</p>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="font-bold text-indigo-700 mb-1">4. fill out an application <span class="font-mono font-normal text-slate-500">/fɪl‿aʊt‿ən‿ˌæp.../</span></div>
+          <p class="text-slate-600 leading-relaxed">Nối âm liên hoàn: <em>fi-lau-tə-nap-li-ca-tion</em>, chữ <strong>t</strong> trong <em>out</em> nối sang <em>an</em>.</p>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="font-bold text-indigo-700 mb-1">5. amount of credit hours <span class="font-mono font-normal text-slate-500">/əˈmaʊn.t̬əv ˈkred.ɪt.../</span></div>
+          <p class="text-slate-600 leading-relaxed">Chữ <strong>t</strong> cuối <em>amount</em> biến thành Flap T nối sang <em>of</em> (<code class="text-slate-700">/əv/</code>), nghe lướt như <em>amoun-də credit hours</em>.</p>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="font-bold text-indigo-700 mb-1">6. as much as / works with <span class="font-mono font-normal text-slate-500">/mʌtʃ‿əz/ • /wɝːks‿wɪð/</span></div>
+          <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/tʃ/</code> cuối <em>much</em> nối sang <em>as</em>; âm <code class="text-slate-700">/s/</code> cuối <em>works</em> nối thẳng sang <em>with</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ô nhập nhanh từ mới ở cuối trang -->
+    <section aria-label="Thêm từ mới" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Thêm nhanh từ / cụm từ mới vào phiên học</h2>
+          <p class="text-xs text-slate-500">Từ đơn sẽ tự động ưu tiên phát âm từ Cambridge Dictionary (US); cụm từ sẽ đọc bằng Web Speech API (en-US).</p>
+        </div>
+      </div>
+
+      <form id="add-word-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-3">
+          <label for="new-word" class="sr-only">Từ hoặc cụm từ tiếng Anh</label>
+          <input id="new-word" type="text" required placeholder="Từ / cụm từ (VD: inquiry) *" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="lg:col-span-2">
+          <label for="new-ipa" class="sr-only">Phiên âm IPA</label>
+          <input id="new-ipa" type="text" placeholder="Phiên âm (tùy chọn)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="lg:col-span-2">
+          <label for="new-pos" class="sr-only">Từ loại</label>
+          <select id="new-pos" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="n">n (Danh từ)</option>
+            <option value="v">v (Động từ)</option>
+            <option value="adj">adj (Tính từ)</option>
+            <option value="adv">adv (Trạng từ)</option>
+            <option value="n.phr">n.phr (Cụm danh từ)</option>
+            <option value="v.phr">v.phr (Cụm động từ)</option>
+            <option value="phr.v">phr.v (Phrasal verb)</option>
+            <option value="prep.phr">prep.phr (Cụm giới từ)</option>
+          </select>
+        </div>
+        <div class="lg:col-span-3">
+          <label for="new-meaning" class="sr-only">Nghĩa tiếng Việt</label>
+          <input id="new-meaning" type="text" placeholder="Nghĩa tiếng Việt (VD: sự thắc mắc)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="lg:col-span-2">
+          <button type="submit" class="w-full h-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm transition cursor-pointer">
+            <span>+ Thêm &amp; Nghe</span>
+          </button>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-12">
+          <label for="new-note" class="sr-only">Ghi chú nghe & chính tả</label>
+          <input id="new-note" type="text" placeholder="Ghi chú nghe & chính tả (tùy chọn, VD: Trọng âm âm tiết 2, nối âm...)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
+    Hỗ trợ luyện nghe chép chính tả tiếng Anh • Kết hợp âm thanh từ <code class="text-slate-500">dictionary.cambridge.org</code> (US) và Web Speech API (<code class="text-slate-500">en-US</code>).
+  </footer>
+
+  <script>
+    /**
+     * DỮ LIỆU TỪ VỰNG & CỤM TỪ (BÀI TOEIC CONVERSATION 27 - STUDENT RECEPTIONIST JOB INQUIRY)
+     */
+    const initialData = {
+      vocab: [
+        {
+          id: 'v1',
+          word: 'receptionist',
+          cambridgeSlug: 'receptionist',
+          ipa: '/rɪˈsep.ʃən.ɪst/',
+          pos: 'n',
+          meaning: 'nhân viên lễ tân',
+          note: 'Trọng âm rơi vào âm tiết 2 (-cep-), âm cuối -ist đọc nhẹ.'
+        },
+        {
+          id: 'v2',
+          word: 'position',
+          cambridgeSlug: 'position',
+          ipa: '/pəˈzɪʃ.ən/',
+          pos: 'n',
+          meaning: 'vị trí (công việc)',
+          note: 'Âm đầu /pə/ đọc lướt rất nhẹ, trọng âm rơi vào -zi-.'
+        },
+        {
+          id: 'v3',
+          word: 'application',
+          cambridgeSlug: 'application',
+          ipa: '/ˌæp.ləˈkeɪ.ʃən/',
+          pos: 'n',
+          meaning: 'đơn xin việc / hồ sơ',
+          note: 'Xuất hiện 3 lần trong bài (cả dạng số ít và số nhiều applications).'
+        },
+        {
+          id: 'v4',
+          word: 'conduct',
+          cambridgeSlug: 'conduct',
+          ipa: '/kənˈdʌkt/',
+          pos: 'v',
+          meaning: 'tiến hành, tổ chức',
+          note: 'Động từ nên trọng âm rơi vào âm tiết 2 (-duct), âm đầu đọc /kən/.'
+        },
+        {
+          id: 'v5',
+          word: 'guarantee',
+          cambridgeSlug: 'guarantee',
+          ipa: '/ˌɡer.ənˈtiː/',
+          pos: 'v',
+          meaning: 'đảm bảo, cam kết',
+          note: 'Dễ viết sai chính tả ở cụm gua- và hai chữ -ee ở cuối.'
+        },
+        {
+          id: 'v6',
+          word: 'flexibility',
+          cambridgeSlug: 'flexibility',
+          ipa: '/ˌflek.səˈbɪl.ə.ti/',
+          pos: 'n',
+          meaning: 'sự linh hoạt (về giờ giấc)',
+          note: 'Trọng âm rơi vào -bil-, chữ t ở cuối thường đọc thành âm Flap T (/di/).'
+        },
+        {
+          id: 'v7',
+          word: 'concerned',
+          cambridgeSlug: 'concerned',
+          ipa: '/kənˈsɝːnd/',
+          pos: 'adj',
+          meaning: 'lo ngại, băn khoăn',
+          note: 'Có âm -ed /d/ ở cuối nối với từ theo sau.'
+        },
+        {
+          id: 'v8',
+          word: 'occasionally',
+          cambridgeSlug: 'occasionally',
+          ipa: '/əˈkeɪ.ʒən.əl.i/',
+          pos: 'adv',
+          meaning: 'thỉnh thoảng',
+          note: 'Chú ý chính tả: hai chữ c (cc), một chữ s (s), hai chữ l (ll).'
+        },
+        {
+          id: 'v9',
+          word: 'attach',
+          cambridgeSlug: 'attach',
+          ipa: '/əˈtætʃ/',
+          pos: 'v',
+          meaning: 'đính kèm',
+          note: 'Âm cuối là /tʃ/ (chờ nặng), dễ nghe nhầm nếu không để ý.'
+        },
+        {
+          id: 'v10',
+          word: 'semester',
+          cambridgeSlug: 'semester',
+          ipa: '/səˈmes.tɚ/',
+          pos: 'n',
+          meaning: 'học kỳ',
+          note: 'Trong bài dùng dạng sở hữu cách: semester\'s (/səˈmes.tɚz/).'
+        },
+        {
+          id: 'v11',
+          word: 'determine',
+          cambridgeSlug: 'determine',
+          ipa: '/dɪˈtɝː.mɪn/',
+          pos: 'v',
+          meaning: 'xác định, quyết định',
+          note: 'Đuôi -mine đọc là /mɪn/, không đọc là /maɪn/.'
+        },
+        {
+          id: 'v12',
+          word: 'optimal',
+          cambridgeSlug: 'optimal',
+          ipa: '/ˈɑːp.tə.məl/',
+          pos: 'adj',
+          meaning: 'tối ưu, phù hợp nhất',
+          note: 'Trọng âm rơi vào âm tiết đầu tiên (/ˈɑːp/).'
+        },
+        {
+          id: 'v13',
+          word: 'workload',
+          cambridgeSlug: 'workload',
+          ipa: '/ˈwɝːk.loʊd/',
+          pos: 'n',
+          meaning: 'khối lượng công việc',
+          note: 'Từ ghép giữa work + load (viết liền một từ).'
+        }
+      ],
+      phrases: [
+        {
+          id: 'p1',
+          word: 'online job board',
+          ipa: '/ˈɑːn.laɪn dʒɑːb bɔːrd/',
+          pos: 'n.phr',
+          meaning: 'bảng tin tuyển dụng trực tuyến',
+          note: 'Cụm danh từ thường gặp trong chủ đề tìm việc/tuyển dụng.'
+        },
+        {
+          id: 'p2',
+          word: 'look to do something',
+          speakText: 'looking to hire',
+          ipa: '/lʊk tə duː ˈsʌm.θɪŋ/',
+          pos: 'v.phr',
+          meaning: 'đang có dự định / tìm kiếm để làm gì (trong bài: looking to hire)',
+          note: 'Từ "to" thường đọc giảm âm thành /tə/ khi nói nhanh.'
+        },
+        {
+          id: 'p3',
+          word: 'fill the position',
+          ipa: '/fɪl ðə pəˈzɪʃ.ən/',
+          pos: 'v.phr',
+          meaning: 'tuyển đủ người vào vị trí / đảm nhận một vai trò (fill one role)',
+          note: 'Động từ "fill" đi với "position" hoặc "role" mang nghĩa tuyển được người.'
+        },
+        {
+          id: 'p4',
+          word: 'look over',
+          ipa: '/lʊk ˈoʊ.vɚ/',
+          pos: 'phr.v',
+          meaning: 'xem xét, duyệt qua (hồ sơ/đơn xin việc)',
+          note: 'Nối âm /k/ của "look" sang /oʊ/ của "over" ("loo-ko-ver").'
+        },
+        {
+          id: 'p5',
+          word: 'conduct the interviews',
+          ipa: '/kənˈdʌkt ði ˈɪn.t̬ɚ.vjuːz/',
+          pos: 'v.phr',
+          meaning: 'tiến hành các buổi phỏng vấn',
+          note: 'Chữ "the" đứng trước nguyên âm /ɪ/ của "interviews" đọc thành /ði/.'
+        },
+        {
+          id: 'p6',
+          word: 'fill out an application',
+          ipa: '/fɪl aʊt ən ˌæp.ləˈkeɪ.ʃən/',
+          pos: 'v.phr',
+          meaning: 'điền đơn xin việc',
+          note: 'Nối âm liên hoàn: /fɪl‿aʊt‿ən‿ˌæp.ləˈkeɪ.ʃən/ (fi-lau-tə-nap-li-ca-tion).'
+        },
+        {
+          id: 'p7',
+          word: 'credit hours',
+          ipa: '/ˈkred.ɪt ˌaʊ.ɚz/',
+          pos: 'n.phr',
+          meaning: 'số tín chỉ (học phần ở đại học Mỹ)',
+          note: 'Chữ "t" cuối "credit" nối sang "hours" tạo âm Flap T (/ˈkred.ɪ.t̬aʊ.ɚz/).'
+        },
+        {
+          id: 'p8',
+          word: 'class schedule',
+          ipa: '/klæs ˈskedʒ.uːl/',
+          pos: 'n.phr',
+          meaning: 'thời khóa biểu / lịch học',
+          note: 'Lưu ý giọng Mỹ đọc "schedule" bắt đầu bằng âm /sk-/ (/ˈskedʒ.uːl/).'
+        }
+      ]
+    };
+
+    /**
+     * TRẠNG THÁI ỨNG DỤNG (STATE)
+     */
+    const state = {
+      activeTab: 'all', // 'all' | 'vocab' | 'phrases'
+      searchQuery: '',
+      speechRate: 1.0,
+      selectedVoiceURI: '',
+      usVoices: [],
+      activeItemId: null,
+      activeEngine: null, // 'cambridge' | 'webspeech'
+      currentAudio: null,
+      cambridgeBlockedWords: new Set(), // Lưu cache các từ không tải được MP3 Cambridge để chuyển tức thì lần sau
+      isPlayingAll: false,
+      playAllTimeout: null,
+      dictationMode: false,
+      dictationInputs: {}, // { [id]: { value: string, status: 'correct' | 'wrong' | 'revealed' | '' } }
+    };
+
+    /**
+     * THAM CHIẾU DOM
+     */
+    const tableBody = document.getElementById('vocab-table-body');
+    const emptyState = document.getElementById('empty-state');
+    const voiceSelect = document.getElementById('voice-select');
+    const btnPlayAll = document.getElementById('btn-play-all');
+    const btnStop = document.getElementById('btn-stop');
+    const searchInput = document.getElementById('search-input');
+    const addWordForm = document.getElementById('add-word-form');
+    const speechStatusBadge = document.getElementById('speech-status-badge');
+    const speechStatusText = document.getElementById('speech-status-text');
+    const btnDictationMode = document.getElementById('btn-dictation-mode');
+    const dictationModeLabel = document.getElementById('dictation-mode-label');
+    const dictationScorePill = document.getElementById('dictation-score-pill');
+    const dictationScoreText = document.getElementById('dictation-score-text');
+    const btnClearAllDictation = document.getElementById('btn-clear-all-dictation');
+    const pauseDurationSelect = document.getElementById('pause-duration');
+
+    /**
+     * HIỂN THỊ THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /**
+     * CẬP NHẬT HUY HIỆU TRẠNG THÁI NGUỒN ÂM THANH TRÊN HEADER
+     */
+    function updateAudioStatusBadge(mode = 'idle', label = '') {
+      if (mode === 'cambridge') {
+        speechStatusBadge.className = 'self-start md:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold transition-colors';
+        speechStatusText.textContent = `Đang phát Cambridge US: "${label}"`;
+      } else if (mode === 'webspeech') {
+        speechStatusBadge.className = 'self-start md:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold transition-colors';
+        speechStatusText.textContent = `Đang đọc Web Speech (en-US): "${label}"`;
+      } else {
+        speechStatusBadge.className = 'self-start md:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium transition-colors';
+        speechStatusText.textContent = 'Sẵn sàng: Cambridge US + en-US';
+      }
+    }
+
+    /**
+     * TẠO URL FILE MP3 PHÁT ÂM GIỌNG MỸ TỪ CAMBRIDGE DICTIONARY
+     * Cấu trúc chuẩn của Cambridge US pronunciation:
+     * https://dictionary.cambridge.org/media/english/us_pron/{1 ký tự đầu}/{3 ký tự đầu}/{5 ký tự đầu}/{từ}.mp3
+     */
+    function buildCambridgeUSAudioURL(word) {
+      const clean = word.trim().toLowerCase().replace(/[^a-z-]/g, '');
+      if (!clean) return null;
+      const p1 = clean.slice(0, 1);
+      const p3 = clean.slice(0, 3).padEnd(3, '_');
+      const p5 = clean.slice(0, 5).padEnd(5, '_');
+      return `https://dictionary.cambridge.org/media/english/us_pron/${p1}/${p3}/${p5}/${clean}.mp3`;
+    }
+
+    /**
+     * TẠO URL TRANG TỪ ĐIỂN CAMBRIDGE ĐỂ MỞ TAB MỚI KHI CẦN
+     */
+    function buildCambridgeDictPageURL(itemOrWord) {
+      const raw = typeof itemOrWord === 'string'
+        ? itemOrWord
+        : (itemOrWord.cambridgeSlug || itemOrWord.word);
+      const slug = raw.trim().toLowerCase().replace(/\s+/g, '-');
+      return `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(slug)}`;
+    }
+
+    /**
+     * KIỂM TRA XEM MỤC NÀY CÓ PHẢI LÀ TỪ ĐƠN HỢP LỆ ĐỂ DÙNG CAMBRIDGE MP3 KHÔNG
+     */
+    function isSingleWordItem(item) {
+      const text = (item.speakText || item.word).trim();
+      return !/\s|\//.test(text) && /^[a-zA-Z-]+$/.test(text);
+    }
+
+    /**
+     * KHỞI TẠO & LỌC GIỌNG ĐỌC EN-US (WEB SPEECH API)
+     */
+    function loadUSVoices() {
+      if (!('speechSynthesis' in window)) {
+        voiceSelect.innerHTML = '<option value="">Trình duyệt không hỗ trợ Web Speech API</option>';
+        return;
+      }
+
+      const allVoices = window.speechSynthesis.getVoices();
+      let filtered = allVoices.filter(v =>
+        v.lang.toLowerCase() === 'en-us' || v.lang.toLowerCase() === 'en_us'
+      );
+
+      if (filtered.length === 0) {
+        filtered = allVoices.filter(v =>
+          v.lang.toLowerCase().startsWith('en') &&
+          (v.name.includes('US') || v.name.includes('United States') || v.name.includes('America'))
+        );
+      }
+
+      if (filtered.length === 0) {
+        filtered = allVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+      }
+
+      const priorityKeywords = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Natural', 'Samantha', 'Ava', 'Allison', 'Zira', 'David'];
+      filtered.sort((a, b) => {
+        const scoreA = priorityKeywords.findIndex(k => a.name.includes(k));
+        const scoreB = priorityKeywords.findIndex(k => b.name.includes(k));
+        const rankA = scoreA === -1 ? 999 : scoreA;
+        const rankB = scoreB === -1 ? 999 : scoreB;
+        return rankA - rankB;
+      });
+
+      state.usVoices = filtered;
+
+      if (filtered.length === 0) {
+        voiceSelect.innerHTML = '<option value="">Mặc định hệ thống (en-US)</option>';
+        return;
+      }
+
+      const previousSelection = state.selectedVoiceURI;
+      voiceSelect.innerHTML = '';
+
+      filtered.forEach((voice, index) => {
+        const option = document.createElement('option');
+        option.value = voice.voiceURI;
+        const cleanName = voice.name.replace(/Microsoft |Google |Apple /g, '');
+        option.textContent = `${cleanName} (${voice.lang})`;
+        voiceSelect.appendChild(option);
+
+        if (index === 0 && !previousSelection) {
+          state.selectedVoiceURI = voice.voiceURI;
+        }
+      });
+
+      if (previousSelection && filtered.some(v => v.voiceURI === previousSelection)) {
+        voiceSelect.value = previousSelection;
+      } else if (state.selectedVoiceURI) {
+        voiceSelect.value = state.selectedVoiceURI;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadUSVoices();
+      window.speechSynthesis.onvoiceschanged = loadUSVoices;
+    }
+
+    /**
+     * DỪNG ÂM THANH ĐANG PHÁT (CẢ HTMLAudioElement VÀ speechSynthesis)
+     */
+    function cancelActiveAudioOnly() {
+      if (state.currentAudio) {
+        try {
+          state.currentAudio.pause();
+          state.currentAudio.currentTime = 0;
+          state.currentAudio.onended = null;
+          state.currentAudio.onerror = null;
+        } catch (_) {}
+        state.currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    /**
+     * PHÁT BẰNG WEB SPEECH API (EN-US)
+     */
+    function speakWithWebSpeech(item, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt của bạn không hỗ trợ phát âm trực tiếp.', 'error');
+        if (typeof onEndCallback === 'function') onEndCallback();
+        return;
+      }
+
+      const textToSpeak = item.speakText || item.word;
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.lang = 'en-US';
+      utterance.rate = state.speechRate;
+      utterance.pitch = 1.0;
+
+      if (state.selectedVoiceURI && state.usVoices.length > 0) {
+        const chosenVoice = state.usVoices.find(v => v.voiceURI === state.selectedVoiceURI);
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+        }
+      }
+
+      utterance.onstart = () => {
+        state.activeItemId = item.id;
+        state.activeEngine = 'webspeech';
+        updateAudioStatusBadge('webspeech', textToSpeak);
+        updateControlsUI();
+        highlightActiveRow();
+      };
+
+      utterance.onend = () => {
+        if (!state.isPlayingAll) {
+          state.activeItemId = null;
+          state.activeEngine = null;
+          updateAudioStatusBadge('idle');
+          updateControlsUI();
+          highlightActiveRow();
+        }
+        if (typeof onEndCallback === 'function') {
+          onEndCallback();
+        }
+      };
+
+      utterance.onerror = (e) => {
+        if (e.error !== 'interrupted' && e.error !== 'canceled') {
+          showToast('Không thể phát âm mục này. Hãy thử chọn giọng đọc khác.', 'warning');
+        }
+        if (!state.isPlayingAll) {
+          state.activeItemId = null;
+          state.activeEngine = null;
+          updateAudioStatusBadge('idle');
+          updateControlsUI();
+          highlightActiveRow();
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /**
+     * PHÁT ÂM MỘT TỪ / CỤM TỪ (HYBRID: ƯU TIÊN CAMBRIDGE US AUDIO -> TỰ ĐỘNG FALLBACK WEB SPEECH EN-US)
+     */
+    function speakItem(item, onEndCallback = null) {
+      cancelActiveAudioOnly();
+
+      const textToSpeak = (item.speakText || item.word).trim();
+      const canUseCambridge = isSingleWordItem(item) && !state.cambridgeBlockedWords.has(textToSpeak.toLowerCase());
+
+      if (canUseCambridge) {
+        const mp3Url = buildCambridgeUSAudioURL(textToSpeak);
+        if (mp3Url) {
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.playbackRate = state.speechRate;
+          state.currentAudio = audio;
+
+          let fallbackTriggered = false;
+          const triggerFallback = () => {
+            if (fallbackTriggered) return;
+            fallbackTriggered = true;
+            state.cambridgeBlockedWords.add(textToSpeak.toLowerCase());
+            if (state.currentAudio === audio) {
+              state.currentAudio = null;
+            }
+            // Cập nhật badge trên dòng sang Web Speech en-US và đọc ngay lập tức không gián đoạn
+            updateRowEngineBadge(item.id, 'webspeech');
+            speakWithWebSpeech(item, onEndCallback);
+          };
+
+          audio.onplaying = () => {
+            state.activeItemId = item.id;
+            state.activeEngine = 'cambridge';
+            updateAudioStatusBadge('cambridge', textToSpeak);
+            updateControlsUI();
+            highlightActiveRow();
+          };
+
+          audio.onended = () => {
+            if (state.currentAudio === audio) {
+              state.currentAudio = null;
+            }
+            if (!state.isPlayingAll) {
+              state.activeItemId = null;
+              state.activeEngine = null;
+              updateAudioStatusBadge('idle');
+              updateControlsUI();
+              highlightActiveRow();
+            }
+            if (typeof onEndCallback === 'function') {
+              onEndCallback();
+            }
+          };
+
+          audio.onerror = () => {
+            triggerFallback();
+          };
+
+          // Đặt timeout an toàn 1.8s nếu server Cambridge phản hồi chậm
+          const loadTimeout = setTimeout(() => {
+            if (audio.readyState < 2 && !fallbackTriggered) {
+              try { audio.pause(); } catch (_) {}
+              triggerFallback();
+            }
+          }, 1800);
+
+          audio.oncanplay = () => clearTimeout(loadTimeout);
+          audio.src = mp3Url;
+
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              clearTimeout(loadTimeout);
+              triggerFallback();
+            });
+          }
+          return;
+        }
+      }
+
+      // Mặc định dùng Web Speech API (en-US) cho cụm từ hoặc từ đã fallback
+      speakWithWebSpeech(item, onEndCallback);
+    }
+
+    /**
+     * CẬP NHẬT BADGE NGUỒN PHÁT TRÊN DÒNG NẾU CHUYỂN SANG WEB SPEECH
+     */
+    function updateRowEngineBadge(itemId, engine) {
+      const badgeEl = document.getElementById(`engine-badge-${itemId}`);
+      if (!badgeEl) return;
+      if (engine === 'webspeech') {
+        badgeEl.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80';
+        badgeEl.innerHTML = '<span>Web Speech US</span>';
+      }
+    }
+
+    /**
+     * PHÁT LẦN LƯỢT TOÀN BỘ DANH SÁCH ĐANG HIỂN THỊ (PLAY ALL)
+     */
+    function startPlayAll() {
+      const items = getFilteredItems();
+      if (items.length === 0) {
+        showToast('Không có từ nào trong danh sách để phát.', 'warning');
+        return;
+      }
+
+      stopPlayback();
+      state.isPlayingAll = true;
+      updateControlsUI();
+
+      let currentIndex = 0;
+
+      function playNext() {
+        if (!state.isPlayingAll || currentIndex >= items.length) {
+          stopPlayback();
+          if (currentIndex >= items.length) {
+            showToast('Đã đọc xong toàn bộ danh sách!', 'success');
+          }
+          return;
+        }
+
+        const currentItem = items[currentIndex];
+        const rowEl = document.getElementById(`row-${currentItem.id}`);
+        if (rowEl) {
+          rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        speakItem(currentItem, () => {
+          if (!state.isPlayingAll) return;
+          currentIndex++;
+          const pauseMs = parseInt(pauseDurationSelect.value, 10) || 1500;
+          state.playAllTimeout = setTimeout(playNext, pauseMs);
+        });
+      }
+
+      playNext();
+    }
+
+    /**
+     * DỪNG MỌI HOẠT ĐỘNG PHÁT ÂM
+     */
+    function stopPlayback() {
+      state.isPlayingAll = false;
+      state.activeItemId = null;
+      state.activeEngine = null;
+      if (state.playAllTimeout) {
+        clearTimeout(state.playAllTimeout);
+        state.playAllTimeout = null;
+      }
+      cancelActiveAudioOnly();
+      updateAudioStatusBadge('idle');
+      updateControlsUI();
+      highlightActiveRow();
+    }
+
+    /**
+     * CẬP NHẬT TRẠNG THÁI NÚT ĐIỀU KHIỂN
+     */
+    function updateControlsUI() {
+      const isBusy = state.isPlayingAll || state.activeItemId !== null;
+      btnStop.disabled = !isBusy;
+
+      if (state.isPlayingAll) {
+        btnPlayAll.innerHTML = `
+          <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <span>Đang đọc danh sách...</span>
+        `;
+        btnPlayAll.classList.add('bg-indigo-800');
+      } else {
+        btnPlayAll.innerHTML = `
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+          </svg>
+          <span>Nghe tất cả</span>
+        `;
+        btnPlayAll.classList.remove('bg-indigo-800');
+      }
+    }
+
+    /**
+     * HIGHLIGHT DÒNG ĐANG PHÁT ÂM
+     */
+    function highlightActiveRow() {
+      const rows = tableBody.querySelectorAll('tr');
+      rows.forEach(row => {
+        const id = row.dataset.id;
+        const btn = row.querySelector('.speak-btn');
+        if (id === state.activeItemId) {
+          const isCam = state.activeEngine === 'cambridge';
+          row.classList.add(isCam ? 'bg-sky-50/90' : 'bg-indigo-50/90');
+          row.classList.remove('hover:bg-slate-50/80');
+          if (btn) {
+            btn.classList.remove('bg-indigo-50', 'text-indigo-600', 'hover:bg-indigo-100', 'bg-sky-50', 'text-sky-600', 'hover:bg-sky-100');
+            btn.classList.add(isCam ? 'bg-sky-600' : 'bg-indigo-600', 'text-white', 'scale-105', 'ring-4', isCam ? 'ring-sky-200' : 'ring-indigo-200');
+          }
+        } else {
+          row.classList.remove('bg-indigo-50/90', 'bg-sky-50/90');
+          row.classList.add('hover:bg-slate-50/80');
+          if (btn) {
+            const isSingle = btn.dataset.single === 'true';
+            btn.classList.remove('bg-indigo-600', 'bg-sky-600', 'text-white', 'scale-105', 'ring-4', 'ring-indigo-200', 'ring-sky-200');
+            if (isSingle) {
+              btn.classList.add('bg-sky-50', 'text-sky-600', 'hover:bg-sky-100');
+            } else {
+              btn.classList.add('bg-indigo-50', 'text-indigo-600', 'hover:bg-indigo-100');
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * LẤY DANH SÁCH ĐÃ LỌC THEO TAB VÀ TỪ KHÓA TÌM KIẾM
+     */
+    function getAllItems() {
+      return [...initialData.vocab, ...initialData.phrases];
+    }
+
+    function getFilteredItems() {
+      let list = [];
+      if (state.activeTab === 'all') {
+        list = getAllItems();
+      } else {
+        list = initialData[state.activeTab] || [];
+      }
+
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return list;
+      return list.filter(item =>
+        item.word.toLowerCase().includes(q) ||
+        item.meaning.toLowerCase().includes(q) ||
+        (item.note && item.note.toLowerCase().includes(q))
+      );
+    }
+
+    function findItemById(id) {
+      return getAllItems().find(i => i.id === id);
+    }
+
+    /**
+     * TẠO BADGE MÀU CHO TỪ LOẠI
+     */
+    function getPosBadgeHTML(pos) {
+      const styles = {
+        'n': 'bg-sky-50 text-sky-700 border-sky-200',
+        'n / adj': 'bg-sky-50 text-sky-700 border-sky-200',
+        'v': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'adj': 'bg-amber-50 text-amber-700 border-amber-200',
+        'adv': 'bg-purple-50 text-purple-700 border-purple-200',
+        'phrase': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        'n.phr': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        'v.phr': 'bg-teal-50 text-teal-700 border-teal-200',
+        'phr.v': 'bg-rose-50 text-rose-700 border-rose-200',
+        'phrasal v': 'bg-rose-50 text-rose-700 border-rose-200',
+        'prep.phr': 'bg-violet-50 text-violet-700 border-violet-200'
+      };
+      const cls = styles[pos] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}">${escapeHTML(pos)}</span>`;
+    }
+
+    /**
+     * CHỐNG XSS KHI RENDER TEXT NGƯỜI DÙNG NHẬP
+     */
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * CẬP NHẬT ĐIỂM SỐ CHẾ ĐỘ CHÉP CHÍNH TẢ
+     */
+    function updateDictationScore() {
+      const all = getAllItems();
+      const correctCount = all.filter(item => state.dictationInputs[item.id]?.status === 'correct').length;
+      dictationScoreText.textContent = `${correctCount} / ${all.length}`;
+    }
+
+    /**
+     * RENDER BẢNG TỪ VỰNG
+     */
+    function renderTable() {
+      const items = getFilteredItems();
+
+      // Cập nhật số lượng trên 3 tab
+      document.getElementById('count-all').textContent = initialData.vocab.length + initialData.phrases.length;
+      document.getElementById('count-vocab').textContent = initialData.vocab.length;
+      document.getElementById('count-phrases').textContent = initialData.phrases.length;
+      updateDictationScore();
+
+      if (items.length === 0) {
+        tableBody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tableBody.innerHTML = items.map(item => {
+        const isSingle = isSingleWordItem(item) && !state.cambridgeBlockedWords.has((item.speakText || item.word).trim().toLowerCase());
+        const dictEntry = state.dictationInputs[item.id] || { value: '', status: '' };
+        const isRevealedOrCorrect = dictEntry.status === 'correct' || dictEntry.status === 'revealed';
+
+        // Cột Từ / Cụm từ thay đổi linh hoạt theo Chế độ tập chép chính tả
+        let wordCellHTML = '';
+        if (state.dictationMode && !isRevealedOrCorrect) {
+          const borderClass = dictEntry.status === 'wrong'
+            ? 'border-rose-400 bg-rose-50/60 focus:ring-rose-500'
+            : 'border-slate-300 bg-slate-50 focus:bg-white focus:ring-indigo-500';
+          const hasTextOrStatus = Boolean((dictEntry.value && dictEntry.value.length > 0) || dictEntry.status);
+          const clearBtnHTML = hasTextOrStatus
+            ? `<button type="button" data-action="clear-dict" data-id="${item.id}" title="Xóa để nhập lại" aria-label="Xóa để nhập lại"
+                class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shrink-0 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>`
+            : '';
+
+          wordCellHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5">
+                <input type="text" data-dict-input="${item.id}" value="${escapeHTML(dictEntry.value)}"
+                  placeholder="Nghe & gõ lại từ..."
+                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  class="w-full min-w-[140px] px-2.5 py-1.5 text-sm font-medium rounded-lg border ${borderClass} focus:outline-none focus:ring-2 transition">
+                <button type="button" data-action="check-dict" data-id="${item.id}" title="Kiểm tra"
+                  class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 cursor-pointer">
+                  Kiểm tra
+                </button>
+                ${clearBtnHTML}
+                <button type="button" data-action="reveal-dict" data-id="${item.id}" title="Hiện đáp án"
+                  class="px-2 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold shrink-0 cursor-pointer">
+                  Hiện
+                </button>
+              </div>
+              ${dictEntry.status === 'wrong' ? '<p class="text-[11px] font-medium text-rose-600">Chưa chính xác, hãy nghe lại hoặc bấm Xóa (✕) để gõ lại nhé!</p>' : ''}
+            </div>
+          `;
+        } else {
+          const cambridgeLinkHTML = isSingleWordItem(item)
+            ? `<a href="${buildCambridgeDictPageURL(item)}" target="_blank" rel="noopener noreferrer" title="Mở trang từ điển Cambridge (${escapeHTML(item.word)})"
+                class="inline-flex items-center justify-center w-6 h-6 rounded-md text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>`
+            : '';
+
+          const engineBadgeHTML = isSingle
+            ? `<span id="engine-badge-${item.id}" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-50 text-sky-700 border border-sky-200/80">Cambridge US</span>`
+            : `<span id="engine-badge-${item.id}" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80">Web Speech US</span>`;
+
+          const statusTagHTML = state.dictationMode && dictEntry.status === 'correct'
+            ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">✓ Chính xác</span>'
+            : (state.dictationMode && dictEntry.status === 'revealed'
+              ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">Đã xem đáp án</span>'
+              : '');
+
+          const clearRevealedBtnHTML = state.dictationMode && isRevealedOrCorrect
+            ? `<button type="button" data-action="clear-dict" data-id="${item.id}" title="Xóa kết quả để làm lại từ này"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition cursor-pointer">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Xóa / Nhập lại</span>
+              </button>`
+            : '';
+
+          wordCellHTML = `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-action="speak" data-id="${item.id}"
+                class="text-left font-bold text-base text-slate-900 group-hover:text-indigo-700 hover:underline decoration-indigo-300 underline-offset-4 transition cursor-pointer">
+                ${escapeHTML(item.word)}
+              </button>
+              ${cambridgeLinkHTML}
+              ${item.isCustom ? '<span class="inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-100 text-amber-800">Mới thêm</span>' : ''}
+            </div>
+            <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+              ${engineBadgeHTML}
+              ${statusTagHTML}
+              ${clearRevealedBtnHTML}
+            </div>
+          `;
+        }
+
+        const btnBaseClass = isSingle
+          ? 'bg-sky-50 text-sky-600 hover:bg-sky-100'
+          : 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100';
+
+        return `
+          <tr id="row-${item.id}" data-id="${item.id}" class="transition-colors duration-150 hover:bg-slate-50/80 group">
+            <!-- Cột Nút Loa -->
+            <td class="py-3.5 px-4 text-center">
+              <button type="button" data-action="speak" data-id="${item.id}" data-single="${isSingle}" aria-label="Nghe phát âm ${escapeHTML(item.word)}"
+                class="speak-btn w-10 h-10 rounded-xl ${btnBaseClass} active:scale-95 inline-flex items-center justify-center transition-all duration-150 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+              </button>
+            </td>
+
+            <!-- Cột Từ / Cụm từ -->
+            <td class="py-3.5 px-4">
+              ${wordCellHTML}
+            </td>
+
+            <!-- Cột Phiên âm (US) -->
+            <td class="py-3.5 px-4 font-mono text-xs sm:text-sm text-slate-600">
+              ${state.dictationMode && !isRevealedOrCorrect
+                ? '<span class="text-slate-300 select-none">/••••••••/</span>'
+                : (item.ipa ? escapeHTML(item.ipa) : '<span class="text-slate-300">—</span>')}
+            </td>
+
+            <!-- Cột Từ loại -->
+            <td class="py-3.5 px-4">
+              ${getPosBadgeHTML(item.pos)}
+            </td>
+
+            <!-- Cột Nghĩa tiếng Việt -->
+            <td class="py-3.5 px-4 font-medium text-slate-800">
+              ${item.meaning ? escapeHTML(item.meaning) : '<span class="text-slate-400 italic">Chưa nhập nghĩa</span>'}
+            </td>
+
+            <!-- Cột Ghi chú nghe & chính tả -->
+            <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ${state.dictationMode && !isRevealedOrCorrect
+                ? '<span class="text-slate-400 italic text-xs">Đang ẩn gợi ý chính tả...</span>'
+                : (item.note ? escapeHTML(item.note) : '<span class="text-slate-300">—</span>')}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      highlightActiveRow();
+    }
+
+    /**
+     * KIỂM TRA ĐÁP ÁN CHÉP CHÍNH TẢ CHO MỘT DÒNG
+     */
+    function checkDictationAnswer(id) {
+      const item = findItemById(id);
+      if (!item) return;
+
+      const inputEl = tableBody.querySelector(`input[data-dict-input="${id}"]`);
+      const userVal = inputEl ? inputEl.value : (state.dictationInputs[id]?.value || '');
+      const normalizedUser = userVal.trim().toLowerCase().replace(/\s+/g, ' ');
+
+      // Chấp nhận đáp án khớp toàn bộ cụm hoặc phần trước dấu "/" (ví dụ: "fill the position")
+      const acceptedAnswers = item.word
+        .split('/')
+        .map(part => part.trim().toLowerCase().replace(/\s+/g, ' '));
+      if (item.speakText) {
+        acceptedAnswers.push(item.speakText.trim().toLowerCase().replace(/\s+/g, ' '));
+      }
+
+      if (!normalizedUser) {
+        showToast('Hãy nghe loa và gõ từ bạn nghe được trước khi kiểm tra.', 'warning');
+        if (inputEl) inputEl.focus();
+        return;
+      }
+
+      if (acceptedAnswers.includes(normalizedUser)) {
+        state.dictationInputs[id] = { value: userVal, status: 'correct' };
+        showToast(`Chính xác! "${item.word}"`, 'success');
+        renderTable();
+      } else {
+        state.dictationInputs[id] = { value: userVal, status: 'wrong' };
+        renderTable();
+        const nextInput = tableBody.querySelector(`input[data-dict-input="${id}"]`);
+        if (nextInput) nextInput.focus();
+      }
+    }
+
+    /**
+     * SỰ KIỆN TƯƠNG TÁC (EVENT LISTENERS)
+     */
+
+    // Click nút loa, từ vựng, kiểm tra hoặc hiện đáp án trong bảng (Event Delegation)
+    tableBody.addEventListener('click', (e) => {
+      const actionEl = e.target.closest('[data-action]');
+      if (!actionEl) return;
+
+      const action = actionEl.dataset.action;
+      const id = actionEl.dataset.id;
+      const item = findItemById(id);
+      if (!item) return;
+
+      if (action === 'speak') {
+        if (state.isPlayingAll) {
+          stopPlayback();
+        }
+        speakItem(item);
+      } else if (action === 'check-dict') {
+        checkDictationAnswer(id);
+      } else if (action === 'reveal-dict') {
+        state.dictationInputs[id] = { value: item.word, status: 'revealed' };
+        renderTable();
+      } else if (action === 'clear-dict') {
+        clearDictationRow(id);
+      }
+    });
+
+    /**
+     * XÓA NỘI DUNG & ĐẶT LẠI TRẠNG THÁI CỦA MỘT DÒNG TRONG CHẾ ĐỘ CHÉP CHÍNH TẢ
+     */
+    function clearDictationRow(id) {
+      delete state.dictationInputs[id];
+      renderTable();
+      const inputEl = tableBody.querySelector(`input[data-dict-input="${id}"]`);
+      if (inputEl) {
+        inputEl.focus();
+      }
+    }
+
+    // Lưu giá trị đang gõ và hỗ trợ nhấn Enter để kiểm tra ngay
+    tableBody.addEventListener('input', (e) => {
+      const inputEl = e.target.closest('input[data-dict-input]');
+      if (!inputEl) return;
+      const id = inputEl.dataset.dictInput;
+      const prevEntry = state.dictationInputs[id] || { value: '', status: '' };
+      const hadClearBtn = Boolean((prevEntry.value && prevEntry.value.length > 0) || prevEntry.status);
+      const nextStatus = prevEntry.status === 'wrong' ? '' : prevEntry.status;
+      state.dictationInputs[id] = { value: inputEl.value, status: nextStatus };
+      const shouldHaveClearBtn = Boolean((inputEl.value && inputEl.value.length > 0) || nextStatus);
+
+      // Cập nhật lại dòng nếu trạng thái lỗi vừa được xóa hoặc nút Clear cần ẩn/hiện
+      if (prevEntry.status === 'wrong' || hadClearBtn !== shouldHaveClearBtn) {
+        const cursorPos = inputEl.selectionStart;
+        renderTable();
+        const refreshedInput = tableBody.querySelector(`input[data-dict-input="${id}"]`);
+        if (refreshedInput) {
+          refreshedInput.focus();
+          if (typeof cursorPos === 'number') {
+            refreshedInput.setSelectionRange(cursorPos, cursorPos);
+          }
+        }
+      }
+    });
+
+    // Lưu giá trị đang gõ và hỗ trợ nhấn Enter để kiểm tra ngay
+    tableBody.addEventListener('input', (e) => {
+      const inputEl = e.target.closest('input[data-dict-input]');
+      if (!inputEl) return;
+      const id = inputEl.dataset.dictInput;
+      const prevStatus = state.dictationInputs[id]?.status === 'wrong' ? '' : (state.dictationInputs[id]?.status || '');
+      state.dictationInputs[id] = { value: inputEl.value, status: prevStatus };
+    });
+
+    tableBody.addEventListener('keydown', (e) => {
+      const inputEl = e.target.closest('input[data-dict-input]');
+      if (!inputEl) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkDictationAnswer(inputEl.dataset.dictInput);
+      }
+    });
+
+    // Nút Play All & Stop
+    btnPlayAll.addEventListener('click', startPlayAll);
+    btnStop.addEventListener('click', stopPlayback);
+
+    // Bật/tắt Chế độ tập chép chính tả (Dictation Test Mode)
+    btnDictationMode.addEventListener('click', () => {
+      state.dictationMode = !state.dictationMode;
+      btnDictationMode.setAttribute('aria-pressed', String(state.dictationMode));
+
+      if (state.dictationMode) {
+        btnDictationMode.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        btnDictationMode.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        btnDictationMode.querySelector('svg').classList.replace('text-indigo-600', 'text-white');
+        dictationModeLabel.textContent = 'Chế độ tập chép chính tả: Đang bật';
+        dictationScorePill.classList.remove('hidden');
+        btnClearAllDictation.classList.remove('hidden');
+        showToast('Đã ẩn cột từ vựng! Bấm nút loa để nghe và tự gõ lại chính tả.', 'info');
+      } else {
+        btnDictationMode.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        btnDictationMode.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+        btnDictationMode.querySelector('svg').classList.replace('text-white', 'text-indigo-600');
+        dictationModeLabel.textContent = 'Chế độ tập chép chính tả: Tắt';
+        dictationScorePill.classList.add('hidden');
+        btnClearAllDictation.classList.add('hidden');
+      }
+      renderTable();
+    });
+
+    // Xóa toàn bộ bài làm trong Chế độ tập chép chính tả
+    btnClearAllDictation.addEventListener('click', () => {
+      if (Object.keys(state.dictationInputs).length === 0) {
+        showToast('Hiện chưa có nội dung nào cần xóa.', 'info');
+        return;
+      }
+      state.dictationInputs = {};
+      renderTable();
+      const firstInput = tableBody.querySelector('input[data-dict-input]');
+      if (firstInput) {
+        firstInput.focus();
+      }
+      showToast('Đã xóa toàn bộ bài làm để bạn luyện lại từ đầu!', 'success');
+    });
+
+    // Nút chọn tốc độ đọc (0.75x / 1.0x)
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate);
+        state.speechRate = rate;
+
+        document.querySelectorAll('.rate-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+          b.classList.add('text-slate-600', 'hover:text-slate-900');
+        });
+        btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+
+        showToast(`Đã chuyển tốc độ đọc sang ${rate === 0.75 ? 'Chậm (0.75x)' : 'Bình thường (1.0x)'}`, 'info');
+      });
+    });
+
+    // Thay đổi giọng đọc US
+    voiceSelect.addEventListener('change', (e) => {
+      state.selectedVoiceURI = e.target.value;
+      const selectedOption = voiceSelect.options[voiceSelect.selectedIndex];
+      if (selectedOption) {
+        showToast(`Đã chọn giọng Web Speech: ${selectedOption.textContent}`, 'info');
+      }
+    });
+
+    // Chuyển đổi giữa 3 Tab
+    document.getElementById('tab-all').addEventListener('click', () => switchTab('all'));
+    document.getElementById('tab-vocab').addEventListener('click', () => switchTab('vocab'));
+    document.getElementById('tab-phrases').addEventListener('click', () => switchTab('phrases'));
+
+    function switchTab(tabName) {
+      if (state.activeTab === tabName) return;
+      stopPlayback();
+      state.activeTab = tabName;
+
+      const tabs = {
+        all: document.getElementById('tab-all'),
+        vocab: document.getElementById('tab-vocab'),
+        phrases: document.getElementById('tab-phrases')
+      };
+
+      Object.entries(tabs).forEach(([key, el]) => {
+        if (key === tabName) {
+          el.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+          el.classList.remove('text-slate-600', 'hover:text-slate-900');
+          el.setAttribute('aria-selected', 'true');
+        } else {
+          el.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+          el.classList.add('text-slate-600', 'hover:text-slate-900');
+          el.setAttribute('aria-selected', 'false');
+        }
+      });
+
+      renderTable();
+    }
+
+    // Lọc tìm kiếm nhanh
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderTable();
+    });
+
+    // Thêm nhanh từ / cụm từ mới vào bảng
+    addWordForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wordInput = document.getElementById('new-word');
+      const ipaInput = document.getElementById('new-ipa');
+      const posInput = document.getElementById('new-pos');
+      const meaningInput = document.getElementById('new-meaning');
+      const noteInput = document.getElementById('new-note');
+
+      const word = wordInput.value.trim();
+      if (!word) {
+        showToast('Vui lòng nhập từ hoặc cụm từ tiếng Anh.', 'warning');
+        wordInput.focus();
+        return;
+      }
+
+      const pos = posInput.value;
+      const phraseTags = ['phrase', 'phrasal v', 'n.phr', 'v.phr', 'phr.v', 'prep.phr'];
+      const isPhrase = phraseTags.includes(pos) || word.split(/\s+/).length >= 2;
+      const targetTab = isPhrase ? 'phrases' : 'vocab';
+
+      const newItem = {
+        id: 'custom_' + Date.now(),
+        word: word,
+        ipa: ipaInput.value.trim(),
+        pos: pos,
+        meaning: meaningInput.value.trim(),
+        note: noteInput.value.trim(),
+        isCustom: true
+      };
+
+      initialData[targetTab].push(newItem);
+
+      if (state.activeTab !== 'all' && state.activeTab !== targetTab) {
+        switchTab(targetTab);
+      } else {
+        renderTable();
+      }
+
+      addWordForm.reset();
+
+      setTimeout(() => {
+        const rowEl = document.getElementById(`row-${newItem.id}`);
+        if (rowEl) {
+          rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        speakItem(newItem);
+      }, 100);
+
+      showToast(`Đã thêm "${word}" (${isPhrase ? 'Web Speech en-US' : 'Ưu tiên Cambridge US'})!`, 'success');
+    });
+
+    // Khởi chạy render lần đầu
+    renderTable();
+  </script>
+</body>
+</html>
