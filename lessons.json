@@ -1,21 +1,5 @@
 [
   {
-    "id": "lesson_1797425780604_t4ji",
-    "source": "dailydictation",
-    "title": "Short Talk 22: Dishwasher Error and Service Request",
-    "htmlUrl": "DailyDictation_BBC/Short_Talk_22_iPhone_Chrome_audio_fixed.html",
-    "level": "TOEIC B1",
-    "url": "https://dailydictation.com/exercises/toeic/short-talk-22.1086/listen-and-type",
-    "stats": {
-      "words": 10,
-      "phrases": 8,
-      "grammar": 5,
-      "quiz": 6
-    },
-    "status": "Chưa học",
-    "date": ""
-  },
-  {
     "id": "lesson_1797418852084_ox1g",
     "source": "dailydictation",
     "title": "Short Talk 23: Welcome to Your Internship",
@@ -24,6 +8,22 @@
     "url": "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
     "stats": {
       "words": 11,
+      "phrases": 8,
+      "grammar": 5,
+      "quiz": 6
+    },
+    "status": "Chưa học",
+    "date": ""
+  },
+  {
+    "id": "lesson_1797425780604_t4ji",
+    "source": "dailydictation",
+    "title": "Short Talk 22: Dishwasher Error and Service Request",
+    "htmlUrl": "DailyDictation_BBC/Short_Talk_22_iPhone_Chrome_audio_fixed.html",
+    "level": "TOEIC B1",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-22.1086/listen-and-type",
+    "stats": {
+      "words": 10,
       "phrases": 8,
       "grammar": 5,
       "quiz": 6
