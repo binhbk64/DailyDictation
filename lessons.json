@@ -1,16 +1,16 @@
 [
   {
-    "id": "lesson_1797480662987_qc9h",
-    "source": "bbc",
-    "title": "The future of Vietnam’s coffee",
-    "htmlUrl": "DailyDictation_BBC/BBC_Learning_English_The_future_of_Vietnams_coffee_Ep_261210_with_personal_notes (1).html",
-    "level": "B1–B2",
-    "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
+    "id": "lesson_1797482290708_hhf1",
+    "source": "dailydictation",
+    "title": "Short Talk 23: Welcome to Your Internship",
+    "htmlUrl": "DailyDictation_BBC/gemini-code-1797482274469.html",
+    "level": "TOEIC B1",
+    "url": "https://dailydictation.com/exercises/toeic/short-talk-23.1087/listen-and-type",
     "stats": {
-      "words": 15,
-      "phrases": 13,
-      "grammar": 10,
-      "quiz": 12
+      "words": 10,
+      "phrases": 8,
+      "grammar": 5,
+      "quiz": 6
     },
     "status": "Chưa học",
     "date": ""
@@ -22,6 +22,22 @@
     "htmlUrl": "DailyDictation_BBC/BBC_Learning_English_How_is_climate_change_affecting_extreme_weather_Ep_260903_iPhone_Chrome_audio_fixed (1).html",
     "level": "B1–B2",
     "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260903",
+    "stats": {
+      "words": 15,
+      "phrases": 13,
+      "grammar": 10,
+      "quiz": 12
+    },
+    "status": "Chưa học",
+    "date": ""
+  },
+  {
+    "id": "lesson_1797480662987_qc9h",
+    "source": "bbc",
+    "title": "The future of Vietnam’s coffee",
+    "htmlUrl": "DailyDictation_BBC/BBC_Learning_English_The_future_of_Vietnams_coffee_Ep_261210_with_personal_notes (1).html",
+    "level": "B1–B2",
+    "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261210",
     "stats": {
       "words": 15,
       "phrases": 13,
