@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Từ Vựng &amp; Nghe Hiểu: BBC 6 Minute English - How is climate change affecting extreme weather?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/70 text-xs font-semibold mb-1">
+            <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+            BBC Learning English • 6 Minute English (Ep. 260903) • Trình độ B1–B2 • Chủ đề Biến đổi khí hậu &amp; Thời tiết cực đoan
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+            How is climate change affecting extreme weather?
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            15 từ đơn trọng tâm, 13 cụm từ thông dụng, 10 cấu trúc ngữ pháp đắt giá &amp; 12 câu trắc nghiệm chuẩn BBC
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-toggle-dictation" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+            <span id="dictation-btn-label">Chế độ chép chính tả: Tắt</span>
+          </button>
+
+          <div id="dictation-score-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+            <span>Đúng:</span>
+            <span id="dictation-score-text">0 / 28</span>
+          </div>
+
+          <button id="btn-clear-all-dictation" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 text-xs font-semibold transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+            <span>Xóa hết</span>
+          </button>
+
+          <button id="btn-play-all" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+            <svg id="icon-play-all" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="play-all-label">Nghe tất cả</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 space-y-6 flex-1">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+      <div class="inline-flex flex-wrap p-1 bg-slate-200/70 rounded-xl self-start gap-1" role="tablist">
+        <button id="tab-all" role="tab" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm cursor-pointer">
+          Tất cả (<span id="count-all">28</span>)
+        </button>
+        <button id="tab-vocab" role="tab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+          Từ đơn • Dictionary US (<span id="count-vocab">15</span>)
+        </button>
+        <button id="tab-phrases" role="tab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+          Cụm từ thông dụng • Web Speech US (<span id="count-phrases">13</span>)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 sm:flex-initial">
+          <input id="search-input" type="text" placeholder="Tìm từ, nghĩa tiếng Việt..." class="w-full sm:w-56 pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <select id="speech-rate" aria-label="Tốc độ đọc" class="px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer">
+          <option value="1">Tốc độ: 1.0x</option>
+          <option value="0.85">Tốc độ: 0.85x (Chậm)</option>
+          <option value="0.7">Tốc độ: 0.7x (Rất chậm)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="dictation-banner" class="hidden bg-indigo-50/90 border border-indigo-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-indigo-950">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-bold text-[11px] shrink-0 mt-0.5 sm:mt-0">MẸO</span>
+        <p>Bấm nút <strong>Loa</strong> ở từng dòng để nghe, gõ lại từ/cụm từ tiếng Anh vào ô trống rồi nhấn <kbd class="px-1.5 py-0.5 bg-white border border-indigo-200 rounded text-[11px] font-mono">Enter</kbd> để kiểm tra. Có thể bấm icon <strong>Con mắt</strong> để xem gợi ý.</p>
+      </div>
+    </div>
+
+    <section aria-label="Danh sách từ vựng và cụm từ" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+              <th class="py-3 pl-3.5 pr-2 w-10 text-center">#</th>
+              <th class="py-3 px-2.5 w-14 text-center">Nghe</th>
+              <th class="py-3 px-3 min-w-[195px]">Từ / Cụm từ</th>
+              <th class="py-3 px-3 min-w-[155px]">Phiên âm &amp; Loại từ</th>
+              <th class="py-3 px-3 min-w-[180px]">Nghĩa tiếng Việt</th>
+              <th class="py-3 px-3 min-w-[235px]">Phát âm &amp; Nối âm</th>
+              <th class="py-3 pl-3 pr-3.5 min-w-[245px]">Sắc thái &amp; Ngữ dụng</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="hidden py-12 px-4 text-center">
+        <p class="text-slate-500 text-sm font-medium">Không tìm thấy từ hoặc cụm từ nào phù hợp với từ khóa tìm kiếm.</p>
+      </div>
+    </section>
+
+    <!-- Section: Mẹo nghe nối âm & biến âm trong bài -->
+    <section aria-label="Mẹo nghe nối âm và biến âm" class="bg-gradient-to-br from-indigo-50/70 via-white to-sky-50/70 rounded-2xl border border-indigo-100 p-4 sm:p-6 shadow-sm">
+      <div class="flex items-center justify-between gap-2.5 mb-4 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Mẹo nghe nối âm &amp; biến âm trong How is climate change affecting extreme weather?</h2>
+            <p class="text-xs text-slate-500">Nắm trước 6 điểm nối âm tự nhiên (Connected Speech) trích từ hội thoại của Phil, Sarah Keith-Lucas &amp; Darren Bett • Bấm loa để nghe thử</p>
+          </div>
+        </div>
+        <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260903" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
+          <span>Mở bài trên BBC Learning English</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">1. sweep in</span>
+              <button type="button" data-speak-snippet="sweep in" aria-label="Nghe thử cụm sweep in" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ˈswiː.pɪn/</div>
+            <p class="text-slate-600 leading-relaxed">Phụ âm <code class="text-slate-700">/p/</code> cuối <em>sweep</em> nối liền sang nguyên âm ngắn <code class="text-slate-700">/ɪ/</code> của <em>in</em> nghe như <em>swee-pin</em>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">2. find out</span>
+              <button type="button" data-speak-snippet="find out" aria-label="Nghe thử cụm find out" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/faɪnˈdaʊt/</div>
+            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/d/</code> cuối <em>find</em> nối mượt sang nguyên âm đôi <code class="text-slate-700">/aʊ/</code> của <em>out</em> thành một nhịp liền mạch.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">3. loss of life</span>
+              <button type="button" data-speak-snippet="loss of life" aria-label="Nghe thử cụm loss of life" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ˌlɒs.əv ˈlaɪf/</div>
+            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/s/</code> nối sang <em>of</em> giảm âm (<code class="text-slate-700">/əv/</code>), tạo nhịp nhẹ trước trọng âm chính ở <em>life</em>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">4. sea levels are rising</span>
+              <button type="button" data-speak-snippet="sea levels are rising" aria-label="Nghe thử cụm sea levels are rising" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/siː ˈlev.əlz.ɚ ˈraɪ.zɪŋ/</div>
+            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/z/</code> nối sang <em>are</em> đọc lướt <code class="text-slate-700">/ɚ/</code> rồi nối âm <code class="text-slate-700">/r/</code> sang <em>rising</em>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">5. lead to</span>
+              <button type="button" data-speak-snippet="lead to" aria-label="Nghe thử cụm lead to" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ˈliː.d.t̬uː/</div>
+            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/d/</code> nối sát sang <em>to</em> (giọng Mỹ có thể đọc nhẹ thành Flap T <code class="text-slate-700">/t̬uː/</code>).</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">6. six minutes are up</span>
+              <button type="button" data-speak-snippet="six minutes are up" aria-label="Nghe thử cụm six minutes are up" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/sɪks ˈmɪn.ɪt.sɚˈʌp/</div>
+            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/s/</code> nối sang <em>are</em> giảm âm (<code class="text-slate-700">/ɚ/</code>) rồi nối âm <code class="text-slate-700">/r/</code> sang <em>up</em> thành chuỗi nhịp nhanh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Tổng hợp 10 chủ đề ngữ pháp quan trọng & hay trong bài -->
+    <section id="grammar-highlights-section" aria-label="Tổng hợp 10 chủ đề ngữ pháp quan trọng trong bài" class="bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/70 rounded-2xl border border-emerald-100 p-4 sm:p-6 shadow-sm">
+      <div class="flex items-center justify-between gap-2.5 mb-4 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Tổng hợp 10 cấu trúc ngữ pháp đắt giá &amp; hay trong bài</h2>
+            <p class="text-xs text-slate-500">10 điểm ngữ pháp trọng tâm trích trực tiếp từ hội thoại BBC 6 Minute English • Bấm loa để nghe nguyên câu mẫu giọng Mỹ</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold">
+          10 Chủ điểm BBC &amp; Giao tiếp tự nhiên
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+        <!-- 1 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-bold">
+              1. Hiện tại đơn diễn tả quy luật &amp; sự thật
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Phân biệt hiện tượng hằng ngày và quy luật dài hạn</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              S + V(s/es) + ... (sự thật hiển nhiên / quy luật)
+            </div>
+            <div class="bg-emerald-50/70 border-l-2 border-emerald-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "The weather <strong class="text-emerald-800 not-italic">is</strong> what you <strong class="text-emerald-800 not-italic">see</strong> and <strong class="text-emerald-800 not-italic">feel</strong> every day. Climate <strong class="text-emerald-800 not-italic">is</strong> more long-term."
+              </p>
+              <button type="button" data-speak-snippet="The weather is what you see and feel every day. Climate is more long-term." aria-label="Nghe câu ví dụ 1" class="w-7 h-7 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Thì hiện tại đơn dùng cho chân lý, định nghĩa hoặc trạng thái ổn định; trạng từ tần suất <em>every day</em> đi cùng hành động lặp lại hằng ngày.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80 text-[11px] font-bold">
+              2. Tương lai tiếp diễn giới thiệu chủ đề
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Mở đầu nội dung sẽ trình bày trong chương trình</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              Now, we're going to + V-inf  |  we'll be + V-ing
+            </div>
+            <div class="bg-amber-50/70 border-l-2 border-amber-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "Now, <strong class="text-amber-900 not-italic">we're going to talk</strong> about tropical storms."
+              </p>
+              <button type="button" data-speak-snippet="Now, we're going to talk about tropical storms." aria-label="Nghe câu ví dụ 2" class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> <em>Be going to + V</em> dẫn dắt tự nhiên khi chuyển sang phần mới của cuộc trò chuyện.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80 text-[11px] font-bold">
+              3. Câu điều kiện loại 1 diễn tả hệ quả thực tế
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Nêu kết quả có thể xảy ra nếu điều kiện xuất hiện</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              If + S + V(hiện tại), S + will / can + V-inf
+            </div>
+            <div class="bg-sky-50/70 border-l-2 border-sky-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "...<strong class="text-sky-800 not-italic">if</strong> a storm <strong class="text-sky-800 not-italic">is</strong> in the same area for longer, the winds <strong class="text-sky-800 not-italic">will be</strong> stronger..."
+              </p>
+              <button type="button" data-speak-snippet="If a storm is in the same area for longer, the winds will be stronger for longer." aria-label="Nghe câu ví dụ 3" class="w-7 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Mệnh đề <em>if</em> dùng hiện tại đơn (<em>is</em>), mệnh đề chính dùng <em>will be</em> để chỉ hệ quả dự báo.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/80 text-[11px] font-bold">
+              4. "Tend to + V-inf" diễn tả xu hướng phổ biến
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Mô tả đặc điểm thường thấy ở một nhóm sự vật</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              S + tend(s) to + V-inf (có xu hướng / thường)
+            </div>
+            <div class="bg-purple-50/70 border-l-2 border-purple-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "Mudslides <strong class="text-purple-800 not-italic">tend to be</strong> faster and more liquid."
+              </p>
+              <button type="button" data-speak-snippet="Mudslides tend to be faster and more liquid." aria-label="Nghe câu ví dụ 4" class="w-7 h-7 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> <strong>Tend to + V</strong> giúp câu nói mang tính khái quát khoa học, không khẳng định tuyệt đối 100% mọi trường hợp.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-bold">
+              5. Bị động đơn với "get + V3/ed"
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Nhấn mạnh tác động hoặc sự biến đổi lên chủ thể</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              S + get(s) + V3/ed + ... (bị / được ...)
+            </div>
+            <div class="bg-indigo-50/70 border-l-2 border-indigo-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "Storm surge, that's that body of water that <strong class="text-indigo-800 not-italic">gets swept</strong> inland..."
+              </p>
+              <button type="button" data-speak-snippet="That's that body of water that gets swept inland." aria-label="Nghe câu ví dụ 5" class="w-7 h-7 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Dùng <strong>gets swept</strong> thay cho <em>is swept</em> giúp lời giải thích sinh động, tự nhiên hơn trong văn nói.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-bold">
+              6. Hiện tại tiếp diễn diễn tả xu hướng tăng/giảm
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Nêu sự biến đổi đang diễn ra ở hiện tại</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              S + am/is/are + V-ing (xu hướng đang biến chuyển)
+            </div>
+            <div class="bg-rose-50/70 border-l-2 border-rose-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "Climate change <strong class="text-rose-800 not-italic">is warming</strong> our seas, and the sea levels <strong class="text-rose-800 not-italic">are rising</strong>."
+              </p>
+              <button type="button" data-speak-snippet="Climate change is warming our seas, and the sea levels are rising." aria-label="Nghe câu ví dụ 6" class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Rất chuẩn để diễn đạt quá trình chuyển biến liên tục quanh thời điểm hiện tại.
+            </p>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200/80 text-[11px] font-bold">
+              7. Động từ khuyết thiếu "could" diễn tả khả năng
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Dự báo khả năng xảy ra ở tương lai</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              S + could (potentially) + V-inf
+            </div>
+            <div class="bg-teal-50/70 border-l-2 border-teal-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "That potentially <strong class="text-teal-800 not-italic">could mean</strong> that... those storm surges <strong class="text-teal-800 not-italic">could become</strong> even more dangerous."
+              </p>
+              <button type="button" data-speak-snippet="That potentially could mean that those storm surges could become even more dangerous." aria-label="Nghe câu ví dụ 7" class="w-7 h-7 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> <strong>Could</strong> kết hợp với trạng từ <em>potentially</em> thể hiện nhận định thận trọng dựa trên bằng chứng khoa học.
+            </p>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-200/80 text-[11px] font-bold">
+              8. Mệnh đề quan hệ bổ sung thông tin với "which"
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Giải thích thêm đặc điểm của danh từ đứng trước</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              Danh từ chỉ vật/hiện tượng, which + V + ...
+            </div>
+            <div class="bg-orange-50/70 border-l-2 border-orange-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "...a storm surge <strong class="text-orange-900 not-italic">which is</strong> one element of a storm that <strong class="text-orange-900 not-italic">produces</strong> more casualties..."
+              </p>
+              <button type="button" data-speak-snippet="A storm surge is one element of a storm which produces more casualties than any other." aria-label="Nghe câu ví dụ 8" class="w-7 h-7 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Động từ theo sau <em>which</em> chia theo tiền ngữ (<em>one element</em> số ít -&gt; <em>produces</em>).
+            </p>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200/80 text-[11px] font-bold">
+              9. So sánh kép với "faster" &amp; "more..."
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Nhấn mạnh mức độ chênh lệch tốc độ hoặc quy mô</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              S + be/V + [adj/adv-er / more + adj] + than + ...
+            </div>
+            <div class="bg-cyan-50/70 border-l-2 border-cyan-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "The Arctic <strong class="text-cyan-900 not-italic">is warming</strong> 3 times <strong class="text-cyan-900 not-italic">faster than</strong> the average rate."
+              </p>
+              <button type="button" data-speak-snippet="The Arctic is warming three times faster than the average rate." aria-label="Nghe câu ví dụ 9" class="w-7 h-7 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Trạng từ chỉ cấp số nhân (<em>3 times</em>) đứng trước so sánh hơn (<em>faster than</em>) để định lượng tốc độ nóng lên.
+            </p>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-3">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/80 text-[11px] font-bold">
+              10. Cụm "can lead to + N/V-ing" diễn tả quan hệ nhân – quả
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm">Liên kết biến đổi nhỏ ban đầu với hệ quả lớn</h3>
+            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              Nguyên nhân + can lead to + Kết quả / Danh từ chỉ hiện tượng
+            </div>
+            <div class="bg-violet-50/70 border-l-2 border-violet-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
+              <p class="text-slate-700 italic text-xs leading-relaxed">
+                "Just a small increase in average temperature <strong class="text-violet-900 not-italic">can lead to</strong> a much bigger increase in extreme events such as heatwaves, wildfires and floods."
+              </p>
+              <button type="button" data-speak-snippet="Just a small increase in average temperature can lead to a much bigger increase in extreme events such as heatwaves, wildfires and floods." aria-label="Nghe câu ví dụ 10" class="w-7 h-7 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Sau <strong>lead to</strong> là giới từ <em>to</em> nên nếu đi với động từ phải chia <em>V-ing</em>; khi đi với danh từ như <em>a much bigger increase</em>, dùng trực tiếp cụm danh từ.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="bbc-quiz-section" aria-label="Bài tập trắc nghiệm luyện tập BBC 6 Minute English" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-amber-50/70 via-white to-teal-50/50">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm font-bold text-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Bài tập trắc nghiệm luyện tập BBC 6 Minute English</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-800 border border-amber-200 text-[11px] font-bold">
+                Nghe/Đọc hiểu (6 câu) &amp; Từ vựng – Ngữ pháp (6 câu) • Tổng 12 Câu
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Kiểm tra nắm bắt ý chính, chi tiết &amp; suy luận từ hội thoại (Câu 1–6) và vận dụng từ vựng – 10 điểm ngữ pháp trong bài (Câu 7–12).</p>
+          </div>
+        </div>
+        <button id="btn-toggle-quiz" type="button" aria-expanded="false" aria-controls="bbc-quiz-body" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer self-start sm:self-center">
+          <span id="toggle-quiz-label">Mở bài tập trắc nghiệm luyện tập (12 Câu)</span>
+          <svg id="toggle-quiz-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="bbc-quiz-body" class="hidden border-t border-slate-200 p-4 sm:p-6 space-y-5 bg-slate-50/40">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-200/80">
+          <p class="text-xs text-slate-600">Chọn đáp án đúng nhất cho từng câu (Câu 1–6: Hiểu nội dung bài • Câu 7–12: Vận dụng từ vựng &amp; ngữ pháp), sau đó bấm <strong>Chấm điểm &amp; Xem giải thích</strong>.</p>
+          <div class="flex items-center gap-2.5">
+            <div id="quiz-score-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
+              <span>Kết quả:</span>
+              <span id="quiz-score-value">0 / 12</span>
+            </div>
+            <button id="btn-grade-quiz" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Chấm điểm &amp; Xem giải thích</span>
+            </button>
+            <button id="btn-reset-quiz" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <span>Làm lại</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Công cụ luyện nghe, từ vựng &amp; đọc hiểu • Nguồn bài học: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260903" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">BBC 6 Minute English - How is climate change affecting extreme weather?</a></p>
+      <p>Phát âm từ đơn: Cambridge US Audio • Cụm từ &amp; câu mẫu: Web Speech API (<code class="font-mono text-slate-600">en-US</code>)</p>
+    </div>
+  </footer>
+
+  <script>
+    const VOCAB_DATA = [
+      // === 15 TỪ ĐƠN TRỌNG TÂM (Ưu tiên Cambridge US Audio + Liên kết Cambridge & Collins) ===
+      {
+        id: 'w1',
+        category: 'vocab',
+        word: 'likelihood',
+        phonetic: '/ˈlaɪ.kli.hʊd/',
+        pos: 'n',
+        meaning: 'khả năng xảy ra, xác suất có thể xảy ra',
+        note: 'Trọng âm âm tiết đầu (LIKE-li-hood); âm cuối /hʊd/ giữ nhẹ.',
+        pragmatics: 'Từ khóa chính thức của BBC: dùng trang trọng và rõ nghĩa hơn "probability" khi bàn về nguy cơ thời tiết hoặc sự kiện có thể xảy ra.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/l/lik/likel/likelihood.mp3'
+      },
+      {
+        id: 'w2',
+        category: 'vocab',
+        word: 'landslide',
+        phonetic: '/ˈlænd.slaɪd/',
+        pos: 'n',
+        meaning: 'sạt lở đất đá (trên sườn dốc)',
+        note: 'Từ ghép 2 âm tiết, trọng âm chính ở LAND-slide; cụm phụ âm /ndz/ nối sang /sl/.',
+        pragmatics: 'Từ khóa chính thức của BBC: chỉ hiện tượng đất đá trượt nhanh xuống dốc sau mưa lớn, dễ gây sập nhà và thương vong.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/l/lan/lands/landslide.mp3'
+      },
+      {
+        id: 'w3',
+        category: 'vocab',
+        word: 'mudslide',
+        phonetic: '/ˈmʌd.slaɪd/',
+        pos: 'n',
+        meaning: 'lũ bùn, sạt lở bùn lỏng',
+        note: 'Trọng âm âm tiết đầu (MUD-slide); nguyên âm ngắn /ʌ/ bật gọn trước /d/.',
+        pragmatics: 'Từ khóa chính thức của BBC: một dạng sạt lở đất nhưng bùn lỏng hơn và di chuyển nhanh hơn sau mưa lớn.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/m/mud/mudsl/mudslide.mp3'
+      },
+      {
+        id: 'w4',
+        category: 'vocab',
+        word: 'casualty',
+        phonetic: '/ˈkæʒ.u.əl.ti/',
+        pos: 'n',
+        meaning: 'người thương vong (chết hoặc bị thương)',
+        note: 'Trọng âm âm tiết đầu (CAS-u-al-ty); âm /ʒ/ rung nhẹ giống "gi" trong tiếng Việt.',
+        pragmatics: 'Từ khóa chính thức của BBC: dùng cho người thiệt mạng hoặc bị thương do tai nạn, tấn công hoặc thiên tai cực đoan.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/c/cas/casua/casualty.mp3'
+      },
+      {
+        id: 'w5',
+        category: 'vocab',
+        word: 'climate',
+        phonetic: '/ˈklaɪ.mət/',
+        pos: 'n',
+        meaning: 'khí hậu (quy luật dài hạn)',
+        note: 'Trọng âm âm tiết đầu (CLI-mate); âm tiết 2 giảm thành /mət/.',
+        pragmatics: 'Phân biệt với "weather" (thời tiết từng ngày): "climate" chỉ xu hướng thời tiết tích lũy qua nhiều năm hoặc thập kỷ.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/c/cli/clima/climate.mp3'
+      },
+      {
+        id: 'w6',
+        category: 'vocab',
+        word: 'weather',
+        phonetic: '/ˈweð.ɚ/',
+        pos: 'n',
+        meaning: 'thời tiết (hiện tượng hằng ngày)',
+        note: 'Trọng âm âm tiết đầu (WEATH-er); âm đầu /ð/ rung lưỡi và âm cuối /ɚ/ uốn lưỡi giọng Mỹ.',
+        pragmatics: 'Chỉ những gì ta nhìn thấy và cảm nhận trực tiếp mỗi ngày như nắng, mưa, gió bão.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/w/wea/weath/weather.mp3'
+      },
+      {
+        id: 'w7',
+        category: 'vocab',
+        word: 'hurricanes',
+        phonetic: '/ˈhɝː.ɪ.keɪnz/',
+        pos: 'n',
+        meaning: 'siêu bão / bão nhiệt đới (ở Đại Tây Dương)',
+        note: 'Trọng âm âm tiết đầu (HUR-ri-canes); âm /ɝː/ uốn lưỡi đặc trưng giọng Mỹ.',
+        pragmatics: 'Tên gọi bão nhiệt đới hình thành trên vùng biển ấm Đại Tây Dương (khác với cyclone và typhoon theo khu vực).',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/h/hur/hurri/hurricane.mp3'
+      },
+      {
+        id: 'w8',
+        category: 'vocab',
+        word: 'cyclones',
+        phonetic: '/ˈsaɪ.kloʊnz/',
+        pos: 'n',
+        meaning: 'bão xoáy nhiệt đới (ở Ấn Độ Dương)',
+        note: 'Trọng âm âm tiết đầu (CY-clones); nguyên âm đôi /aɪ/ rõ và âm tiết sau /kloʊnz/.',
+        pragmatics: 'Thuật ngữ khí tượng chỉ hệ thống bão lớn xoay tròn ở khu vực Ấn Độ Dương.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/c/cyc/cyclo/cyclone.mp3'
+      },
+      {
+        id: 'w9',
+        category: 'vocab',
+        word: 'typhoons',
+        phonetic: '/taɪˈfuːnz/',
+        pos: 'n',
+        meaning: 'bão lớn / bão nhiệt đới (ở Tây Thái Bình Dương)',
+        note: 'Trọng âm rơi vào âm tiết 2 (-PHOONS); nguyên âm dài /uː/.',
+        pragmatics: 'Tên gọi bão nhiệt đới quen thuộc tại khu vực Tây Thái Bình Dương và Biển Đông.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/t/typ/typho/typhoon.mp3'
+      },
+      {
+        id: 'w10',
+        category: 'vocab',
+        word: 'destructive',
+        phonetic: '/dɪˈstrʌk.tɪv/',
+        pos: 'adj',
+        meaning: 'tính hủy diệt cao, tàn phá nặng nề',
+        note: 'Trọng âm rơi vào âm tiết 2 (-STRUC-); cụm phụ âm /str/ rõ ràng.',
+        pragmatics: 'Dùng khi mô tả mức độ tàn phá của bão lớn hoặc thiên tai đối với nhà cửa và hạ tầng.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/d/des/destr/destructive.mp3'
+      },
+      {
+        id: 'w11',
+        category: 'vocab',
+        word: 'flooding',
+        phonetic: '/ˈflʌd.ɪŋ/',
+        pos: 'n',
+        meaning: 'tình trạng ngập lụt, lũ lụt',
+        note: 'Trọng âm âm tiết đầu (FLOOD-ing); chữ "oo" đọc là /ʌ/ chứ không phải /uː/.',
+        pragmatics: 'Từ rất phổ biến trong bản tin khí tượng chỉ hiện tượng nước dâng ngập diện rộng sau mưa lớn hoặc triều cường.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/f/flo/flood/flooding.mp3'
+      },
+      {
+        id: 'w12',
+        category: 'vocab',
+        word: 'inland',
+        phonetic: '/ˈɪn.lænd/',
+        pos: 'adv/adj',
+        meaning: 'vào sâu trong đất liền, thuộc nội địa',
+        note: 'Trọng âm âm tiết đầu (IN-land); nối mượt giữa phụ âm mũi /n/ và /l/.',
+        pragmatics: 'Dùng khi nói nước biển hoặc cơn bão tràn sâu vào đất liền ("swept inland").',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/i/inl/inlan/inland.mp3'
+      },
+      {
+        id: 'w13',
+        category: 'vocab',
+        word: 'widespread',
+        phonetic: '/ˈwaɪd.spred/',
+        pos: 'adj',
+        meaning: 'lan rộng, trên diện rộng',
+        note: 'Trọng âm âm tiết đầu (WIDE-spread); cụm /dspr/ chuyển tiếp liên tục.',
+        pragmatics: 'Thường đi với "flooding" hoặc "damage" để nhấn mạnh phạm vi ảnh hưởng rộng lớn.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/w/wid/wides/widespread.mp3'
+      },
+      {
+        id: 'w14',
+        category: 'vocab',
+        word: 'drown',
+        phonetic: '/draʊn/',
+        pos: 'v',
+        meaning: 'chết đuối, bị nhấn chìm',
+        note: '1 âm tiết; nguyên âm đôi /aʊ/ kết thúc bằng /n/ (tránh đọc thừa âm tiết thành "drow-ned" khi không có -ed).',
+        pragmatics: 'Dùng cảnh báo rủi ro chết người khi nước lũ hoặc nước dâng do bão tràn vào khu dân cư.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/d/dro/drown/drown.mp3'
+      },
+      {
+        id: 'w15',
+        category: 'vocab',
+        word: 'heatwaves',
+        phonetic: '/ˈhiːt.weɪvz/',
+        pos: 'n',
+        meaning: 'các đợt nắng nóng gay gắt',
+        note: 'Từ ghép 2 âm tiết; âm /t/ cuối "heat" chặn hơi nhẹ trước /w/ của "waves".',
+        pragmatics: 'Thường xuất hiện cùng "wildfires and floods" khi nói về các hiện tượng thời tiết cực đoan gia tăng.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/h/hea/heatw/heatwave.mp3'
+      },
+
+      // === 13 CỤM TỪ & IDIOMS THÔNG DỤNG (Web Speech API en-US) ===
+      {
+        id: 'p1',
+        category: 'phrases',
+        word: 'storm surge',
+        phonetic: '/ˈstɔːrm sɝːdʒ/',
+        pos: 'n.phr',
+        meaning: 'nước dâng do bão (sóng bão dâng cao)',
+        note: 'Cả hai từ đều uốn âm /r/ giọng Mỹ; "surge" kết thúc bằng âm xát /dʒ/.',
+        pragmatics: 'Từ khóa chính thức của BBC: hiện tượng mực nước biển dâng nhanh do gió bão đẩy vào bờ, có thể cao tới 10 mét.',
+        audioUrl: ''
+      },
+      {
+        id: 'p2',
+        category: 'phrases',
+        word: 'sweep in',
+        phonetic: '/ˈswiː.pɪn/',
+        pos: 'phr.v',
+        meaning: 'tràn vào / ập tới nhanh và mạnh mẽ',
+        note: 'Âm /p/ cuối "sweep" nối thẳng sang nguyên âm /ɪ/ của "in" thành "swee-pin".',
+        pragmatics: 'Từ khóa chính thức của BBC: hình ảnh ẩn dụ sống động chỉ bão, gió hoặc dòng nước ập vào ồ ạt, khó cản.',
+        audioUrl: ''
+      },
+      {
+        id: 'p3',
+        category: 'phrases',
+        word: 'extreme weather',
+        phonetic: '/ɪkˌstriːm ˈweð.ɚ/',
+        pos: 'n.phr',
+        meaning: 'thời tiết cực đoan',
+        note: 'Trọng âm chính ở "extreme" và "weather"; âm /ð/ rung nhẹ ở giữa "weather".',
+        pragmatics: 'Cụm từ trung tâm của tập phát sóng, bao gồm bão lớn, nắng nóng cực độ, hạn hán, lũ lụt và cháy rừng.',
+        audioUrl: ''
+      },
+      {
+        id: 'p4',
+        category: 'phrases',
+        word: 'climate change',
+        phonetic: '/ˈklaɪ.mət tʃeɪndʒ/',
+        pos: 'n.phr',
+        meaning: 'biến đổi khí hậu',
+        note: 'Âm /t/ cuối "climate" chặn hơi nhẹ trước /tʃ/ của "change".',
+        pragmatics: 'Dùng để chỉ sự thay đổi dài hạn của hệ thống khí hậu toàn cầu và các tác động liên quan.',
+        audioUrl: ''
+      },
+      {
+        id: 'p5',
+        category: 'phrases',
+        word: 'slowing down',
+        phonetic: '/ˈsloʊ.ɪŋ daʊn/',
+        pos: 'phr.v',
+        meaning: 'đang chậm lại, di chuyển chậm hơn',
+        note: 'Âm mũi /ŋ/ của "slowing" chuyển tiếp tự nhiên sang /d/ của "down".',
+        pragmatics: 'Chỉ xu hướng các cơn bão di chuyển qua một khu vực chậm hơn trước, khiến mưa gió kéo dài lâu hơn.',
+        audioUrl: ''
+      },
+      {
+        id: 'p6',
+        category: 'phrases',
+        word: 'loss of life',
+        phonetic: '/ˌlɒs əv ˈlaɪf/',
+        pos: 'n.phr',
+        meaning: 'thiệt hại về nhân mạng, số người chết',
+        note: 'Giới từ "of" giảm âm thành /əv/ nối sau /s/ của "loss".',
+        pragmatics: 'Cách diễn đạt chuẩn mực trong tin tức khi nói về tử vong do thiên tai hoặc thảm họa.',
+        audioUrl: ''
+      },
+      {
+        id: 'p7',
+        category: 'phrases',
+        word: 'sea levels are rising',
+        phonetic: '/siː ˈlev.əlz ɚ ˈraɪ.zɪŋ/',
+        pos: 'v.phr',
+        meaning: 'mực nước biển đang dâng cao',
+        note: 'Âm /z/ cuối "levels" nối sang "are" giảm âm /ɚ/ rồi sang "rising".',
+        pragmatics: 'Cụm từ then chốt giải thích vì sao nước dâng do bão (storm surge) ngày càng nguy hiểm hơn.',
+        audioUrl: ''
+      },
+      {
+        id: 'p8',
+        category: 'phrases',
+        word: 'average temperature',
+        phonetic: '/ˈæv.ɚ.ɪdʒ ˈtem.pɚ.ə.tʃɚ/',
+        pos: 'n.phr',
+        meaning: 'nhiệt độ trung bình',
+        note: 'Cả hai từ đều có âm /ɚ/ uốn lưỡi giọng Mỹ và trọng âm rơi vào âm tiết đầu.',
+        pragmatics: 'Dùng trong thống kê khí hậu toàn cầu (như mức tăng khoảng 1°C tính từ năm 1970).',
+        audioUrl: ''
+      },
+      {
+        id: 'p9',
+        category: 'phrases',
+        word: 'find out',
+        phonetic: '/faɪnˈdaʊt/',
+        pos: 'phr.v',
+        meaning: 'tìm ra, khám phá ra (đáp án / sự thật)',
+        note: 'Âm /d/ cuối "find" nối liền sang "out" thành "fine-dout".',
+        pragmatics: 'Rất thường gặp trong các chương trình đố vui hoặc bản tin khoa học khi công bố kết quả.',
+        audioUrl: ''
+      },
+      {
+        id: 'p10',
+        category: 'phrases',
+        word: 'lead to',
+        phonetic: '/ˈliː.d.t̬uː/',
+        pos: 'phr.v',
+        meaning: 'dẫn đến, gây ra (hệ quả)',
+        note: 'Âm /d/ cuối "lead" nối sang "to" (giọng Mỹ có thể đọc nhẹ thành Flap T /t̬uː/).',
+        pragmatics: 'Diễn đạt mối quan hệ nhân – quả trực tiếp giữa biến đổi nhiệt độ và các hiện tượng cực đoan.',
+        audioUrl: ''
+      },
+      {
+        id: 'p11',
+        category: 'phrases',
+        word: 'particularly heavy rain',
+        phonetic: '/pɚˈtɪk.jə.lɚ.li ˈhev.i reɪn/',
+        pos: 'n.phr',
+        meaning: 'mưa đặc biệt lớn, mưa xối xả',
+        note: 'Trọng âm rơi vào "-TIC-" của "particularly" và "HEAV-y".',
+        pragmatics: 'Dùng nhấn mạnh lượng mưa vượt mức bình thường, là tác nhân kích hoạt sạt lở đất và lũ bùn.',
+        audioUrl: ''
+      },
+      {
+        id: 'p12',
+        category: 'phrases',
+        word: 'six minutes are up',
+        phonetic: '/sɪks ˈmɪn.ɪt.sɚˈʌp/',
+        pos: 'phr',
+        meaning: 'thời lượng sáu phút đã hết',
+        note: 'Âm /s/ cuối "minutes" nối sang "are" giảm âm /ɚ/ rồi nối /r/ sang "up".',
+        pragmatics: 'Câu kết quen thuộc báo hiệu hết thời lượng 6 phút của chuyên mục 6 Minute English.',
+        audioUrl: ''
+      },
+      {
+        id: 'p13',
+        category: 'phrases',
+        word: 'show notes',
+        phonetic: '/ˈʃoʊ noʊts/',
+        pos: 'n.phr',
+        meaning: 'phần ghi chú chương trình / tóm tắt nội dung',
+        note: 'Hai nguyên âm đôi /oʊ/ rõ ràng ở cả "show" và "notes".',
+        pragmatics: 'Chỉ phần mô tả, liên kết tài liệu đính kèm trên trang podcast hoặc trang web của BBC.',
+        audioUrl: ''
+      }
+    ];
+
+    const QUIZ_DATA = [
+      // === PHẦN 1: NGHE / ĐỌC HIỂU NỘI DUNG BÀI (CÂU 1 - 6) ===
+      {
+        id: 'q1',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Câu hỏi đố của chương trình)',
+        question: '1. According to Sarah Keith-Lucas at the end of the episode, by approximately how much has Earth’s average temperature increased since 1970?',
+        options: [
+          '(A) Around 0.5°C',
+          '(B) Around 1°C',
+          '(C) Around 2°C',
+          '(D) Around 3°C'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) Around 1°C</strong> — Phil đoán khoảng 2°C, nhưng Sarah giải đáp chính xác là khoảng <strong>1°C</strong> (mức trung bình toàn bề mặt đất và đại dương kể từ năm 1970).'
+      },
+      {
+        id: 'q2',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Khái niệm & tên gọi bão)',
+        question: '2. What does Sarah explain about hurricanes, cyclones, and typhoons?',
+        options: [
+          '(A) They are completely different types of weather formed over cold polar seas.',
+          '(B) They are the same rotating storm systems over warm tropical waters, given different names by region.',
+          '(C) Hurricanes only occur in the Indian Ocean, while typhoons only occur in the Atlantic.',
+          '(D) Climate change will make all tropical storms move faster across land.'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B)</strong> — Bài nghe nêu rõ: <em>hurricanes</em> (Đại Tây Dương), <em>cyclones</em> (Ấn Độ Dương) và <em>typhoons</em> (Tây Thái Bình Dương) thực chất là cùng dạng hệ thống bão xoay tròn trên vùng nước nhiệt đới ấm.'
+      },
+      {
+        id: 'q3',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Tác động khi bão di chuyển chậm)',
+        question: '3. According to meteorologist Darren Bett, what happens when storms move more slowly across an area?',
+        options: [
+          '(A) Winds weaken immediately and rain stops earlier.',
+          '(B) The Arctic stops warming faster than the global average.',
+          '(C) Strong winds and rain last longer in the same area, increasing flooding, landslides, and mudslides.',
+          '(D) Storm surges become lower than 1 metre.'
+        ],
+        correctIndex: 2,
+        explanation: '<strong>Đáp án đúng: (C)</strong> — Khi bão di chuyển chậm lại, gió mạnh và mưa kéo dài hơn trên cùng một khu vực, làm tăng khả năng ngập lụt, sạt lở đất (<em>landslides</em>) và lũ bùn (<em>mudslides</em>).'
+      },
+      {
+        id: 'q4',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Phân biệt hiện tượng)',
+        question: '4. What is the difference between a landslide and a mudslide mentioned in the programme?',
+        options: [
+          '(A) Mudslides tend to be faster and more liquid than landslides.',
+          '(B) Landslides only happen in oceans, while mudslides happen in deserts.',
+          '(C) Mudslides are slower and made only of solid rocks.',
+          '(D) There is no difference in speed or consistency between the two.'
+        ],
+        correctIndex: 0,
+        explanation: '<strong>Đáp án đúng: (A)</strong> — Sarah giải thích <em>landslides</em> là đất hoặc đá trượt nhanh xuống dốc, còn <em>mudslides</em> có xu hướng nhanh hơn và lỏng hơn (nhiều bùn hơn).'
+      },
+      {
+        id: 'q5',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Nguy hiểm của storm surge)',
+        question: '5. Why could storm surges become even more dangerous as climate change continues?',
+        options: [
+          '(A) Sea levels are rising and warming seas can make storm surges more dangerous, reaching up to 10 metres high.',
+          '(B) Oceans are freezing over and blocking storm winds.',
+          '(C) Storm surges only affect areas far away from coastlines.',
+          '(D) Rising sea levels reduce the force of water moving inland.'
+        ],
+        correctIndex: 0,
+        explanation: '<strong>Đáp án đúng: (A)</strong> — Biến đổi khí hậu làm ấm đại dương và nâng mực nước biển; khi bão đẩy nước tràn vào đất liền (<em>storm surge</em>, có thể cao tới 10m), mức độ tàn phá và thương vong càng lớn.'
+      },
+      {
+        id: 'q6',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Tốc độ nóng lên khu vực)',
+        question: '6. What point does Sarah make about the Arctic compared to the global average warming rate?',
+        options: [
+          '(A) The Arctic is warming at the exact same rate as every other place on Earth.',
+          '(B) The Arctic is warming three times faster than the average rate.',
+          '(C) The Arctic is cooling down while the rest of the world warms.',
+          '(D) Regional warming rates have no link to extreme weather events.'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B)</strong> — Sarah nhấn mạnh mức 1°C chỉ là trung bình toàn cầu, trong khi Bắc Cực (<em>the Arctic</em>) đang nóng lên nhanh gấp 3 lần mức trung bình.'
+      },
+
+      // === PHẦN 2: VẬN DỤNG TỪ VỰNG & 10 CẤU TRÚC NGỮ PHÁP TRONG BÀI (CÂU 7 - 12) ===
+      {
+        id: 'q7',
+        part: 'Phần 2 • Từ vựng trọng tâm (Vocabulary)',
+        question: '7. Heavy rainfall after the typhoon triggered a fast-moving _______ that buried several roads along the hillside.',
+        options: [
+          '(A) likelihood',
+          '(B) mudslide',
+          '(C) heatwave',
+          '(D) casualty'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) mudslide</strong> — Từ <strong>mudslide</strong> (lũ bùn / sạt lở bùn lỏng) phù hợp nhất khi nói về dòng bùn lỏng trượt nhanh xuống sườn dốc sau mưa lớn.'
+      },
+      {
+        id: 'q8',
+        part: 'Phần 2 • Cụm từ & Thành ngữ (Idioms & Collocations)',
+        question: '8. Coastal residents were evacuated before the massive storm could _______ from the ocean.',
+        options: [
+          '(A) sweep in',
+          '(B) slow down',
+          '(C) warm up',
+          '(D) give out'
+        ],
+        correctIndex: 0,
+        explanation: '<strong>Đáp án đúng: (A) sweep in</strong> — Cụm động từ <strong>sweep in</strong> diễn tả cơn bão hoặc luồng gió/nước ập vào nhanh và mạnh mẽ.'
+      },
+      {
+        id: 'q9',
+        part: 'Phần 2 • Ngữ pháp (Câu điều kiện loại 1 với If + hiện tại đơn)',
+        question: '9. If a slow-moving storm _______ over a coastal city for hours, heavy rain can cause severe flooding.',
+        options: [
+          '(A) stay',
+          '(B) stays',
+          '(C) will stay',
+          '(D) stayed'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) stays</strong> — Trong câu điều kiện loại 1 diễn tả quy luật/khả năng thực tế, mệnh đề <em>If</em> chia ở thì hiện tại đơn (chủ ngữ số ít <em>a slow-moving storm</em> đi với <strong>stays</strong>).'
+      },
+      {
+        id: 'q10',
+        part: 'Phần 2 • Ngữ pháp (Tương lai tiếp diễn giới thiệu nội dung)',
+        question: '10. Today on our science podcast, we _______ about how rising sea levels affect coastal communities.',
+        options: [
+          '(A) are talk',
+          '(B) will be talking',
+          '(C) have talk',
+          '(D) were talked'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) will be talking</strong> — Thì tương lai tiếp diễn (<strong>will be + V-ing</strong>) được dùng tự nhiên để giới thiệu chủ đề chương trình/nội dung sẽ diễn ra.'
+      },
+      {
+        id: 'q11',
+        part: 'Phần 2 • Ngữ pháp (Hiện tại tiếp diễn diễn tả xu hướng đang diễn ra)',
+        question: '11. Climate scientists warn that global sea levels _______ as ocean waters warm and glaciers melt.',
+        options: [
+          '(A) are rising',
+          '(B) rise since 1970',
+          '(C) risen',
+          '(D) is rise'
+        ],
+        correctIndex: 0,
+        explanation: '<strong>Đáp án đúng: (A) are rising</strong> — Thì hiện tại tiếp diễn (<strong>are rising</strong>) diễn tả một xu hướng, biến đổi đang diễn ra liên tục trong giai đoạn hiện tại.'
+      },
+      {
+        id: 'q12',
+        part: 'Phần 2 • Ngữ pháp (Mệnh đề quan hệ không xác định với "which")',
+        question: '12. A storm surge is a sudden rise in sea level, _______ can push large amounts of water inland.',
+        options: [
+          '(A) what',
+          '(B) which',
+          '(C) where',
+          '(D) who'
+        ],
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) which</strong> — Sau dấu phẩy bổ sung thông tin cho danh từ chỉ sự vật/hiện tượng (<em>a sudden rise in sea level</em>), ta dùng đại từ quan hệ <strong>which</strong>.'
+      }
+    ];
+
+    let currentTab = 'all';
+    let searchQuery = '';
+    let dictationMode = false;
+    let isPlayingAll = false;
+    let playAllAbortController = null;
+    let userDictationAnswers = {};
+    let revealedDictationIds = {};
+
+    const tableBody = document.getElementById('vocab-table-body');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const speechRateSelect = document.getElementById('speech-rate');
+    const btnToggleDictation = document.getElementById('btn-toggle-dictation');
+    const dictationBtnLabel = document.getElementById('dictation-btn-label');
+    const dictationBanner = document.getElementById('dictation-banner');
+    const dictationScorePill = document.getElementById('dictation-score-pill');
+    const dictationScoreText = document.getElementById('dictation-score-text');
+    const btnClearAllDictation = document.getElementById('btn-clear-all-dictation');
+    const btnPlayAll = document.getElementById('btn-play-all');
+    const playAllLabel = document.getElementById('play-all-label');
+
+    const isIOSDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    let currentPlayingAudio = null;
+
+    function stopAllAudio() {
+      if (currentPlayingAudio) {
+        try {
+          currentPlayingAudio.pause();
+          currentPlayingAudio.currentTime = 0;
+        } catch (e) {}
+        currentPlayingAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('.speaker-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white');
+      });
+      document.querySelectorAll('#vocab-table-body tr').forEach(tr => {
+        tr.classList.remove('bg-indigo-50/70');
+      });
+    }
+
+    function speakWithWebSpeech(text, rate = 1) {
+      return new Promise((resolve) => {
+        if (!('speechSynthesis' in window)) {
+          resolve();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = rate;
+
+        const voices = window.speechSynthesis.getVoices();
+        const preferredOrder = ['google us english', 'aria', 'jenny', 'guy', 'samantha', 'alex', 'david', 'zira'];
+        const usVoices = voices.filter(v => v.lang && (v.lang.toLowerCase() === 'en-us' || v.lang.toLowerCase().startsWith('en_us')));
+        const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        const candidateVoices = usVoices.length > 0 ? usVoices : enVoices;
+
+        if (candidateVoices.length > 0) {
+          candidateVoices.sort((a, b) => {
+            const aIdx = preferredOrder.findIndex(k => a.name.toLowerCase().includes(k));
+            const bIdx = preferredOrder.findIndex(k => b.name.toLowerCase().includes(k));
+            if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+            if (aIdx !== -1) return -1;
+            if (bIdx !== -1) return 1;
+            return a.name.localeCompare(b.name);
+          });
+          utterance.voice = candidateVoices[0];
+        }
+
+        utterance.onend = () => resolve();
+        utterance.onerror = () => resolve();
+        window.speechSynthesis.speak(utterance);
+      });
+    }
+
+    function playItemAudio(item, btnElement = null, highlightRow = false) {
+      return new Promise((resolve) => {
+        stopAllAudio();
+        const rate = parseFloat(speechRateSelect.value) || 1;
+        const rowElement = btnElement ? btnElement.closest('tr') : null;
+
+        if (btnElement) {
+          btnElement.classList.add('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white');
+        }
+        if (highlightRow && rowElement) {
+          rowElement.classList.add('bg-indigo-50/70');
+          rowElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        const cleanup = () => {
+          if (btnElement) {
+            btnElement.classList.remove('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white');
+          }
+          if (highlightRow && rowElement) {
+            rowElement.classList.remove('bg-indigo-50/70');
+          }
+          resolve();
+        };
+
+        if (item.category === 'vocab' && item.audioUrl && !isIOSDevice) {
+          const audio = new Audio(item.audioUrl);
+          audio.playbackRate = rate;
+          currentPlayingAudio = audio;
+
+          let settled = false;
+          const fallbackToTTS = async () => {
+            if (settled) return;
+            settled = true;
+            currentPlayingAudio = null;
+            await speakWithWebSpeech(item.word, rate);
+            cleanup();
+          };
+
+          audio.onended = () => {
+            if (!settled) {
+              settled = true;
+              currentPlayingAudio = null;
+              cleanup();
+            }
+          };
+          audio.onerror = fallbackToTTS;
+
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(fallbackToTTS);
+          }
+        } else {
+          speakWithWebSpeech(item.word, rate).then(cleanup);
+        }
+      });
+    }
+
+    function getFilteredItems() {
+      return VOCAB_DATA.filter(item => {
+        const matchesTab = currentTab === 'all' || item.category === currentTab;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          item.word.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.phonetic.toLowerCase().includes(q) ||
+          item.pragmatics.toLowerCase().includes(q);
+        return matchesTab && matchesSearch;
+      });
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[-–—]/g, ' ')
+        .replace(/[.,!?;:"()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function updateDictationScore() {
+      let correctCount = 0;
+      VOCAB_DATA.forEach(item => {
+        const ans = userDictationAnswers[item.id] || '';
+        if (ans && normalizeText(ans) === normalizeText(item.word)) {
+          correctCount++;
+        }
+      });
+      dictationScoreText.textContent = `${correctCount} / ${VOCAB_DATA.length}`;
+    }
+
+    function renderTable() {
+      const items = getFilteredItems();
+      tableBody.innerHTML = '';
+
+      if (items.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      items.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/90 transition-colors group align-top';
+
+        const savedVal = userDictationAnswers[item.id] || '';
+        const isCorrect = savedVal && normalizeText(savedVal) === normalizeText(item.word);
+        const isWrong = savedVal && !isCorrect;
+        const isRevealed = !!revealedDictationIds[item.id];
+
+        const cambridgeUrl = `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(item.word.split(' ')[0].toLowerCase())}`;
+        const collinsUrl = `https://www.collinsdictionary.com/dictionary/english/${encodeURIComponent(item.word.split(' ')[0].toLowerCase())}`;
+
+        let wordCellHtml = '';
+        if (!dictationMode) {
+          wordCellHtml = `
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-slate-900 text-sm sm:text-[15px]">${item.word}</span>
+                ${item.category === 'vocab'
+                  ? `<span class="px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 text-[10px] font-semibold">US Audio</span>`
+                  : `<span class="px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 text-[10px] font-semibold">Phrase</span>`
+                }
+              </div>
+              <div class="flex items-center gap-2 text-[11px]">
+                <a href="${cambridgeUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 underline decoration-slate-200 hover:decoration-indigo-400 transition">Cambridge</a>
+                <span class="text-slate-300">•</span>
+                <a href="${collinsUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 underline decoration-slate-200 hover:decoration-indigo-400 transition">Collins</a>
+              </div>
+            </div>
+          `;
+        } else {
+          let inputBorder = 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-500/20 bg-white';
+          if (isCorrect) inputBorder = 'border-emerald-500 bg-emerald-50/60 text-emerald-900 font-semibold';
+          else if (isWrong) inputBorder = 'border-rose-400 bg-rose-50/50 text-rose-900';
+
+          wordCellHtml = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  data-dictation-id="${item.id}"
+                  value="${savedVal.replace(/"/g, '&quot;')}"
+                  placeholder="Nghe &amp; gõ lại..."
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  class="dictation-input w-full min-w-[145px] px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border ${inputBorder} focus:outline-none focus:ring-2 transition"
+                >
+                <button type="button" data-reveal-id="${item.id}" title="Hiện/Ẩn đáp án" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-500 hover:text-indigo-600 transition cursor-pointer shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+                ${savedVal ? `
+                  <button type="button" data-clear-row-id="${item.id}" title="Xóa ô này" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition cursor-pointer shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                ` : ''}
+              </div>
+              ${isCorrect ? `<div class="text-[11px] text-emerald-700 font-semibold">✓ Chính xác!</div>` : ''}
+              ${isWrong ? `<div class="text-[11px] text-rose-600 font-medium">✗ Chưa khớp, thử lại hoặc bấm mắt xem gợi ý</div>` : ''}
+              ${isRevealed ? `<div class="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded inline-block">${item.word}</div>` : ''}
+            </div>
+          `;
+        }
+
+        tr.innerHTML = `
+          <td class="py-3 pl-3.5 pr-2 text-center text-xs font-mono text-slate-400 font-semibold">${index + 1}</td>
+          <td class="py-3 px-2.5 text-center">
+            <button type="button" data-play-id="${item.id}" aria-label="Nghe phát âm ${item.word}" class="speaker-btn w-8 h-8 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center transition cursor-pointer shadow-2xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+              </svg>
+            </button>
+          </td>
+          <td class="py-3 px-3">${wordCellHtml}</td>
+          <td class="py-3 px-3">
+            <div class="font-mono text-xs text-slate-600">${dictationMode && !isCorrect && !isRevealed ? '••••••••' : item.phonetic}</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">${item.pos}</span>
+          </td>
+          <td class="py-3 px-3 font-medium text-slate-800 leading-snug">${item.meaning}</td>
+          <td class="py-3 px-3 text-xs text-slate-600 leading-relaxed">${item.note}</td>
+          <td class="py-3 pl-3 pr-3.5 text-xs text-slate-600 leading-relaxed">${item.pragmatics}</td>
+        `;
+
+        tableBody.appendChild(tr);
+      });
+
+      attachTableEvents();
+    }
+
+    function attachTableEvents() {
+      document.querySelectorAll('[data-play-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-play-id');
+          const item = VOCAB_DATA.find(w => w.id === id);
+          if (item) playItemAudio(item, btn, false);
+        });
+      });
+
+      document.querySelectorAll('.dictation-input').forEach(input => {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const id = input.getAttribute('data-dictation-id');
+            userDictationAnswers[id] = input.value;
+            updateDictationScore();
+            renderTable();
+            const nextInput = document.querySelector(`.dictation-input[data-dictation-id="${id}"]`);
+            if (nextInput) nextInput.focus();
+          }
+        });
+        input.addEventListener('blur', () => {
+          const id = input.getAttribute('data-dictation-id');
+          if ((userDictationAnswers[id] || '') !== input.value) {
+            userDictationAnswers[id] = input.value;
+            updateDictationScore();
+            renderTable();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-reveal-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-reveal-id');
+          revealedDictationIds[id] = !revealedDictationIds[id];
+          renderTable();
+        });
+      });
+
+      document.querySelectorAll('[data-clear-row-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-clear-row-id');
+          delete userDictationAnswers[id];
+          delete revealedDictationIds[id];
+          updateDictationScore();
+          renderTable();
+        });
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+          b.classList.add('text-slate-600');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+        btn.classList.remove('text-slate-600');
+        btn.setAttribute('aria-selected', 'true');
+
+        if (btn.id === 'tab-all') currentTab = 'all';
+        else if (btn.id === 'tab-vocab') currentTab = 'vocab';
+        else if (btn.id === 'tab-phrases') currentTab = 'phrases';
+
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    btnToggleDictation.addEventListener('click', () => {
+      dictationMode = !dictationMode;
+      btnToggleDictation.setAttribute('aria-pressed', String(dictationMode));
+
+      if (dictationMode) {
+        dictationBtnLabel.textContent = 'Chế độ chép chính tả: Bật';
+        btnToggleDictation.classList.add('border-indigo-300', 'bg-indigo-50', 'text-indigo-800');
+        dictationBanner.classList.remove('hidden');
+        dictationScorePill.classList.remove('hidden');
+        btnClearAllDictation.classList.remove('hidden');
+        updateDictationScore();
+      } else {
+        dictationBtnLabel.textContent = 'Chế độ chép chính tả: Tắt';
+        btnToggleDictation.classList.remove('border-indigo-300', 'bg-indigo-50', 'text-indigo-800');
+        dictationBanner.classList.add('hidden');
+        dictationScorePill.classList.add('hidden');
+        btnClearAllDictation.classList.add('hidden');
+      }
+      renderTable();
+    });
+
+    btnClearAllDictation.addEventListener('click', () => {
+      userDictationAnswers = {};
+      revealedDictationIds = {};
+      updateDictationScore();
+      renderTable();
+    });
+
+    btnPlayAll.addEventListener('click', async () => {
+      if (isPlayingAll) {
+        isPlayingAll = false;
+        if (playAllAbortController) playAllAbortController.abort = true;
+        stopAllAudio();
+        playAllLabel.textContent = 'Nghe tất cả';
+        return;
+      }
+
+      const items = getFilteredItems();
+      if (items.length === 0) return;
+
+      isPlayingAll = true;
+      const controller = { abort: false };
+      playAllAbortController = controller;
+      playAllLabel.textContent = 'Dừng phát';
+
+      for (let i = 0; i < items.length; i++) {
+        if (controller.abort) break;
+        const item = items[i];
+        const rowBtn = document.querySelector(`[data-play-id="${item.id}"]`);
+        await playItemAudio(item, rowBtn, true);
+        if (controller.abort) break;
+        if (i < items.length - 1) {
+          await new Promise(r => setTimeout(r, 1600));
+        }
+      }
+
+      isPlayingAll = false;
+      playAllLabel.textContent = 'Nghe tất cả';
+    });
+
+    document.querySelectorAll('[data-speak-snippet]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-speak-snippet');
+        const rate = parseFloat(speechRateSelect.value) || 1;
+        stopAllAudio();
+        speakWithWebSpeech(text, rate);
+      });
+    });
+
+    const btnToggleQuiz = document.getElementById('btn-toggle-quiz');
+    const toggleQuizLabel = document.getElementById('toggle-quiz-label');
+    const toggleQuizIcon = document.getElementById('toggle-quiz-icon');
+    const bbcQuizBody = document.getElementById('bbc-quiz-body');
+    const quizContainer = document.getElementById('quiz-questions-container');
+    const btnGradeQuiz = document.getElementById('btn-grade-quiz');
+    const btnResetQuiz = document.getElementById('btn-reset-quiz');
+    const quizScoreBadge = document.getElementById('quiz-score-badge');
+    const quizScoreValue = document.getElementById('quiz-score-value');
+
+    let isQuizOpen = false;
+    let isQuizGraded = false;
+    let selectedQuizAnswers = {};
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      QUIZ_DATA.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl p-4 border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-3';
+
+        const isVocabGrammarPart = q.part.startsWith('Phần 2');
+        const badgeStyle = isVocabGrammarPart
+          ? 'bg-indigo-50 text-indigo-700 border-indigo-200/80'
+          : 'bg-teal-50 text-teal-800 border-teal-200/80';
+
+        let optionsHtml = '';
+        q.options.forEach((opt, optIdx) => {
+          const isSelected = selectedQuizAnswers[q.id] === optIdx;
+          let optionClass = 'border-slate-200 hover:bg-slate-50 text-slate-700';
+
+          if (isQuizGraded) {
+            if (optIdx === q.correctIndex) {
+              optionClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            } else if (isSelected && optIdx !== q.correctIndex) {
+              optionClass = 'border-rose-400 bg-rose-50 text-rose-900';
+            } else {
+              optionClass = 'border-slate-200/70 opacity-70 text-slate-500';
+            }
+          } else if (isSelected) {
+            optionClass = 'border-indigo-500 bg-indigo-50/70 text-indigo-950 font-medium';
+          }
+
+          optionsHtml += `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg border ${optionClass} cursor-pointer transition text-xs sm:text-sm">
+              <input
+                type="radio"
+                name="${q.id}"
+                value="${optIdx}"
+                ${isSelected ? 'checked' : ''}
+                ${isQuizGraded ? 'disabled' : ''}
+                class="mt-0.5 accent-indigo-600 cursor-pointer"
+              >
+              <span class="leading-snug">${opt}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md border ${badgeStyle} text-[11px] font-bold">
+              ${q.part}
+            </span>
+            <p class="font-bold text-slate-900 text-xs sm:text-sm leading-relaxed">${q.question}</p>
+            <div class="space-y-1.5">${optionsHtml}</div>
+          </div>
+          ${isQuizGraded ? `
+            <div class="mt-2 pt-2.5 border-t border-slate-100 text-xs text-slate-700 bg-slate-50/90 p-2.5 rounded-lg leading-relaxed">
+              ${q.explanation}
+            </div>
+          ` : ''}
+        `;
+
+        quizContainer.appendChild(card);
+      });
+
+      if (!isQuizGraded) {
+        quizContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+          radio.addEventListener('change', (e) => {
+            selectedQuizAnswers[e.target.name] = parseInt(e.target.value, 10);
+            renderQuiz();
+          });
+        });
+      }
+    }
+
+    btnToggleQuiz.addEventListener('click', () => {
+      isQuizOpen = !isQuizOpen;
+      btnToggleQuiz.setAttribute('aria-expanded', String(isQuizOpen));
+      if (isQuizOpen) {
+        bbcQuizBody.classList.remove('hidden');
+        toggleQuizLabel.textContent = 'Thu gọn bài tập trắc nghiệm luyện tập (12 Câu)';
+        toggleQuizIcon.classList.add('rotate-180');
+        renderQuiz();
+      } else {
+        bbcQuizBody.classList.add('hidden');
+        toggleQuizLabel.textContent = 'Mở bài tập trắc nghiệm luyện tập (12 Câu)';
+        toggleQuizIcon.classList.remove('rotate-180');
+      }
+    });
+
+    btnGradeQuiz.addEventListener('click', () => {
+      isQuizGraded = true;
+      let score = 0;
+      QUIZ_DATA.forEach(q => {
+        if (selectedQuizAnswers[q.id] === q.correctIndex) score++;
+      });
+      quizScoreValue.textContent = `${score} / ${QUIZ_DATA.length}`;
+      quizScoreBadge.classList.remove('hidden');
+      quizScoreBadge.classList.add('inline-flex');
+      renderQuiz();
+    });
+
+    btnResetQuiz.addEventListener('click', () => {
+      isQuizGraded = false;
+      selectedQuizAnswers = {};
+      quizScoreBadge.classList.add('hidden');
+      quizScoreBadge.classList.remove('inline-flex');
+      renderQuiz();
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+    renderTable();
+  </script>
+
+<!-- dd-hub-mobile-audio-patch -->
+<style>
+  * { word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important; }
+  .dd-hub-home-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .dd-hub-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .dd-hub-home-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+</style>
+<script>
+(function() {
+  if (window.__ddHubAudioPatched) return;
+  window.__ddHubAudioPatched = true;
+
+  var cachedVoices = [];
+  var engineWarmedUp = false;
+
+  function refreshVoices() {
+    try {
+      if ("speechSynthesis" in window) {
+        var v = window.speechSynthesis.getVoices();
+        if (v && v.length) cachedVoices = v;
+      }
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickEnglishVoice() {
+    var list = cachedVoices.length ? cachedVoices : (("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : []);
+    if (!list || !list.length) return null;
+    return (
+      list.find(function(x) { return /en[-_]US/i.test(x.lang) && /natural|premium|samantha|ava|aaron/i.test(x.name); }) ||
+      list.find(function(x) { return /en[-_]US/i.test(x.lang); }) ||
+      list.find(function(x) { return /^en/i.test(x.lang); }) ||
+      null
+    );
+  }
+
+  function warmUpSpeechEngine(force) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      refreshVoices();
+      if (!engineWarmedUp || force) {
+        engineWarmedUp = true;
+        var u = new SpeechSynthesisUtterance("hello");
+        var voice = pickEnglishVoice();
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) || "en-US";
+        u.volume = 0.01;
+        u.rate = 1.15;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function speakFallbackText(text) {
+    if (!("speechSynthesis" in window)) return false;
+    var clean = String(text || "").replace(/s+/g, " ").trim();
+    if (!clean) return false;
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      refreshVoices();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+
+      var utter = new SpeechSynthesisUtterance(clean);
+      window.__ddHubActiveUtter = utter;
+      var voice = pickEnglishVoice();
+      if (voice) utter.voice = voice;
+      utter.lang = (voice && voice.lang) || "en-US";
+      utter.rate = 0.92;
+      utter.volume = 1.0;
+
+      var started = false;
+      utter.onstart = function() { started = true; };
+      utter.onend = function() { if (window.__ddHubActiveUtter === utter) window.__ddHubActiveUtter = null; };
+      utter.onerror = function() { if (window.__ddHubActiveUtter === utter) window.__ddHubActiveUtter = null; };
+
+      window.speechSynthesis.speak(utter);
+
+      setTimeout(function() {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          if (!started && !window.speechSynthesis.speaking) {
+            var retry = new SpeechSynthesisUtterance(clean);
+            window.__ddHubActiveUtter = retry;
+            if (voice) retry.voice = voice;
+            retry.lang = (voice && voice.lang) || "en-US";
+            retry.rate = 0.92;
+            retry.volume = 1.0;
+            window.speechSynthesis.speak(retry);
+          }
+        } catch (e) {}
+      }, 140);
+
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
+      var bar = document.createElement("div");
+      bar.className = "dd-hub-home-bar";
+      bar.innerHTML = '<a class="dd-hub-home-link" href="../"><span class="dd-hub-home-badge">DD</span><span>← DailyDictation Hub</span></a>';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  });
+
+  function unlockIOSAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!window.__ddHubAudioCtx) window.__ddHubAudioCtx = new AC();
+        if (window.__ddHubAudioCtx.state === "suspended") {
+          window.__ddHubAudioCtx.resume();
+        }
+      }
+      warmUpSpeechEngine(false);
+    } catch (e) {}
+  }
+  document.addEventListener("touchstart", unlockIOSAudio, { passive: true });
+  document.addEventListener("touchend", unlockIOSAudio, { passive: true });
+  document.addEventListener("pointerdown", unlockIOSAudio, { passive: true });
+  document.addEventListener("click", unlockIOSAudio, { passive: true });
+
+  var origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    var mediaEl = this;
+    unlockIOSAudio();
+    var p = origPlay.apply(this, arguments);
+    if (p && typeof p.catch === "function") {
+      return p.catch(function(err) {
+        var src = decodeURIComponent(mediaEl.currentSrc || mediaEl.src || "");
+        var fileMatch = src.match(//([^/?#]+).(mp3|ogg|wav|m4a)(?:[?#]|$)/i);
+        var fallbackPhrase = mediaEl.dataset && (mediaEl.dataset.speakText || mediaEl.dataset.text || mediaEl.dataset.phrase);
+        if (!fallbackPhrase && fileMatch) {
+          fallbackPhrase = fileMatch[1].replace(/[_-]+/g, " ").replace(/(uk|us|gb|audio|pron)/gi, "").trim();
+        }
+        if (fallbackPhrase && speakFallbackText(fallbackPhrase)) {
+          return Promise.resolve();
+        }
+        throw err;
+      });
+    }
+    return p;
+  };
+})();
+</script>
+</body>
+</html>
+</body>
+</html>
