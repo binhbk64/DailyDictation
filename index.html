@@ -1354,22 +1354,6 @@
     }
   }
 
-  // ===== ĐỒNG BỘ TOKEN & YÊU CẦU CẤU HÌNH QUA POSTMESSAGE CHO BÀI HỌC CON =====
-  window.addEventListener("message", (event) => {
-    const data = event && event.data;
-    if (!data) return;
-    if (data.type === "DD_HUB_REQUEST_GH_CONFIG") {
-      const cfg = getGhConfig();
-      const iframe = document.getElementById("lesson-viewer-frame");
-      if (cfg && cfg.token && iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: "DD_HUB_GH_CONFIG", config: cfg }, "*");
-      } else {
-        openGithubConfigModal();
-        showToast("Vui lòng cấu hình GitHub Token tại trang chủ Hub để đồng bộ MP3!");
-      }
-    }
-  });
-
   function updateSyncBadge(state, customText) {
     const badge = document.getElementById("sync-status-badge");
     const text = document.getElementById("sync-status-text");
@@ -1792,6 +1776,7 @@
     const helperTag = `
 <!-- dd-hub-mobile-audio-patch -->
 <style>
+  /* Giữ nguyên từ, tuyệt đối không bẻ gãy giữa chữ */
   * {
     word-break: normal !important;
     overflow-wrap: normal !important;
@@ -1799,6 +1784,7 @@
     -webkit-hyphens: none !important;
   }
 
+  /* Không bao giờ ngắt dòng ở cột Từ / Cụm từ, Phiên âm (US) và Từ loại */
   table td:nth-child(2),
   table th:nth-child(2),
   table td:nth-child(3),
@@ -1810,6 +1796,7 @@
     white-space: nowrap !important;
   }
 
+  /* Trên điện thoại: đồng bộ bố cục & khoảng cách các cột của DailyDictation y hệt bên BBC */
   @media (max-width: 768px) {
     .dd-hub-mobile-table-wrap {
       overflow-x: auto !important;
@@ -1832,6 +1819,7 @@
       vertical-align: top !important;
     }
 
+    /* Cột 1: Nghe */
     table th:nth-child(1),
     table td:nth-child(1) {
       width: 56px !important;
@@ -1840,6 +1828,7 @@
       white-space: nowrap !important;
     }
 
+    /* Cột 2: Từ / Cụm từ - tuyệt đối không ngắt dòng, khoảng cách thoáng như BBC */
     table th:nth-child(2),
     table td:nth-child(2) {
       min-width: 175px !important;
@@ -1850,6 +1839,7 @@
       white-space: nowrap !important;
     }
 
+    /* Cột 3: Phiên âm (US) - không ngắt dòng */
     table th:nth-child(3),
     table td:nth-child(3) {
       min-width: 150px !important;
@@ -1857,6 +1847,7 @@
       padding-right: 18px !important;
     }
 
+    /* Cột 4: Từ loại - không ngắt dòng */
     table th:nth-child(4),
     table td:nth-child(4) {
       min-width: 76px !important;
@@ -1864,6 +1855,7 @@
       text-align: center !important;
     }
 
+    /* Cột 5: Nghĩa tiếng Việt */
     table th:nth-child(5),
     table td:nth-child(5) {
       min-width: 175px !important;
@@ -1872,6 +1864,7 @@
       padding-right: 18px !important;
     }
 
+    /* Cột 6: Ghi chú nghe & nối âm */
     table th:nth-child(6),
     table td:nth-child(6) {
       min-width: 245px !important;
@@ -1880,6 +1873,7 @@
       padding-right: 18px !important;
     }
 
+    /* Cột 7: Sắc thái / Ngữ dụng */
     table th:nth-child(7),
     table td:nth-child(7) {
       min-width: 255px !important;
@@ -1888,6 +1882,7 @@
     }
   }
 
+  /* Đồng bộ giao diện gọn gàng kiểu BBC cho bài DailyDictation */
   .dd-hub-bbc-style-sync #btn-play-all {
     background-color: #4f46e5 !important;
     color: #ffffff !important;
@@ -2081,105 +2076,10 @@
     });
   }
 
-  // ===== TỰ ĐỘNG ĐỒNG BỘ FILE MP3 TỪ GITHUB CHO ĐIỆN THOẠI =====
-  function getRuntimeGhCfg() {
-    var rt = window.__ddHubRuntimeGhConfig || {};
-    var hub = {};
-    try {
-      var raw = localStorage.getItem("dd_hub_github_config_v1");
-      if (raw) hub = JSON.parse(raw) || {};
-    } catch (e) {}
-    return {
-      owner: String(rt.owner || hub.owner || "binhbk64").trim(),
-      repo: String(rt.repo || hub.repo || "DailyDictation").trim(),
-      branch: String(rt.branch || hub.branch || "main").trim(),
-      audioDir: String(rt.audioDir || "audio").trim().replace(/^\/+|\/+$/g, ""),
-      token: String(rt.token || hub.token || "").trim()
-    };
-  }
-
-  function fmtBytesHub(bytes) {
-    if (!bytes || isNaN(bytes)) return "0 KB";
-    return bytes < 1024 * 1024 ? (bytes / 1024).toFixed(1) + " KB" : (bytes / (1024 * 1024)).toFixed(2) + " MB";
-  }
-
-  function escHtmlHub(s) {
-    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  async function syncRemoteMp3FromGitHub() {
-    var listEl = document.getElementById("pn-global-mp3-list");
-    var hintEl = document.getElementById("pn-global-mp3-hint");
-    var clearEl = document.getElementById("pn-global-mp3-clear");
-    if (!listEl) return;
-
-    var cfg = getRuntimeGhCfg();
-    var dirPart = cfg.audioDir ? "/" + cfg.audioDir.split("/").map(encodeURIComponent).join("/") : "";
-    var apiUrl = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents" + dirPart + "?ref=" + encodeURIComponent(cfg.branch) + "&t=" + Date.now();
-    var headers = { Accept: "application/vnd.github+json" };
-    if (cfg.token) headers.Authorization = "Bearer " + cfg.token;
-
-    try {
-      var res = await fetch(apiUrl, { headers: headers, cache: "no-store" });
-      if (!res.ok) return;
-      var items = await res.json();
-      if (!Array.isArray(items)) return;
-
-      var mp3s = items.filter(function(it) {
-        return it && it.type === "file" && /\.(mp3|m4a|wav|ogg)$/i.test(it.name);
-      });
-      if (!mp3s.length) return;
-
-      // Lưu vào meta localStorage để trang con cũng dùng được
-      try {
-        var meta = mp3s.map(function(it) {
-          return {
-            id: "gh_" + (it.sha || it.name),
-            name: it.name,
-            safeName: it.name,
-            size: it.size || 0,
-            rawUrl: it.download_url || ("https://raw.githubusercontent.com/" + cfg.owner + "/" + cfg.repo + "/" + cfg.branch + "/" + it.path)
-          };
-        });
-        localStorage.setItem("dd_hub_global_mp3_meta_v1", JSON.stringify(meta));
-      } catch (e) {}
-
-      // Nếu danh sách đang trống trên điện thoại, hiển thị thẳng các file MP3 từ GitHub
-      if (listEl.children.length === 0 || listEl.classList.contains("hidden")) {
-        listEl.innerHTML = mp3s.map(function(it) {
-          var src = it.download_url || ("https://raw.githubusercontent.com/" + cfg.owner + "/" + cfg.repo + "/" + cfg.branch + "/" + it.path);
-          return '<div class="bg-slate-50 rounded-xl border border-slate-200 p-2.5 space-y-2">'
-            + '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">'
-            + '<div class="flex items-center gap-2 min-w-0 flex-wrap">'
-            + '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">MP3</span>'
-            + '<span class="font-semibold text-slate-800 truncate">' + escHtmlHub(it.name) + '</span>'
-            + '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">✓ GitHub</span>'
-            + '</div>'
-            + '<span class="font-mono text-[11px] text-slate-500">' + fmtBytesHub(it.size) + '</span>'
-            + '</div>'
-            + '<audio controls preload="metadata" src="' + escHtmlHub(src) + '" class="w-full h-10 rounded-lg"></audio>'
-            + '</div>';
-        }).join("");
-        listEl.classList.remove("hidden");
-        if (hintEl) hintEl.classList.add("hidden");
-        if (clearEl) clearEl.classList.remove("hidden");
-      }
-    } catch (e) {}
-  }
-
-  window.addEventListener("message", function(event) {
-    var d = event && event.data;
-    if (d && d.type === "DD_HUB_GH_CONFIG" && d.config) {
-      window.__ddHubRuntimeGhConfig = d.config;
-      syncRemoteMp3FromGitHub();
-    }
-  });
-
   document.addEventListener("DOMContentLoaded", function() {
     syncDailyDictationLayout();
     setTimeout(syncDailyDictationLayout, 200);
     setTimeout(syncDailyDictationLayout, 600);
-    setTimeout(syncRemoteMp3FromGitHub, 350);
     if (window.self === window.top && !document.querySelector(".dd-hub-home-bar")) {
       var bar = document.createElement("div");
       bar.className = "dd-hub-home-bar";
@@ -2247,11 +2147,9 @@
 
     if (htmlContent.includes("dd-hub-mobile-audio-patch")) return htmlContent;
     if (/<\/body>/i.test(htmlContent)) {
-      return htmlContent.replace(/<\/body>/i, `${helperTag}
-</body>`);
+      return htmlContent.replace(/<\/body>/i, `${helperTag}\n</body>`);
     }
-    return htmlContent + "
-" + helperTag;
+    return htmlContent + "\n" + helperTag;
   }
 
   function extractLessonStatsFromHtml(content, doc) {
@@ -2573,13 +2471,6 @@
     const st = item.status || "Chưa học";
     statusSel.value = st;
     statusSel.className = `status-select ${getStatusClass(st)}`;
-
-    iframe.onload = () => {
-      const cfg = getGhConfig();
-      if (cfg && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: "DD_HUB_GH_CONFIG", config: cfg }, "*");
-      }
-    };
 
     if (isHtmlContent) {
       const blob = new Blob([targetUrlOrHtml], { type: "text/html;charset=utf-8" });
