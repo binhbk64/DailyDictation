@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luyện Từ Vựng &amp; Nghe Hiểu: BBC 6 Minute English - How to enjoy winter</title>
+  <title>Luyện Từ Vựng &amp; Nghe Hiểu: BBC 6 Minute English - How to enjoy winter (ep-261217)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -45,13 +45,13 @@
         <div>
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/70 text-xs font-semibold mb-1">
             <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
-            BBC Learning English • 6 Minute English (Ep. 261217) • Trình độ B1–B2 • Chủ đề Mùa đông &amp; Sức khỏe tinh thần
+            BBC Learning English • 6 Minute English • Episode 261217 • Trình độ B1–B2 • Sức khỏe tinh thần &amp; mùa đông
           </div>
           <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            How to enjoy winter
+            How to enjoy winter (ep-261217)
           </h1>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            15 từ đơn trọng tâm, 13 cụm từ thông dụng, 10 cấu trúc ngữ pháp đắt giá &amp; 12 câu trắc nghiệm chuẩn BBC
+            10 từ đơn trọng tâm, 8 cụm từ thông dụng, 6 điểm nối âm, 6 cấu trúc ngữ pháp đắt giá &amp; 12 câu trắc nghiệm đọc/nghe hiểu – từ vựng &amp; ngữ pháp
           </p>
         </div>
 
@@ -65,7 +65,7 @@
 
           <div id="dictation-score-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
             <span>Đúng:</span>
-            <span id="dictation-score-text">0 / 28</span>
+            <span id="dictation-score-text">0 / 18</span>
           </div>
 
           <button id="btn-clear-all-dictation" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 text-xs font-semibold transition cursor-pointer">
@@ -101,7 +101,7 @@
           </div>
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">Từ đơn / Cụm từ thông dụng</h2>
-            <p class="text-xs text-slate-500 mt-0.5">15 từ đơn (Cambridge US Audio) &amp; 13 cụm từ thông dụng (Web Speech en-US) • Hỗ trợ tìm kiếm, chỉnh tốc độ &amp; chép chính tả</p>
+            <p class="text-xs text-slate-500 mt-0.5">10 từ đơn (Cambridge US Audio) &amp; 8 cụm từ thông dụng (Web Speech en-US) • Hỗ trợ tìm kiếm, chỉnh tốc độ &amp; chép chính tả</p>
           </div>
         </div>
         <button id="btn-toggle-vocab-section" type="button" aria-expanded="false" aria-controls="vocab-section-body" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 active:scale-[0.98] text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer self-start sm:self-center shrink-0">
@@ -117,13 +117,13 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div class="inline-flex flex-wrap p-1 bg-slate-200/70 rounded-xl self-start gap-1" role="tablist">
             <button id="tab-all" role="tab" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm cursor-pointer">
-              Tất cả (<span id="count-all">28</span>)
+              Tất cả (<span id="count-all">18</span>)
             </button>
             <button id="tab-vocab" role="tab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
-              Từ đơn • Dictionary US (<span id="count-vocab">15</span>)
+              Từ đơn • Dictionary US (<span id="count-vocab">10</span>)
             </button>
             <button id="tab-phrases" role="tab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
-              Cụm từ thông dụng • Web Speech US (<span id="count-phrases">13</span>)
+              Cụm từ thông dụng • Web Speech US (<span id="count-phrases">8</span>)
             </button>
           </div>
 
@@ -150,8 +150,8 @@
           </div>
         </div>
 
-        <!-- Bảng từ vựng chính -->
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <!-- Bảng từ vựng chính (Máy tính: md+) -->
+        <div class="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -168,9 +168,13 @@
               <tbody id="vocab-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
             </table>
           </div>
-          <div id="empty-state" class="hidden py-12 px-4 text-center">
-            <p class="text-slate-500 text-sm font-medium">Không tìm thấy từ hoặc cụm từ nào phù hợp với từ khóa tìm kiếm.</p>
-          </div>
+        </div>
+
+        <!-- Danh sách Card thu gọn/mở rộng (Điện thoại: < md) -->
+        <div id="vocab-mobile-list" class="md:hidden space-y-2.5"></div>
+
+        <div id="empty-state" class="hidden py-12 px-4 text-center bg-white rounded-2xl border border-slate-200">
+          <p class="text-slate-500 text-sm font-medium">Không tìm thấy từ hoặc cụm từ nào phù hợp với từ khóa tìm kiếm.</p>
         </div>
       </div>
     </section>
@@ -185,8 +189,8 @@
             </svg>
           </div>
           <div>
-            <h2 class="text-base font-bold text-slate-900">Mẹo nghe nối âm &amp; biến âm trong How to enjoy winter</h2>
-            <p class="text-xs text-slate-500">Nắm trước 6 điểm nối âm tự nhiên (Connected Speech) trích từ hội thoại của Beth, Neil &amp; Kari Leibowitz và bấm loa nhỏ để nghe thử</p>
+            <h2 class="text-base font-bold text-slate-900">Mẹo nghe nối âm &amp; biến âm trong ep-261217</h2>
+            <p class="text-xs text-slate-500">Nắm trước 6 điểm nối âm tự nhiên (Connected Speech) trích từ transcript "How to enjoy winter" và bấm loa nhỏ để nghe thử</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -209,85 +213,85 @@
         <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-indigo-700">1. tough it out</span>
+              <span class="font-bold text-indigo-700">1. get shorter days</span>
+              <button type="button" data-speak-snippet="get shorter days" aria-label="Nghe thử cụm get shorter days" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ɡet ˈʃɔːr.t̬ɚ ˈdeɪz/</div>
+            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/t/</code> cuối <em>get</em> dừng nhẹ (glottal/unreleased) trước <code class="text-slate-700">/ʃ/</code>; giọng Mỹ biến âm <em>t</em> giữa của <em>shorter</em> thành Flap T <code class="text-slate-700">/t̬/</code>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">2. exposure to the sun</span>
+              <button type="button" data-speak-snippet="exposure to the sun" aria-label="Nghe thử cụm exposure to the sun" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ɪkˈspoʊ.ʒɚ tə ðə ˈsʌn/</div>
+            <p class="text-slate-600 leading-relaxed">Cụm chức năng <em>to the</em> giảm âm rất nhanh thành <code class="text-slate-700">/tə ðə/</code>; chỉ nhấn rõ vào <em>-SPO-</em> và <em>SUN</em>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">3. reformed winter hater</span>
+              <button type="button" data-speak-snippet="reformed winter hater" aria-label="Nghe thử cụm reformed winter hater" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/rɪˈfɔːrmd ˈwɪn.t̬ɚ ˈheɪ.t̬ɚ/</div>
+            <p class="text-slate-600 leading-relaxed">Âm cuối <code class="text-slate-700">/d/</code> của <em>reformed</em> nối nhẹ qua <em>w-</em>; trong giọng Mỹ, <em>t</em> giữa ở cả <em>winter</em> và <em>hater</em> đều đọc rất mềm.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">4. summer-centric beach town</span>
+              <button type="button" data-speak-snippet="summer-centric beach town" aria-label="Nghe thử cụm summer-centric beach town" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ˈsʌm.ɚ ˈsen.trɪk ˈbiːtʃ taʊn/</div>
+            <p class="text-slate-600 leading-relaxed">Nhấn vào <em>SUM-</em>, <em>CEN-</em>, <em>BEACH</em> và <em>TOWN</em>; chú ý âm cuối <code class="text-slate-700">/tʃ/</code> của <em>beach</em> chạm ngay sang <code class="text-slate-700">/t/</code> của <em>town</em>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-indigo-700">5. tough it out</span>
               <button type="button" data-speak-snippet="tough it out" aria-label="Nghe thử cụm tough it out" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
-            <div class="font-mono text-xs text-slate-500 mb-1">/ˈtʌf.ɪ.t̬aʊt/</div>
-            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/f/</code> cuối <em>tough</em> nối thẳng sang <em>it</em> thành <em>tuh-fit</em>, rồi âm <code class="text-slate-700">/t/</code> giữa hai nguyên âm biến thành Flap T <code class="text-slate-700">/t̬/</code> nối sang <em>out</em>.</p>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ˈtʌf ɪt ˈaʊt/</div>
+            <p class="text-slate-600 leading-relaxed">Nối âm phụ âm–nguyên âm liên tiếp thành <em>tuh-fɪ-t̬aʊt</em>; chữ <em>t</em> cuối <em>it</em> đọc thành Flap T <code class="text-slate-700">/t̬/</code> mượt mà.</p>
           </div>
         </div>
 
         <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-indigo-700">2. live through winter</span>
-              <button type="button" data-speak-snippet="live through winter" aria-label="Nghe thử cụm live through winter" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+              <span class="font-bold text-indigo-700">6. sitting around a fire</span>
+              <button type="button" data-speak-snippet="sitting around a fire" aria-label="Nghe thử cụm sitting around a fire" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
-            <div class="font-mono text-xs text-slate-500 mb-1">/lɪv θruː ˈwɪn.t̬ɚ/</div>
-            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/v/</code> hữu thanh chuyển nhanh sang âm vô thanh <code class="text-slate-700">/θ/</code> của <em>through</em>; trong giọng Mỹ, <em>winter</em> thường nuốt nhẹ âm <code class="text-slate-700">/t/</code> sau <em>n</em>.</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-indigo-700">3. feel a bit down</span>
-              <button type="button" data-speak-snippet="feel a bit down" aria-label="Nghe thử cụm feel a bit down" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <div class="font-mono text-xs text-slate-500 mb-1">/fiːl ə bɪt daʊn/</div>
-            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/l/</code> cuối <em>feel</em> nối mượt sang schwa <code class="text-slate-700">/ə/</code> (<em>fee-luh</em>), còn âm <code class="text-slate-700">/t/</code> cuối <em>bit</em> bị chặn nhẹ (stop T) trước <code class="text-slate-700">/d/</code> của <em>down</em>.</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-indigo-700">4. get through the winter</span>
-              <button type="button" data-speak-snippet="get through the winter" aria-label="Nghe thử cụm get through the winter" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <div class="font-mono text-xs text-slate-500 mb-1">/ɡet θruː ðə ˈwɪn.t̬ɚ/</div>
-            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/t/</code> cuối <em>get</em> không bật mạnh mà chuyển thẳng sang <code class="text-slate-700">/θ/</code> của <em>through</em>, còn <em>the</em> giảm âm nhẹ thành <code class="text-slate-700">/ðə/</code>.</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-indigo-700">5. find out why</span>
-              <button type="button" data-speak-snippet="find out why" aria-label="Nghe thử cụm find out why" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <div class="font-mono text-xs text-slate-500 mb-1">/faɪnˈdaʊt waɪ/</div>
-            <p class="text-slate-600 leading-relaxed">Âm <code class="text-slate-700">/d/</code> cuối <em>find</em> nối thẳng sang nguyên âm đôi <code class="text-slate-700">/aʊ/</code> của <em>out</em> thành <em>fine-dout</em>, rồi ngắt nhẹ âm <code class="text-slate-700">/t/</code> trước <em>why</em>.</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-indigo-700">6. used to hate it</span>
-              <button type="button" data-speak-snippet="used to hate it" aria-label="Nghe thử cụm used to hate it" class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <div class="font-mono text-xs text-slate-500 mb-1">/ˈjuːs.tə heɪ.t̬ɪt/</div>
-            <p class="text-slate-600 leading-relaxed">Cụm <em>used to</em> đọc gọn thành <code class="text-slate-700">/ˈjuːs.tə/</code> (nuốt /d/); âm <code class="text-slate-700">/t/</code> cuối <em>hate</em> biến thành Flap T nối sang <em>it</em> thành <em>hay-dit</em>.</p>
+            <div class="font-mono text-xs text-slate-500 mb-1">/ˈsɪt̬.ɪŋ əˈraʊnd ə ˈfaɪ.ɚ/</div>
+            <p class="text-slate-600 leading-relaxed">Nối âm <em>around a</em> thành <em>ə-raʊn-də</em>; âm cuối <code class="text-slate-700">/ŋ/</code> của <em>sitting</em> lướt thẳng sang nguyên âm <code class="text-slate-700">/ə/</code> đầu của <em>around</em>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Tổng hợp 10 cấu trúc ngữ pháp đắt giá & hay trong bài (Mặc định Thu gọn) -->
-    <section id="grammar-highlights-section" aria-label="Tổng hợp 10 chủ đề ngữ pháp quan trọng trong bài" class="bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/70 rounded-2xl border border-emerald-100 p-4 sm:p-6 shadow-sm">
+    <!-- Section 3: Tổng hợp chủ đề ngữ pháp quan trọng & hay trong bài (Mặc định Thu gọn) -->
+    <section id="grammar-highlights-section" aria-label="Tổng hợp chủ đề ngữ pháp quan trọng trong bài" class="bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/70 rounded-2xl border border-emerald-100 p-4 sm:p-6 shadow-sm">
       <div class="flex items-center justify-between gap-2.5 flex-wrap">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -296,13 +300,13 @@
             </svg>
           </div>
           <div>
-            <h2 class="text-base font-bold text-slate-900">Tổng hợp 10 cấu trúc ngữ pháp đắt giá &amp; hay trong bài</h2>
-            <p class="text-xs text-slate-500">10 điểm ngữ pháp trọng tâm trích trực tiếp từ hội thoại BBC 6 Minute English • Bấm loa để nghe nguyên câu mẫu giọng Mỹ</p>
+            <h2 class="text-base font-bold text-slate-900">Tổng hợp chủ đề ngữ pháp quan trọng &amp; hay trong bài</h2>
+            <p class="text-xs text-slate-500">6 điểm ngữ pháp trọng tâm trích trực tiếp từ ep-261217 • Bấm loa để nghe nguyên câu mẫu giọng Mỹ</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold">
-            10 Chủ điểm BBC &amp; Giao tiếp tự nhiên
+            6 Chủ điểm BBC &amp; Giao tiếp tự nhiên
           </span>
           <button id="btn-toggle-grammar" type="button" aria-expanded="false" aria-controls="grammar-section-body" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 active:scale-[0.98] text-emerald-700 border border-emerald-200 text-xs font-semibold transition cursor-pointer">
             <span id="toggle-grammar-label">Mở</span>
@@ -317,11 +321,11 @@
         <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-bold">
-              1. Cấu trúc "find + V-ing + adj"
+              1. find + N / V-ing + adj
             </span>
-            <h3 class="font-bold text-slate-900 text-sm">Diễn tả cảm nhận khi trải qua một hoạt động</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Cấu trúc nhận xét cảm nhận ("cảm thấy việc gì đó như thế nào")</h3>
             <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              S + find + V-ing / N + adj
+              S + find + (N / V-ing) + adj
             </div>
             <div class="bg-emerald-50/70 border-l-2 border-emerald-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
               <p class="text-slate-700 italic text-xs leading-relaxed">
@@ -332,7 +336,7 @@
               </button>
             </div>
             <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Dùng <strong>find + V-ing + tính từ</strong> ("thấy việc làm gì đó như thế nào") thay cho cách nói dài dòng <em>think that it is difficult to...</em>.
+              <strong class="text-slate-800">Lưu ý:</strong> Sau <em>find</em> dùng tính từ (<em>difficult, limiting</em>) để nêu đánh giá cá nhân về trải nghiệm hoặc danh từ.
             </p>
           </div>
         </article>
@@ -340,22 +344,22 @@
         <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80 text-[11px] font-bold">
-              2. Câu hỏi đuôi (Question tags: "isn't it?")
+              2. used to + V-inf
             </span>
-            <h3 class="font-bold text-slate-900 text-sm">Xác nhận lại thông tin một cách tự nhiên trong giao tiếp</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Diễn tả thói quen/trạng thái trong quá khứ nay đã thay đổi</h3>
             <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              S + is + ... , isn't it?
+              S + used to + V-inf  (phủ định: didn't / used to not)
             </div>
             <div class="bg-amber-50/70 border-l-2 border-amber-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
               <p class="text-slate-700 italic text-xs leading-relaxed">
-                "Vitamin D - that's the one that comes from sunshine, <strong class="text-amber-900 not-italic">isn't it?</strong>"
+                "She <strong class="text-amber-900 not-italic">used to hate</strong> winter, but now she doesn't."
               </p>
-              <button type="button" data-speak-snippet="Vitamin D, that's the one that comes from sunshine, isn't it?" aria-label="Nghe câu ví dụ 2" class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+              <button type="button" data-speak-snippet="She used to hate winter, but now she doesn't." aria-label="Nghe câu ví dụ 2" class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
             <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Mệnh đề chính khẳng định (<em>that's</em>) thì câu hỏi đuôi ở dạng phủ định (<em>isn't it?</em>), xuống giọng khi chắc chắn hoặc lên giọng khi muốn hỏi thật.
+              <strong class="text-slate-800">Lưu ý:</strong> Khác với <em>be used to + V-ing</em> (quen với), <strong>used to + V-inf</strong> chỉ việc trước đây thường làm/cảm thấy nhưng giờ không còn nữa.
             </p>
           </div>
         </article>
@@ -363,22 +367,22 @@
         <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80 text-[11px] font-bold">
-              3. Mệnh đề quan hệ với "which"
+              3. even though + clause
             </span>
-            <h3 class="font-bold text-slate-900 text-sm">Giải thích thêm đặc điểm hoặc tác động của danh từ trước</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Mệnh đề nhượng bộ ("mặc dù...")</h3>
             <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              N (sự vật/khái niệm) + which + V + ...
+              Main clause + even though + S + V
             </div>
             <div class="bg-sky-50/70 border-l-2 border-sky-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
               <p class="text-slate-700 italic text-xs leading-relaxed">
-                "a mental health condition <strong class="text-sky-800 not-italic">which makes them feel depressed</strong> during the winter months."
+                "You've been trying to enjoy winter more, <strong class="text-sky-800 not-italic">even though</strong> you used to not like it."
               </p>
-              <button type="button" data-speak-snippet="A mental health condition which makes them feel depressed during the winter months." aria-label="Nghe câu ví dụ 3" class="w-7 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+              <button type="button" data-speak-snippet="You've been trying to enjoy winter more, even though you used to not like it." aria-label="Nghe câu ví dụ 3" class="w-7 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
             <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Sau <strong>make + O + V-inf</strong> (<em>makes them feel depressed</em>), ta dùng động từ nguyên mẫu không "to".
+              <strong class="text-slate-800">Lưu ý:</strong> <em>even though</em> mạnh hơn <em>although</em> và luôn đi với một mệnh đề đầy đủ (S + V).
             </p>
           </div>
         </article>
@@ -386,22 +390,22 @@
         <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/80 text-[11px] font-bold">
-              4. Cấu trúc "used to + V-inf"
+              4. instead of + V-ing
             </span>
-            <h3 class="font-bold text-slate-900 text-sm">Diễn tả thói quen hoặc trạng thái trong quá khứ</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Đưa ra lựa chọn thay thế ("thay vì làm gì...")</h3>
             <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              S + used to + V-inf , but now + S + V (hiện tại)
+              instead of + (adv) + V-ing, it's better to + V-inf
             </div>
             <div class="bg-purple-50/70 border-l-2 border-purple-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
               <p class="text-slate-700 italic text-xs leading-relaxed">
-                "She <strong class="text-purple-800 not-italic">used to hate winter</strong>, but now she doesn't."
+                "<strong class="text-purple-800 not-italic">Instead of always trying to pretend</strong>..., it's actually better just to change our behaviour."
               </p>
-              <button type="button" data-speak-snippet="She used to hate winter, but now she doesn't." aria-label="Nghe câu ví dụ 4" class="w-7 h-7 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+              <button type="button" data-speak-snippet="Instead of always trying to pretend that the weather's good, it's actually better just to change our behaviour in the winter." aria-label="Nghe câu ví dụ 4" class="w-7 h-7 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
             <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Dùng để tương phản quá khứ và hiện tại ("từng ghét, nhưng giờ thì không còn nữa"), rất hợp khi nói về sự thay đổi bản thân.
+              <strong class="text-slate-800">Lưu ý:</strong> <em>of</em> là giới từ nên động từ đứng sau bắt buộc phải ở dạng <strong>V-ing</strong> (<em>trying</em>).
             </p>
           </div>
         </article>
@@ -409,22 +413,22 @@
         <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-bold">
-              5. Mệnh đề nhượng bộ "even though + Mệnh đề"
+              5. make sure + (that) + clause
             </span>
-            <h3 class="font-bold text-slate-900 text-sm">Nhấn mạnh sự đối lập rõ rệt giữa hai vế câu</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Cấu trúc nhấn mạnh sự đảm bảo</h3>
             <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              S + V + ... , even though + S + V
+              make sure + S + V (hiện tại đơn)
             </div>
             <div class="bg-indigo-50/70 border-l-2 border-indigo-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
               <p class="text-slate-700 italic text-xs leading-relaxed">
-                "You've been trying to enjoy winter more, <strong class="text-indigo-800 not-italic">even though you used to not like it</strong>."
+                "Many people take tablets to <strong class="text-indigo-800 not-italic">make sure they get enough vitamin D</strong> in the winter."
               </p>
-              <button type="button" data-speak-snippet="You've been trying to enjoy winter more, even though you used to not like it." aria-label="Nghe câu ví dụ 5" class="w-7 h-7 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+              <button type="button" data-speak-snippet="Many people take tablets to make sure they get enough vitamin D in the winter." aria-label="Nghe câu ví dụ 5" class="w-7 h-7 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
             <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> <em>even though</em> có sắc thái nhấn mạnh hơn <em>although</em> ("ngay cả khi / mặc dù"), đứng trước một mệnh đề đầy đủ S + V.
+              <strong class="text-slate-800">Lưu ý:</strong> Có thể lược bỏ <em>that</em> trong văn nói; mệnh đề sau <em>make sure</em> dùng thì hiện tại đơn dù mang ý nghĩa tương lai.
             </p>
           </div>
         </article>
@@ -432,121 +436,29 @@
         <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-bold">
-              6. Cấu trúc "make sure + S + V"
+              6. Relative Clauses (which / that)
             </span>
-            <h3 class="font-bold text-slate-900 text-sm">Khuyên bảo hoặc nhấn mạnh điều cần đảm bảo thực hiện</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Mệnh đề quan hệ định nghĩa thuật ngữ / khái niệm</h3>
             <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              make sure (that) + S + V (hiện tại đơn)
+              N + which / that + V ...
             </div>
             <div class="bg-rose-50/70 border-l-2 border-rose-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
               <p class="text-slate-700 italic text-xs leading-relaxed">
-                "Many people take tablets to <strong class="text-rose-800 not-italic">make sure they get enough vitamin D</strong>... and <strong class="text-rose-800 not-italic">making sure we rest</strong>."
+                "Countries <strong class="text-rose-800 not-italic">that are far from the equator</strong> get shorter days in the winter."
               </p>
-              <button type="button" data-speak-snippet="Many people take tablets to make sure they get enough vitamin D, and making sure we rest." aria-label="Nghe câu ví dụ 6" class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+              <button type="button" data-speak-snippet="Countries that are far from the equator get shorter days in the winter." aria-label="Nghe câu ví dụ 6" class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
             <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Trong văn nói có thể lược bỏ <em>that</em> sau <strong>make sure</strong>; động từ theo sau luôn chia ở hiện tại đơn.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
-          <div class="space-y-2.5">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200/80 text-[11px] font-bold">
-              7. Cấu trúc "instead of + V-ing"
-            </span>
-            <h3 class="font-bold text-slate-900 text-sm">Đưa ra lựa chọn thay thế hợp lý hơn</h3>
-            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              instead of + (adv) + V-ing, it's better to + V
-            </div>
-            <div class="bg-teal-50/70 border-l-2 border-teal-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
-              <p class="text-slate-700 italic text-xs leading-relaxed">
-                "<strong class="text-teal-800 not-italic">Instead of always trying to pretend</strong> that the weather's good... it's actually better just to change our behaviour."
-              </p>
-              <button type="button" data-speak-snippet="Instead of always trying to pretend that the weather's good, it's actually better just to change our behaviour." aria-label="Nghe câu ví dụ 7" class="w-7 h-7 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-700 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Giới từ <strong>of</strong> buộc động từ phía sau phải ở dạng <strong>V-ing</strong> (<em>trying</em>); trạng từ tần suất <em>always</em> đặt ngay trước V-ing.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
-          <div class="space-y-2.5">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-200/80 text-[11px] font-bold">
-              8. "part of the reason ... is because ..."
-            </span>
-            <h3 class="font-bold text-slate-900 text-sm">Giải thích một phần nguyên nhân của vấn đề</h3>
-            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              part of the reason (that) + S + V + is because + S + V
-            </div>
-            <div class="bg-orange-50/70 border-l-2 border-orange-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
-              <p class="text-slate-700 italic text-xs leading-relaxed">
-                "<strong class="text-orange-900 not-italic">Part of the reason</strong> that people in the UK dislike winter <strong class="text-orange-900 not-italic">is because</strong> they don't change their behaviour."
-              </p>
-              <button type="button" data-speak-snippet="Part of the reason that people in the UK dislike winter is because they don't change their behaviour." aria-label="Nghe câu ví dụ 8" class="w-7 h-7 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Rất tự nhiên trong văn nói; lưu ý trong văn viết học thuật (IELTS Writing), người ta thường thay <em>is because</em> bằng <em>is that</em>.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3">
-          <div class="space-y-2.5">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200/80 text-[11px] font-bold">
-              9. "there's no good reason why + S + shouldn't"
-            </span>
-            <h3 class="font-bold text-slate-900 text-sm">Lập luận phủ định kép để nêu một niềm tin phổ biến</h3>
-            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              there's no good reason why + S + shouldn't + V-inf
-            </div>
-            <div class="bg-cyan-50/70 border-l-2 border-cyan-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
-              <p class="text-slate-700 italic text-xs leading-relaxed">
-                "<strong class="text-cyan-900 not-italic">There's no good reason why we shouldn't</strong> be able to be just as productive year-round."
-              </p>
-              <button type="button" data-speak-snippet="There's no good reason why we shouldn't be able to be just as productive year-round." aria-label="Nghe câu ví dụ 9" class="w-7 h-7 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Cụm từ mang tính thuyết phục cao, thường dùng để diễn tả rằng "chẳng có lý do chính đáng nào khiến ta không thể làm được điều đó".
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-white/95 rounded-xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-3">
-          <div class="space-y-2.5">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/80 text-[11px] font-bold">
-              10. Cấu trúc "stop + someone + (from) + V-ing"
-            </span>
-            <h3 class="font-bold text-slate-900 text-sm">Diễn tả điều gì cản trở ai đó thực hiện hành động</h3>
-            <div class="font-mono text-[11px] sm:text-xs bg-slate-100/90 text-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-              S + stop(s) + you / them + (from) + V-ing
-            </div>
-            <div class="bg-violet-50/70 border-l-2 border-violet-500 pl-2.5 pr-2 py-2 rounded-r-lg flex items-start justify-between gap-2">
-              <p class="text-slate-700 italic text-xs leading-relaxed">
-                "If something is limiting, <strong class="text-violet-900 not-italic">it stops you doing the things you want</strong>."
-              </p>
-              <button type="button" data-speak-snippet="If something is limiting, it stops you doing the things you want." aria-label="Nghe câu ví dụ 10" class="w-7 h-7 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-            <p class="text-slate-600 text-xs leading-relaxed">
-              <strong class="text-slate-800">Lưu ý cách dùng:</strong> Trong tiếng Anh-Anh, có thể lược bỏ <em>from</em> (<em>stops you doing</em>); trong tiếng Anh-Mỹ và văn trang trọng thường giữ lại <em>from</em> (<em>stops you from doing</em>).
+              <strong class="text-slate-800">Lưu ý:</strong> Cũng như <em>"a mental health condition which makes them feel depressed"</em>, đại từ quan hệ giúp giải thích rõ đối tượng ngay trong câu.
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Section 4: Bài tập trắc nghiệm luyện tập (Ẩn mặc định) -->
+    <!-- Section 4: Bài tập trắc nghiệm luyện tập BBC (Ẩn mặc định) -->
     <section id="bbc-quiz-section" aria-label="Bài tập trắc nghiệm luyện tập BBC 6 Minute English" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-amber-50/70 via-white to-teal-50/50">
         <div class="flex items-start sm:items-center gap-3">
@@ -557,12 +469,12 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Bài tập trắc nghiệm luyện tập BBC 6 Minute English</h2>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Bài tập trắc nghiệm luyện tập</h2>
               <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-800 border border-amber-200 text-[11px] font-bold">
                 Nghe/Đọc hiểu (6 câu) &amp; Từ vựng – Ngữ pháp (6 câu) • Tổng 12 Câu
               </span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Kiểm tra nắm bắt ý chính, chi tiết &amp; suy luận từ hội thoại (Câu 1–6) và vận dụng từ vựng – 10 điểm ngữ pháp trong bài (Câu 7–12).</p>
+            <p class="text-xs text-slate-500 mt-0.5">Kiểm tra nắm bắt ý chính, chi tiết bài "How to enjoy winter" (Câu 1–6) và vận dụng từ vựng – 6 điểm ngữ pháp trong bài (Câu 7–12).</p>
           </div>
         </div>
         <button id="btn-toggle-quiz" type="button" aria-expanded="false" aria-controls="bbc-quiz-body" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer self-start sm:self-center">
@@ -597,7 +509,7 @@
       </div>
     </section>
 
-    <!-- Section 5: Ghi chú cá nhân - Các từ/ cụm từ/ câu của mình + Upload & Đồng bộ nhiều file MP3 lên GitHub -->
+    <!-- Section 5: Ghi chú cá nhân - Các từ/ cụm từ/ câu của mình + Upload & Đồng bộ nhiều file MP3 riêng từng bài lên GitHub -->
     <section id="personal-notes-section" aria-label="Các từ/ cụm từ/ câu của mình" class="bg-gradient-to-br from-emerald-50/45 via-white to-indigo-50/45 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -607,7 +519,7 @@
               <span>Các từ/ cụm từ/ câu của mình</span>
             </h2>
             <p class="text-xs sm:text-sm text-slate-500">
-              Lưu các từ vựng, cụm từ hoặc câu tiếng Anh riêng của bạn để nghe lại bằng giọng <code class="font-mono text-indigo-600 font-semibold">en-US</code>, tải lên và đồng bộ nhiều file MP3 qua thư mục riêng trên GitHub để nghe trên điện thoại (<code class="font-mono text-slate-600">localStorage</code>).
+              Lưu các từ vựng, cụm từ hoặc câu tiếng Anh riêng của bạn để nghe lại bằng giọng <code class="font-mono text-indigo-600 font-semibold">en-US</code>, tải lên và đồng bộ nhiều file MP3 riêng cho bài <code class="font-mono text-teal-700 font-semibold">ep-261217</code> qua GitHub (<code class="font-mono text-slate-600">audio/ep-261217/</code>).
             </p>
           </div>
 
@@ -619,13 +531,21 @@
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-xs font-semibold">
               <span>Đã lưu: <strong id="pn-total-count">0</strong></span>
             </span>
+            <button id="pn-notes-pull-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200/80 text-xs font-semibold transition cursor-pointer" title="Tải ghi chú cá nhân từ GitHub (notes/ep-261217.json)">
+              <span>↻ Tải ghi chú</span>
+            </button>
+            <button id="pn-notes-push-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer" title="Đẩy ghi chú cá nhân lên GitHub (notes/ep-261217.json)">
+              <span>☁ Đẩy ghi chú</span>
+            </button>
             <button id="pn-clear-all-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-semibold transition cursor-pointer">
               <span>Xóa tất cả</span>
             </button>
           </div>
         </div>
 
-        <!-- Khu vực Upload & Đồng bộ nhiều file MP3 lên GitHub theo thư mục con riêng -->
+        <div id="pn-notes-gh-status" class="hidden text-xs rounded-xl px-3 py-2 border"></div>
+
+        <!-- Khu vực Upload & Đồng bộ nhiều file MP3 riêng cho bài ep-261217 lên GitHub -->
         <div class="bg-white/95 rounded-2xl border border-indigo-200/80 p-4 shadow-2xs space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start sm:items-center gap-2.5">
@@ -635,8 +555,8 @@
                 </svg>
               </div>
               <div>
-                <h3 class="text-sm font-bold text-slate-900">Tải lên file MP3 để nghe luyện tập</h3>
-                <p class="text-xs text-slate-500">Chọn một hoặc nhiều file âm thanh (<code class="font-mono text-slate-600">.mp3</code>, <code class="font-mono text-slate-600">.m4a</code>, <code class="font-mono text-slate-600">.wav</code>...) • Lưu riêng tại thư mục GitHub: <code id="pn-gh-folder-badge" class="font-mono text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded font-semibold">audio/...</code></p>
+                <h3 class="text-sm font-bold text-slate-900">Tải lên file MP3 để nghe luyện tập <span class="font-mono text-xs font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200">audio/ep-261217/</span></h3>
+                <p class="text-xs text-slate-500">MP3 được lưu riêng cho bài này, không bị xem chung với các bài khác • Bấm <strong>×</strong> để xóa hẳn trên GitHub (cần Token)</p>
               </div>
             </div>
 
@@ -649,15 +569,15 @@
               </label>
               <input id="pn-global-mp3-input" type="file" accept=".mp3,audio/*" multiple class="hidden">
 
-              <button id="pn-gh-sync-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Tải danh sách file MP3 mới nhất từ GitHub để nghe trên điện thoại">
+              <button id="pn-gh-sync-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Tải danh sách file MP3 của bài ep-261217 từ GitHub">
                 <span>↻ Tải từ GitHub</span>
               </button>
 
-              <button id="pn-gh-push-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" title="Đẩy các file MP3 đã chọn lên GitHub repo">
+              <button id="pn-gh-push-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" title="Đẩy các file MP3 đã chọn lên thư mục riêng của bài trên GitHub">
                 <span>☁ Đẩy MP3 lên GitHub</span>
               </button>
 
-              <button id="pn-global-mp3-clear" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Xóa toàn bộ file MP3 khỏi danh sách (và xóa trên GitHub nếu có Token)">
+              <button id="pn-global-mp3-clear" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                 </svg>
@@ -668,7 +588,7 @@
 
           <div id="pn-gh-status" class="hidden text-xs rounded-xl px-3 py-2 border"></div>
           <div id="pn-global-mp3-list" class="hidden pt-2 border-t border-slate-100 space-y-2.5"></div>
-          <p id="pn-global-mp3-hint" class="text-xs text-slate-400 italic">Chưa có file MP3 nào được tải lên. Bạn có thể tải một hoặc nhiều bản thu BBC 6 Minute English, rồi bấm <strong>☁ Đẩy MP3 lên GitHub</strong> để đồng bộ nghe ngay trên điện thoại.</p>
+          <p id="pn-global-mp3-hint" class="text-xs text-slate-400 italic">Chưa có file MP3 nào trong bài <strong>ep-261217</strong>. Bạn có thể tải một hoặc nhiều bản thu lên, rồi bấm <strong>☁ Đẩy MP3 lên GitHub</strong> để đồng bộ nghe ngay trên điện thoại.</p>
         </div>
 
         <form id="pn-add-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
@@ -680,7 +600,7 @@
               id="pn-input-word"
               type="text"
               required
-              placeholder="VD: under the warranty..."
+              placeholder="VD: embrace winter..."
               class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition"
             >
           </div>
@@ -692,7 +612,7 @@
             <input
               id="pn-input-ipa"
               type="text"
-              placeholder="/ˈwɔːr.ən.t̬i/"
+              placeholder="/ɪmˈbreɪs/"
               class="w-full px-3 py-2.5 text-xs sm:text-sm font-mono bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition"
             >
           </div>
@@ -704,7 +624,7 @@
             <input
               id="pn-input-meaning"
               type="text"
-              placeholder="VD: còn hạn bảo hành"
+              placeholder="VD: đón nhận mùa đông"
               class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition"
             >
           </div>
@@ -742,26 +662,53 @@
 
   </main>
 
+  <!-- Custom Confirm Modal (no native confirm/alert) -->
+  <div id="dd-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="dd-confirm-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h3 id="dd-confirm-title" class="text-sm sm:text-base font-bold text-slate-900">Xác nhận xóa file MP3</h3>
+          <p id="dd-confirm-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="dd-confirm-cancel" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Hủy
+        </button>
+        <button id="dd-confirm-ok" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+          Xóa vĩnh viễn
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>Công cụ luyện nghe, từ vựng &amp; đọc hiểu • Nguồn bài học: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261217" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">BBC 6 Minute English - How to enjoy winter</a></p>
+      <p>Công cụ luyện nghe, từ vựng &amp; đọc hiểu • Nguồn bài học: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-261217" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">BBC Learning English - 6 Minute English: How to enjoy winter (ep-261217)</a></p>
       <p>Phát âm từ đơn: Cambridge US Audio • Cụm từ &amp; câu mẫu: Web Speech API (<code class="font-mono text-slate-600">en-US</code>)</p>
     </div>
   </footer>
 
   <script>
+    const LESSON_KEY = window.__DD_LESSON_KEY__ || 'ep-261217';
+
     const VOCAB_DATA = [
-      // === 15 TỪ ĐƠN TRỌNG TÂM ===
+      // === 10 TỪ ĐƠN TRỌNG TÂM ===
       {
         id: 'w1',
         category: 'vocab',
         word: 'reformed',
         phonetic: '/rɪˈfɔːrmd/',
         pos: 'adj',
-        meaning: 'đã cải đổi, đã thay đổi (tốt hơn)',
-        note: '2 âm tiết, trọng âm âm tiết 2 (-FORMED); âm /r/ uốn lưỡi giọng Mỹ và kết thúc rõ /md/.',
-        pragmatics: 'Từ khóa chính thức của BBC: mô tả người đã thay đổi thói quen hay quan điểm cũ ("a reformed winter hater").',
+        meaning: 'đã thay đổi theo hướng tích cực, cải tà quy chính',
+        note: '2 âm tiết, trọng âm âm tiết 2 (-FORMED); giữ âm cuối /md/.',
+        pragmatics: 'Trong bài: "a reformed winter hater" (người từng ghét mùa đông nhưng nay đã thay đổi).',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/r/ref/refor/reformed.mp3'
       },
       {
@@ -770,9 +717,9 @@
         word: 'limiting',
         phonetic: '/ˈlɪm.ɪ.t̬ɪŋ/',
         pos: 'adj',
-        meaning: 'hạn chế, gò bó',
-        note: '3 âm tiết, trọng âm âm tiết đầu (LIM-); âm t giữa 2 nguyên âm biến thành Flap T /t̬/.',
-        pragmatics: 'Từ khóa chính thức của BBC: chỉ điều gì ngăn cản bạn làm tất cả những gì bạn muốn.',
+        meaning: 'gây hạn chế, gò bó',
+        note: '3 âm tiết, trọng âm âm tiết 1 (LIM-); âm t giữa đọc Flap T /t̬/.',
+        pragmatics: 'Miêu tả điều gì đó ngăn bạn làm những việc mình muốn ("winter was depressing and limiting").',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/l/lim/limit/limiting.mp3'
       },
       {
@@ -781,9 +728,9 @@
         word: 'productive',
         phonetic: '/prəˈdʌk.tɪv/',
         pos: 'adj',
-        meaning: 'năng suất, hiệu quả cao',
-        note: 'Trọng âm rơi vào âm tiết 2 (-DUC-); âm tiết đầu giảm thành schwa /prə/.',
-        pragmatics: 'Từ khóa chính thức của BBC: có khả năng hoàn thành nhiều việc tương đối nhanh ("productive year-round").',
+        meaning: 'năng suất, hiệu quả',
+        note: '3 âm tiết, trọng âm âm tiết 2 (-DUC-); âm đầu giảm thành /prə/.',
+        pragmatics: 'Chỉ khả năng hoàn thành nhiều việc tương đối nhanh ("be just as productive year-round").',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/p/pro/produ/productive.mp3'
       },
       {
@@ -792,9 +739,9 @@
         word: 'fallacy',
         phonetic: '/ˈfæl.ə.si/',
         pos: 'n',
-        meaning: 'ngụy biện, quan niệm sai lầm',
-        note: 'Trọng âm âm tiết đầu (FAL-); âm cuối /si/ nhẹ nhàng, không kéo dài.',
-        pragmatics: 'Từ khóa chính thức của BBC: niềm tin mà nhiều người tưởng là đúng nhưng thực tế lại sai.',
+        meaning: 'quan niệm sai lầm, ngụy biện',
+        note: '3 âm tiết, trọng âm âm tiết 1 (FAL-); kết thúc bằng âm /i/.',
+        pragmatics: 'Niềm tin nhiều người nghĩ là đúng nhưng thực tế lại sai ("that\'s a bit of a fallacy").',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/f/fal/falla/fallacy.mp3'
       },
       {
@@ -803,9 +750,9 @@
         word: 'embrace',
         phonetic: '/ɪmˈbreɪs/',
         pos: 'v',
-        meaning: 'đón nhận nhiệt tình, ôm trọn',
-        note: 'Trọng âm rơi vào âm tiết 2 (-BRACE); nguyên âm đôi /eɪ/ và âm cuối /s/.',
-        pragmatics: 'Dùng trong bài để mô tả cách người Na Uy đón nhận mùa đông đầy hào hứng ("embrace winter").',
+        meaning: 'đón nhận nhiệt tình, ôm lấy',
+        note: '2 âm tiết, trọng âm âm tiết 2 (-BRACE); kết thúc bằng âm /s/.',
+        pragmatics: 'Trong bài nói người Na Uy "embrace winter" (chấp nhận và tận hưởng mùa đông một cách hào hứng).',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/e/emb/embra/embrace.mp3'
       },
       {
@@ -815,20 +762,20 @@
         phonetic: '/ˈhaɪ.bɚ.neɪt/',
         pos: 'v',
         meaning: 'ngủ đông',
-        note: '3 âm tiết, trọng âm âm tiết đầu (HI-); âm giữa đọc /bɚ/ uốn lưỡi giọng Mỹ.',
-        pragmatics: 'Chỉ hành vi của các loài động vật như gấu ngủ suốt những tháng lạnh để tiết kiệm năng lượng.',
+        note: '3 âm tiết, trọng âm âm tiết 1 (HI-); đuôi -ate đọc rõ /eɪt/.',
+        pragmatics: 'Dùng cho động vật như gấu ("bears hibernate in the colder months") hoặc nói ví von cho người.',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/h/hib/hiber/hibernate.mp3'
       },
       {
         id: 'w7',
         category: 'vocab',
-        word: 'depressed',
-        phonetic: '/dɪˈprest/',
-        pos: 'adj',
-        meaning: 'chán nản, trầm cảm',
-        note: 'Trọng âm rơi vào âm tiết 2 (-PRESSED); đuôi -ed đọc là /t/ sau âm vô thanh /s/.',
-        pragmatics: 'Tính từ miêu tả tâm trạng suy sụp, buồn bã trong những tháng mùa đông thiếu ánh sáng.',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/d/dep/depre/depressed.mp3'
+        word: 'equator',
+        phonetic: '/ɪˈkweɪ.t̬ɚ/',
+        pos: 'n',
+        meaning: 'đường xích đạo',
+        note: '3 âm tiết, trọng âm âm tiết 2 (-QUA-); giọng Mỹ đọc t giữa là Flap T /t̬/.',
+        pragmatics: 'Địa lý: "countries that are far from the equator" có ngày ngắn hơn vào mùa đông.',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/e/equ/equat/equator.mp3'
       },
       {
         id: 'w8',
@@ -837,230 +784,120 @@
         phonetic: '/ɪkˈspoʊ.ʒɚ/',
         pos: 'n',
         meaning: 'sự tiếp xúc, phơi nhiễm',
-        note: 'Trọng âm rơi vào âm tiết 2 (-PO-); có âm hữu thanh /ʒ/ mềm ở âm tiết cuối.',
-        pragmatics: 'Cụm từ hay dùng trong y tế: "exposure to the sun" (sự tiếp xúc với ánh nắng mặt trời).',
+        note: '3 âm tiết, trọng âm âm tiết 2 (-SPO-); âm giữa là /ʒ/ (giống measure).',
+        pragmatics: 'Collocation phổ biến: "exposure to the sun" (tiếp xúc với ánh nắng mặt trời).',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/e/exp/expos/exposure.mp3'
       },
       {
         id: 'w9',
         category: 'vocab',
-        word: 'equator',
-        phonetic: '/ɪˈkweɪ.t̬ɚ/',
-        pos: 'n',
-        meaning: 'đường xích đạo',
-        note: 'Trọng âm rơi vào âm tiết 2 (-QUA-); âm t biến thành Flap T /t̬/ giọng Mỹ.',
-        pragmatics: 'Danh từ địa lý: các nước xa xích đạo ("far from the equator") có ngày ngắn hơn vào mùa đông.',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/e/equ/equat/equator.mp3'
+        word: 'depressing',
+        phonetic: '/dɪˈpres.ɪŋ/',
+        pos: 'adj',
+        meaning: 'gây chán nản, u ám',
+        note: '3 âm tiết, trọng âm âm tiết 2 (-PRESS-); đuôi -ing đọc nhẹ.',
+        pragmatics: 'Miêu tả sự việc/thời tiết khiến ta buồn bã (khác với "depressed" là cảm xúc của con người).',
+        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/d/dep/depre/depressing.mp3'
       },
       {
         id: 'w10',
-        category: 'vocab',
-        word: 'tablet',
-        phonetic: '/ˈtæb.lət/',
-        pos: 'n',
-        meaning: 'viên thuốc nén',
-        note: 'Trọng âm âm tiết đầu (TAB-); âm tiết 2 giảm thành /lət/.',
-        pragmatics: 'Trong bài mang nghĩa viên thực phẩm bổ sung ("take tablets" để bổ sung vitamin D).',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/t/tab/table/tablet.mp3'
-      },
-      {
-        id: 'w11',
-        category: 'vocab',
-        word: 'psychologist',
-        phonetic: '/saɪˈkɑː.lə.dʒɪst/',
-        pos: 'n',
-        meaning: 'nhà tâm lý học',
-        note: 'Âm đầu "p" câm, đọc bắt đầu từ /s/; trọng âm chính rơi vào âm tiết 2 (-CHO-).',
-        pragmatics: 'Chức danh của khách mời Kari Leibowitz ("health psychologist and author").',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/p/psy/psych/psychologist.mp3'
-      },
-      {
-        id: 'w12',
-        category: 'vocab',
-        word: 'cosy',
-        phonetic: '/ˈkoʊ.zi/',
-        pos: 'adj',
-        meaning: 'ấm cúng, dễ chịu',
-        note: 'Trọng âm âm tiết đầu (CO-); giọng Mỹ hay viết là "cozy", đọc giống nhau /ˈkoʊ.zi/.',
-        pragmatics: 'Từ vựng đặc trưng của mùa đông: ngồi quanh bếp lửa ấm cúng ("cosy things").',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/c/coz/cozy_/cozy.mp3'
-      },
-      {
-        id: 'w13',
         category: 'vocab',
         word: 'candlelight',
         phonetic: '/ˈkæn.dəl.laɪt/',
         pos: 'n',
         meaning: 'ánh nến',
-        note: 'Trọng âm âm tiết đầu (CAN-); giữ rõ âm /l/ giữa "candle" và "light".',
-        pragmatics: 'Cụm từ tạo không khí thư giãn mùa đông: "eating by candlelight" (ăn tối dưới ánh nến).',
+        note: '3 âm tiết, trọng âm âm tiết 1 (CAN-); danh từ ghép từ candle + light.',
+        pragmatics: 'Collocation ấm cúng: "eating by candlelight" (ăn tối dưới ánh nến).',
         audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/c/can/candl/candlelight.mp3'
       },
-      {
-        id: 'w14',
-        category: 'vocab',
-        word: 'sunlight',
-        phonetic: '/ˈsʌn.laɪt/',
-        pos: 'n',
-        meaning: 'ánh sáng mặt trời',
-        note: 'Trọng âm âm tiết đầu (SUN-); nguyên âm ngắn /ʌ/ dứt khoát.',
-        pragmatics: 'Yếu tố quan trọng giúp cơ thể tổng hợp vitamin D vào mùa đông.',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/s/sun/sunli/sunlight.mp3'
-      },
-      {
-        id: 'w15',
-        category: 'vocab',
-        word: 'seasonal',
-        phonetic: '/ˈsiː.zən.əl/',
-        pos: 'adj',
-        meaning: 'theo mùa',
-        note: 'Trọng âm âm tiết đầu (SEA-); âm /iː/ dài đối lập với 2 âm giảm nhẹ phía sau.',
-        pragmatics: 'Tính từ mở đầu của hội chứng trầm cảm theo mùa ("seasonal affective disorder").',
-        audioUrl: 'https://dictionary.cambridge.org/us/media/english/us_pron/s/sea/seaso/seasonal.mp3'
-      },
 
-      // === 13 CỤM TỪ THÔNG DỤNG ===
+      // === 8 CỤM TỪ THÔNG DỤNG ===
       {
         id: 'p1',
         category: 'phrases',
         word: 'tough it out',
-        phonetic: '/ˈtʌf.ɪ.t̬aʊt/',
-        pos: 'phr.v',
-        meaning: 'cố gắng chịu đựng, tự vượt qua khó khăn',
-        note: 'Nối âm liên hoàn /f/ sang "it" và Flap T /t̬/ sang "out": tuh-fi-dout.',
-        pragmatics: 'Từ khóa chính thức của BBC: đối mặt với tình huống khó khăn mà không có sự giúp đỡ.',
+        phonetic: '/ˈtʌf ɪt ˈaʊt/',
+        pos: 'phrasal v',
+        meaning: 'cố gắng vượt qua khó khăn mà không cần giúp đỡ',
+        note: 'Nối âm liên tiếp: tuh-fɪ-t̬aʊt; chữ "t" cuối "it" đọc mềm thành Flap T.',
+        pragmatics: 'Cụm từ trọng tâm của BBC: nhiều người nghĩ phải gồng mình chịu đựng qua mùa đông.',
         audioUrl: ''
       },
       {
         id: 'p2',
         category: 'phrases',
         word: 'summer-centric',
-        phonetic: '/ˌsʌm.ɚˈsen.trɪk/',
+        phonetic: '/ˈsʌm.ɚ ˈsen.trɪk/',
         pos: 'adj',
         meaning: 'tập trung vào / lấy mùa hè làm trung tâm',
-        note: 'Hậu tố "-centric" mang nghĩa tập trung quanh một yếu tố; trọng âm chính rơi vào "-CEN-".',
-        pragmatics: 'Từ khóa chính thức của BBC: minh họa cách dùng hậu tố -centric ("a summer-centric beach town").',
+        note: 'Hậu tố -centric có trọng âm rơi vào âm tiết đầu CEN-.',
+        pragmatics: 'Từ ghép với hậu tố -centric: "a summer-centric beach town".',
         audioUrl: ''
       },
       {
         id: 'p3',
         category: 'phrases',
-        word: 'low mood',
-        phonetic: '/ˌloʊ ˈmuːd/',
+        word: 'seasonal affective disorder',
+        phonetic: '/ˈsiː.zən.əl əˈfek.tɪv dɪsˈɔːr.dɚ/',
         pos: 'n.phr',
-        meaning: 'tâm trạng chùng xuống, buồn bã',
-        note: 'Nguyên âm đôi /oʊ/ rõ ở "low", nhấn mạnh và kéo dài âm /uː/ trong "mood".',
-        pragmatics: 'Cụm từ tự nhiên để mô tả trạng thái tinh thần mệt mỏi, thiếu năng lượng.',
+        meaning: 'rối loạn cảm xúc theo mùa (viết tắt: SAD)',
+        note: 'Nhấn mạnh SEA-, -FEC- và -OR-; cụm từ chuyên ngành y tế.',
+        pragmatics: 'Tình trạng sức khỏe tinh thần khiến người mắc cảm thấy trầm cảm vào các tháng mùa đông.',
         audioUrl: ''
       },
       {
         id: 'p4',
         category: 'phrases',
-        word: 'seasonal affective disorder',
-        phonetic: '/ˌsiː.zən.əl əˈfek.tɪv dɪsˈɔːr.dɚ/',
+        word: 'low mood',
+        phonetic: '/ˈloʊ ˈmuːd/',
         pos: 'n.phr',
-        meaning: 'rối loạn cảm xúc theo mùa (SAD)',
-        note: 'Trọng âm rơi vào SEA-, -FEC-, và -OR-; viết tắt rất dễ nhớ là SAD.',
-        pragmatics: 'Thuật ngữ y khoa chỉ tình trạng trầm cảm lặp lại vào các tháng mùa đông.',
+        meaning: 'tâm trạng đi xuống, buồn chán',
+        note: 'Nhấn đều cả hai từ; kéo dài nguyên âm đôi /oʊ/ và nguyên âm dài /uː/.',
+        pragmatics: 'Cách nói nhẹ nhàng, phổ biến khi miêu tả tinh thần mệt mỏi, kém vui.',
         audioUrl: ''
       },
       {
         id: 'p5',
         category: 'phrases',
-        word: 'in the middle of',
-        phonetic: '/ɪn ðə ˈmɪd.əl əv/',
-        pos: 'prep.phr',
-        meaning: 'đang ở giữa (một khoảng thời gian / việc gì)',
-        note: '"of" giảm âm /əv/, "the" giảm âm /ðə/; nhấn rõ từ chính "middle".',
-        pragmatics: 'Cách nói mở đầu câu chuyện tự nhiên ("we are in the middle of winter right now").',
+        word: 'year-round',
+        phonetic: '/ˈjɪr ˈraʊnd/',
+        pos: 'adj/adv',
+        meaning: 'quanh năm',
+        note: 'Giữ rõ âm /r/ chuyển tiếp mượt giữa "year" và "round".',
+        pragmatics: 'Dùng để nói về mức độ hoạt động kéo dài suốt 12 tháng: "productive year-round".',
         audioUrl: ''
       },
       {
         id: 'p6',
         category: 'phrases',
-        word: 'live through',
-        phonetic: '/lɪv θruː/',
-        pos: 'phr.v',
-        meaning: 'trải qua, sống sót qua (giai đoạn khó khăn)',
-        note: 'Âm /v/ chuyển nhanh sang âm /θ/ của "through"; kéo dài âm /uː/.',
-        pragmatics: 'Dùng khi nói về việc vượt qua những tháng mùa đông khắc nghiệt.',
+        word: 'slow down',
+        phonetic: '/ˈsloʊ ˈdaʊn/',
+        pos: 'phrasal v',
+        meaning: 'sống chậm lại, giảm tốc độ',
+        note: 'Nhấn trọng âm chính vào "down"; giữ rõ hai nguyên âm đôi /oʊ/ và /aʊ/.',
+        pragmatics: 'Lời khuyên trong bài: tự nhiên và con người đều nên sống chậm lại vào mùa đông.',
         audioUrl: ''
       },
       {
         id: 'p7',
         category: 'phrases',
-        word: 'feel a bit down',
-        phonetic: '/fiːl ə bɪt daʊn/',
+        word: 'get through the winter',
+        phonetic: '/ˈɡet θruː ðə ˈwɪn.t̬ɚ/',
         pos: 'v.phr',
-        meaning: 'cảm thấy hơi buồn, hơi xuống tinh thần',
-        note: 'Nối "feel a" thành fee-luh; ngắt nhẹ âm /t/ cuối "bit" trước "down".',
-        pragmatics: 'Cách nói giảm nói tránh nhẹ nhàng, lịch sự thay vì nói "depressed".',
+        meaning: 'vượt qua / trải qua mùa đông',
+        note: '"the" đọc nhẹ /ðə/; âm "t" giữa trong "winter" đọc rất mềm.',
+        pragmatics: 'Cụm "get through + khoảng thời gian khó khăn" rất tự nhiên trong giao tiếp.',
         audioUrl: ''
       },
       {
         id: 'p8',
         category: 'phrases',
-        word: 'get through',
-        phonetic: '/ɡet θruː/',
-        pos: 'phr.v',
-        meaning: 'vượt qua, đi qua (thời gian/khó khăn)',
-        note: 'Giữ âm /t/ ngắn của "get" rồi chuyển thẳng sang âm /θ/ của "through".',
-        pragmatics: 'Rất phổ biến trong giao tiếp ("getting through the winter").',
-        audioUrl: ''
-      },
-      {
-        id: 'p9',
-        category: 'phrases',
-        word: 'used to',
-        phonetic: '/ˈjuːs.tə/',
-        pos: 'modal.phr',
-        meaning: 'đã từng (trong quá khứ)',
-        note: 'Đọc gọn 2 âm tiết với âm /s/ vô thanh, không đọc là /juːzd tuː/.',
-        pragmatics: 'Nêu thói quen hoặc cảm xúc trong quá khứ không còn ở hiện tại.',
-        audioUrl: ''
-      },
-      {
-        id: 'p10',
-        category: 'phrases',
-        word: 'year-round',
-        phonetic: '/ˌjɪrˈraʊnd/',
-        pos: 'adj/adv',
-        meaning: 'quanh năm, suốt cả năm',
-        note: 'Nhấn mạnh âm tiết 2 ("ROUND"); giữ rõ âm mũi /n/ chuyển sang /d/.',
-        pragmatics: 'Dùng để nói về sự kỳ vọng làm việc năng suất đều đặn suốt 12 tháng.',
-        audioUrl: ''
-      },
-      {
-        id: 'p11',
-        category: 'phrases',
-        word: 'slow down',
-        phonetic: '/sloʊ daʊn/',
-        pos: 'phr.v',
-        meaning: 'chậm lại, sống chậm lại',
-        note: 'Nguyên âm đôi /oʊ/ tròn môi rồi hạ giọng dứt khoát xuống /aʊ/.',
-        pragmatics: 'Lời khuyên cốt lõi trong bài: hãy giảm nhịp độ làm việc vào mùa đông.',
-        audioUrl: ''
-      },
-      {
-        id: 'p12',
-        category: 'phrases',
-        word: 'save energy',
-        phonetic: '/seɪv ˈen.ɚ.dʒi/',
+        word: 'take tablets',
+        phonetic: '/ˈteɪk ˈtæb.ləts/',
         pos: 'v.phr',
-        meaning: 'tiết kiệm năng lượng',
-        note: 'Âm /v/ cuối "save" nối nhẹ sang nguyên âm /e/ của "energy".',
-        pragmatics: 'Cụm từ tự nhiên chỉ cả việc cây cối rụng lá lẫn con người nghỉ ngơi.',
-        audioUrl: ''
-      },
-      {
-        id: 'p13',
-        category: 'phrases',
-        word: 'stay healthy',
-        phonetic: '/steɪ ˈhel.θi/',
-        pos: 'v.phr',
-        meaning: 'giữ gìn sức khỏe',
-        note: 'Tổ hợp /st/ rõ ở "stay"; âm /θ/ vô thanh ở giữa "healthy".',
-        pragmatics: 'Collocation thông dụng khi hỏi về bí quyết chăm sóc bản thân.',
+        meaning: 'uống thuốc viên / thực phẩm bổ sung dạng viên',
+        note: 'Động từ đi với thuốc luôn là "take" (không dùng eat/drink); giữ âm cuối /ts/.',
+        pragmatics: 'Trong bài: "take tablets to make sure they get enough vitamin D".',
         audioUrl: ''
       }
     ];
@@ -1069,158 +906,158 @@
       {
         id: 'q1',
         part: 'Phần 1 • Đọc/Nghe hiểu (Câu hỏi đố BBC)',
-        question: '1. What is the answer to Beth’s quiz question: "Vitamin D is good for our bones, teeth and muscles"?',
+        question: '1. According to the episode quiz, is it true or false that Vitamin D is good for our bones, teeth and muscles?',
         options: [
-          '(A) True',
-          '(B) False',
-          '(C) Only true for children',
+          '(A) False',
+          '(B) True',
+          '(C) Only true in summer',
           '(D) Not mentioned in the programme'
         ],
-        correctIndex: 0,
-        explanation: '<strong>Đáp án đúng: (A) True</strong> — Beth xác nhận trong chương trình rằng vitamin D (có từ ánh nắng mặt trời) thực sự giúp xương, răng và cơ bắp khỏe mạnh.'
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) True</strong> — Beth xác nhận: <em>"And vitamin D does help keep our bones, teeth and muscles healthy... And it is true."</em>'
       },
       {
         id: 'q2',
-        part: 'Phần 1 • Đọc/Nghe hiểu (Chi tiết nguyên nhân)',
-        question: '2. Why do people in countries far from the equator often get less vitamin D in winter?',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Sức khỏe tinh thần)',
+        question: '2. What is SAD (seasonal affective disorder)?',
         options: [
-          '(A) Because they spend more time skiing outdoors.',
-          '(B) Because winter days are shorter, meaning less sunlight exposure.',
-          '(C) Because they eat too much hot chocolate.',
-          '(D) Because vitamin D tablets stop working in cold weather.'
+          '(A) A type of winter allergy caused by cold air',
+          '(B) A mental health condition causing depression in winter months',
+          '(C) A vitamin deficiency found only near the equator',
+          '(D) A sleeping disorder similar to hibernation'
         ],
         correctIndex: 1,
-        explanation: '<strong>Đáp án đúng: (B)</strong> — Các nước xa đường xích đạo có ban ngày ngắn hơn vào mùa đông, dẫn đến ít ánh nắng mặt trời và ít vitamin D hơn.'
+        explanation: '<strong>Đáp án đúng: (B)</strong> — Bài nêu rõ: <em>"seasonal affective disorder, also known as SAD, a mental health condition which makes them feel depressed during the winter months."</em>'
       },
       {
         id: 'q3',
-        part: 'Phần 1 • Đọc/Nghe hiểu (Khách mời)',
-        question: '3. How does health psychologist Kari Leibowitz describe her past and current feelings about winter?',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Ánh nắng & vitamin D)',
+        question: '3. Why do countries far from the equator get less vitamin D in winter?',
         options: [
-          '(A) She has always loved winter since childhood.',
-          '(B) She calls herself a "reformed winter hater" who used to hate it but now enjoys it.',
-          '(C) She still finds winter depressing and limiting.',
-          '(D) She believes people should move to beach towns.'
+          '(A) Because people stay indoors to work on computers',
+          '(B) Because they get shorter days and therefore less sunlight',
+          '(C) Because the air is too polluted to absorb sunlight',
+          '(D) Because winter food contains no vitamin D'
         ],
         correctIndex: 1,
-        explanation: '<strong>Đáp án đúng: (B)</strong> — Kari tự gọi mình là <em>a reformed winter hater</em>: lớn lên ở một thị trấn biển chuộng mùa hè, cô từng rất ghét mùa đông nhưng giờ đã học được cách yêu nó.'
+        explanation: '<strong>Đáp án đúng: (B)</strong> — Beth giải thích: <em>"Countries that are far from the equator get shorter days in the winter. That means they get less sunlight and therefore less vitamin D."</em>'
       },
       {
         id: 'q4',
-        part: 'Phần 1 • Đọc/Nghe hiểu (So sánh văn hóa)',
-        question: '4. What did Kari observe about people in countries with more extreme winters, such as Norway?',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Kari Leibowitz)',
+        question: '4. What does Kari Leibowitz call herself?',
         options: [
-          '(A) They stay in bed and refuse to go outside.',
-          '(B) They pretend it is summer all year round.',
-          '(C) They embrace winter by doing both winter sports and cosy indoor activities.',
-          '(D) They stop using electricity and calendars completely.'
+          '(A) A summer expert',
+          '(B) A reformed winter hater',
+          '(C) A winter scientist',
+          '(D) A seasonal traveller'
         ],
-        correctIndex: 2,
-        explanation: '<strong>Đáp án đúng: (C)</strong> — Người dân ở Na Uy đón nhận mùa đông nhiệt tình bằng cách trượt tuyết và làm những việc ấm cúng như ngồi quanh bếp lửa, ăn tối dưới ánh nến.'
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) A reformed winter hater</strong> — Kari nói: <em>"I actually call myself a reformed winter hater."</em> (từng ghét mùa đông nhưng nay đã thay đổi).'
       },
       {
         id: 'q5',
-        part: 'Phần 1 • Đọc/Nghe hiểu (Quan điểm chính)',
-        question: '5. According to Kari, why is expecting to be just as productive year-round a "fallacy"?',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Nghiên cứu tại Na Uy)',
+        question: '5. How do people in Norway embrace winter, according to Kari?',
         options: [
-          '(A) Because we do not have lights or electricity in winter.',
-          '(B) Because every other living thing on Earth changes its behaviour and slows down in winter.',
-          '(C) Because schedules and calendars only work in summer.',
-          '(D) Because winter is much shorter than summer.'
+          '(A) By travelling to warmer countries every year',
+          '(B) By ignoring the weather and working twice as hard',
+          '(C) By doing winter activities like skiing and cosy things like eating by candlelight',
+          '(D) By staying in bed until spring arrives'
         ],
-        correctIndex: 1,
-        explanation: '<strong>Đáp án đúng: (B)</strong> — Kari chỉ ra rằng mọi sinh vật khác trên Trái Đất (cây cối, động vật) đều thay đổi hành vi và chậm lại vào mùa đông.'
+        correctIndex: 2,
+        explanation: '<strong>Đáp án đúng: (C)</strong> — Beth kể lại: <em>"They do winter activities like skiing, but they also do cosy things like sitting around a fire and eating by candlelight."</em>'
       },
       {
         id: 'q6',
-        part: 'Phần 1 • Đọc/Nghe hiểu (Ví dụ tự nhiên)',
-        question: '6. Which examples from nature does Beth mention to show that plants and animals adapt to winter?',
+        part: 'Phần 1 • Đọc/Nghe hiểu (Lời khuyên)',
+        question: '6. What do Kari and Beth think is better to do in winter?',
         options: [
-          '(A) Trees grow more flowers and bears swim across rivers.',
-          '(B) Trees lose their leaves to save energy and bears hibernate.',
-          '(C) Plants absorb more sunlight and birds stay awake all night.',
-          '(D) Animals move to the equator every week.'
+          '(A) Pretend the weather is good and keep the same schedule',
+          '(B) Change our behaviour, slow down, and make sure we rest',
+          '(C) Stop going outside completely',
+          '(D) Avoid all winter activities'
         ],
         correctIndex: 1,
-        explanation: '<strong>Đáp án đúng: (B)</strong> — Beth nêu ví dụ cây cối rụng lá để tiết kiệm năng lượng (<em>save energy</em>) và các loài động vật như gấu ngủ đông (<em>hibernate</em>).'
+        explanation: '<strong>Đáp án đúng: (B)</strong> — Beth tóm tắt: <em>"Slowing down, enjoying the things that you can only do in winter and making sure we rest."</em>'
       },
       {
         id: 'q7',
-        part: 'Phần 2 • Từ vựng trọng tâm (Vocabulary)',
-        question: '7. Growing up in a beach town where all the fun happened in summer, Kari initially found winter very _______.',
+        part: 'Phần 2 • Từ vựng (BBC Vocabulary)',
+        question: '7. A belief that many people think is true, but that is actually incorrect, is called a _______.',
         options: [
-          '(A) reformed',
-          '(B) limiting',
-          '(C) seasonal',
-          '(D) cosy'
+          '(A) equator',
+          '(B) fallacy',
+          '(C) candlelight',
+          '(D) exposure'
         ],
         correctIndex: 1,
-        explanation: '<strong>Đáp án đúng: (B) limiting</strong> — Tính từ <strong>limiting</strong> mang nghĩa "hạn chế, gò bó" (ngăn cản bạn làm những điều bạn muốn).'
+        explanation: '<strong>Đáp án đúng: (B) fallacy</strong> — Định nghĩa của BBC: <em>"fallacy: belief many people think is true but that is actually incorrect."</em>'
       },
       {
         id: 'q8',
-        part: 'Phần 2 • Từ vựng trọng tâm (Vocabulary)',
-        question: '8. The belief that humans should never slow down during the coldest, darkest months is considered a _______ by Kari.',
+        part: 'Phần 2 • Từ vựng (BBC Vocabulary)',
+        question: '8. If you _______ something difficult, you deal with it without help.',
         options: [
-          '(A) tablet',
-          '(B) fallacy',
-          '(C) sunlight',
-          '(D) psychologist'
+          '(A) slow down',
+          '(B) tough it out',
+          '(C) take tablets',
+          '(D) hibernate'
         ],
         correctIndex: 1,
-        explanation: '<strong>Đáp án đúng: (B) fallacy</strong> — Danh từ <strong>fallacy</strong> chỉ một quan niệm/niềm tin mà nhiều người tưởng là đúng nhưng thực tế lại sai.'
+        explanation: '<strong>Đáp án đúng: (B) tough it out</strong> — Nghĩa là cố gắng chịu đựng / vượt qua tình huống khó khăn mà không nhờ ai giúp.'
       },
       {
         id: 'q9',
-        part: 'Phần 2 • Cụm động từ (Phrasal Verbs)',
-        question: '9. Instead of asking for help or resting when winter feels hard, many people think they should just _______.',
+        part: 'Phần 2 • Từ vựng (Suffix -centric)',
+        question: '9. Kari grew up in a _______ beach town where all the fun happened in summer.',
         options: [
-          '(A) tough it out',
-          '(B) slow down',
-          '(C) live through',
-          '(D) save energy'
+          '(A) reformed',
+          '(B) limiting',
+          '(C) summer-centric',
+          '(D) productive'
         ],
-        correctIndex: 0,
-        explanation: '<strong>Đáp án đúng: (A) tough it out</strong> — Cụm động từ <strong>tough it out</strong> nghĩa là "cố gắng chịu đựng, tự vượt qua khó khăn mà không cần giúp đỡ".'
+        correctIndex: 2,
+        explanation: '<strong>Đáp án đúng: (C) summer-centric</strong> — Hậu tố <strong>-centric</strong> có nghĩa là tập trung vào / xoay quanh mùa hè.'
       },
       {
         id: 'q10',
-        part: 'Phần 2 • Hậu tố từ vựng (Suffixes)',
-        question: '10. If a city is described as "summer-_______", it means life and activities there are focused mainly around summer.',
+        part: 'Phần 2 • Ngữ pháp (used to + V-inf)',
+        question: '10. She _______ winter, but now she loves skiing and cosy evenings.',
         options: [
-          '(A) limiting',
-          '(B) reformed',
-          '(C) centric',
-          '(D) depressed'
+          '(A) used to hate',
+          '(B) used to hating',
+          '(C) use to hate',
+          '(D) was used to hate'
         ],
-        correctIndex: 2,
-        explanation: '<strong>Đáp án đúng: (C) centric</strong> — Hậu tố <strong>-centric</strong> mang nghĩa "tập trung vào, lấy làm trung tâm".'
+        correctIndex: 0,
+        explanation: '<strong>Đáp án đúng: (A) used to hate</strong> — Cấu trúc <strong>used to + V-inf</strong> diễn tả thói quen/cảm xúc trong quá khứ nay không còn nữa.'
       },
       {
         id: 'q11',
-        part: 'Phần 2 • Ngữ pháp (find + V-ing + adj)',
-        question: '11. Many people find _______ through the dark winter months quite difficult.',
+        part: 'Phần 2 • Ngữ pháp (instead of + V-ing)',
+        question: '11. _______ always trying to pretend the weather is good, we should slow down.',
         options: [
-          '(A) live',
-          '(B) to live',
-          '(C) living',
-          '(D) lived'
+          '(A) Even though',
+          '(B) Instead of',
+          '(C) Because',
+          '(D) In order to'
         ],
-        correctIndex: 2,
-        explanation: '<strong>Đáp án đúng: (C) living</strong> — Cấu trúc cố định: <strong>find + V-ing + adj</strong> ("thấy việc làm gì đó như thế nào").'
+        correctIndex: 1,
+        explanation: '<strong>Đáp án đúng: (B) Instead of</strong> — Theo sau giới từ <em>of</em> là danh động từ <strong>trying</strong> (thay vì luôn cố gắng giả vờ...).'
       },
       {
         id: 'q12',
-        part: 'Phần 2 • Ngữ pháp (instead of + V-ing)',
-        question: '12. _______ of always trying to pretend the weather is good, it is better to adapt our habits to the season.',
+        part: 'Phần 2 • Ngữ pháp (find + N/V-ing + adj)',
+        question: '12. Many people find living through the dark winter months very _______.',
         options: [
-          '(A) Although',
-          '(B) Because',
-          '(C) Instead',
-          '(D) Even'
+          '(A) difficulty',
+          '(B) difficultly',
+          '(C) difficult',
+          '(D) difficulties'
         ],
         correctIndex: 2,
-        explanation: '<strong>Đáp án đúng: (C) Instead</strong> — Luôn đi với giới từ <strong>of + V-ing</strong> tạo thành cụm <strong>Instead of + V-ing</strong> (thay vì làm gì).'
+        explanation: '<strong>Đáp án đúng: (C) difficult</strong> — Sau cấu trúc <strong>find + V-ing</strong> ta dùng một <strong>tính từ</strong> (difficult) để mô tả cảm nhận.'
       }
     ];
 
@@ -1231,8 +1068,10 @@
     let playAllAbortController = null;
     let userDictationAnswers = {};
     let revealedDictationIds = {};
+    let expandedMobileIds = {};
 
     const tableBody = document.getElementById('vocab-table-body');
+    const mobileList = document.getElementById('vocab-mobile-list');
     const emptyState = document.getElementById('empty-state');
     const searchInput = document.getElementById('search-input');
     const speechRateSelect = document.getElementById('speech-rate');
@@ -1244,6 +1083,40 @@
     const btnClearAllDictation = document.getElementById('btn-clear-all-dictation');
     const btnPlayAll = document.getElementById('btn-play-all');
     const playAllLabel = document.getElementById('play-all-label');
+
+    // === Custom Confirm Modal Helper (no native confirm()) ===
+    function showConfirmModal(title, message, okLabel = 'Xóa vĩnh viễn') {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('dd-confirm-modal');
+        const titleEl = document.getElementById('dd-confirm-title');
+        const msgEl = document.getElementById('dd-confirm-message');
+        const okBtn = document.getElementById('dd-confirm-ok');
+        const cancelBtn = document.getElementById('dd-confirm-cancel');
+        if (!modal || !okBtn || !cancelBtn) {
+          resolve(true);
+          return;
+        }
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        okBtn.textContent = okLabel;
+        modal.classList.remove('hidden');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          okBtn.removeEventListener('click', onOk);
+          cancelBtn.removeEventListener('click', onCancel);
+          modal.removeEventListener('click', onBackdrop);
+          resolve(result);
+        };
+        const onOk = () => cleanup(true);
+        const onCancel = () => cleanup(false);
+        const onBackdrop = (e) => { if (e.target === modal) cleanup(false); };
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        modal.addEventListener('click', onBackdrop);
+      });
+    }
 
     // === Hàm tiện ích Mở / Thu gọn dùng chung (MẶC ĐỊNH THU GỌN) ===
     function bindCollapsible(btnId, bodyId, labelId, iconId, defaultOpen = false) {
@@ -1274,7 +1147,6 @@
       syncUI();
     }
 
-    // Mặc định các phần là Thu gọn (false)
     bindCollapsible('btn-toggle-vocab-section', 'vocab-section-body', 'toggle-vocab-label', 'toggle-vocab-icon', false);
     bindCollapsible('btn-toggle-tips', 'tips-section-body', 'toggle-tips-label', 'toggle-tips-icon', false);
     bindCollapsible('btn-toggle-grammar', 'grammar-section-body', 'toggle-grammar-label', 'toggle-grammar-icon', false);
@@ -1306,8 +1178,8 @@
       document.querySelectorAll('.speaker-btn').forEach(btn => {
         btn.classList.remove('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white');
       });
-      document.querySelectorAll('#vocab-table-body tr').forEach(tr => {
-        tr.classList.remove('bg-indigo-50/70');
+      document.querySelectorAll('#vocab-table-body tr, #vocab-mobile-list [data-mobile-card-id]').forEach(el => {
+        el.classList.remove('bg-indigo-50/70', 'ring-1', 'ring-indigo-300');
       });
     }
 
@@ -1383,7 +1255,7 @@
         stopAllAudio();
         const sessionId = activeAudioSession;
         const rate = parseFloat(speechRateSelect.value) || 1;
-        const rowElement = btnElement ? btnElement.closest('tr') : null;
+        const rowElement = btnElement ? (btnElement.closest('tr') || btnElement.closest('[data-mobile-card-id]')) : null;
 
         if (btnElement) {
           btnElement.classList.add('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white');
@@ -1478,6 +1350,7 @@
     function renderTable() {
       const items = getFilteredItems();
       tableBody.innerHTML = '';
+      if (mobileList) mobileList.innerHTML = '';
 
       if (items.length === 0) {
         emptyState.classList.remove('hidden');
@@ -1486,13 +1359,11 @@
       emptyState.classList.add('hidden');
 
       items.forEach((item, index) => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/90 transition-colors group align-top';
-
         const savedVal = userDictationAnswers[item.id] || '';
         const isCorrect = savedVal && normalizeText(savedVal) === normalizeText(item.word);
         const isWrong = savedVal && !isCorrect;
         const isRevealed = !!revealedDictationIds[item.id];
+        const isExpanded = !!expandedMobileIds[item.id];
 
         const cambridgeUrl = `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(item.word.split(' ')[0].toLowerCase())}`;
         const collinsUrl = `https://www.collinsdictionary.com/dictionary/english/${encodeURIComponent(item.word.split(' ')[0].toLowerCase())}`;
@@ -1531,7 +1402,7 @@
                   autocomplete="off"
                   autocorrect="off"
                   spellcheck="false"
-                  class="dictation-input w-full min-w-[145px] px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border ${inputBorder} focus:outline-none focus:ring-2 transition"
+                  class="dictation-input w-full min-w-[120px] px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border ${inputBorder} focus:outline-none focus:ring-2 transition"
                 >
                 <button type="button" data-reveal-id="${item.id}" title="Hiện/Ẩn đáp án" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-500 hover:text-indigo-600 transition cursor-pointer shrink-0">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1554,6 +1425,9 @@
           `;
         }
 
+        // Desktop table row
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/90 transition-colors group align-top';
         tr.innerHTML = `
           <td class="py-3 pl-3.5 pr-2 text-center text-xs font-mono text-slate-400 font-semibold">${index + 1}</td>
           <td class="py-3 px-2.5 text-center">
@@ -1572,8 +1446,65 @@
           <td class="py-3 px-3 text-xs text-slate-600 leading-relaxed">${item.note}</td>
           <td class="py-3 pl-3 pr-3.5 text-xs text-slate-600 leading-relaxed">${item.pragmatics}</td>
         `;
-
         tableBody.appendChild(tr);
+
+        // Mobile accordion card (< md)
+        if (mobileList) {
+          const card = document.createElement('div');
+          card.setAttribute('data-mobile-card-id', item.id);
+          card.className = 'bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden transition-colors';
+
+          card.innerHTML = `
+            <div class="px-3 py-2.5 flex items-start gap-2.5">
+              <span class="text-xs font-mono text-slate-400 font-semibold w-5 text-center shrink-0 pt-1.5">${index + 1}</span>
+              <button type="button" data-play-id="${item.id}" aria-label="Nghe phát âm ${item.word}" class="speaker-btn w-8 h-8 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center transition cursor-pointer shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+              </button>
+              <div class="flex-1 min-w-0 space-y-1">
+                ${!dictationMode ? `
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-bold text-slate-900 text-sm">${item.word}</span>
+                    ${item.category === 'vocab'
+                      ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-semibold">US Audio</span>`
+                      : `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-semibold">Phrase</span>`
+                    }
+                  </div>
+                ` : wordCellHtml}
+                <div class="flex items-center flex-wrap gap-1.5 text-[11px]">
+                  <span class="font-mono text-slate-700 font-medium">${dictationMode && !isCorrect && !isRevealed ? '••••••••' : item.phonetic}</span>
+                  <span class="px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 font-semibold">${item.pos}</span>
+                </div>
+                <div class="text-xs font-medium text-slate-800 leading-snug">${item.meaning}</div>
+              </div>
+              <button type="button" data-toggle-mobile-id="${item.id}" aria-expanded="${String(isExpanded)}" aria-label="${isExpanded ? 'Thu gọn' : 'Mở rộng'} ${item.word}" class="w-8 h-8 rounded-lg hover:bg-slate-100 active:scale-95 text-slate-600 inline-flex items-center justify-center transition cursor-pointer shrink-0 mt-0.5">
+                <svg class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="${isExpanded ? '' : 'hidden'} px-3.5 pb-3 pt-2.5 border-t border-slate-100 bg-slate-50/70 space-y-2 text-xs">
+              <div>
+                <span class="font-semibold text-slate-500">Phát âm &amp; Nối âm:</span>
+                <span class="text-slate-700 ml-1 leading-relaxed">${item.note}</span>
+              </div>
+              <div>
+                <span class="font-semibold text-slate-500">Sắc thái &amp; Ngữ dụng:</span>
+                <span class="text-slate-700 ml-1 leading-relaxed">${item.pragmatics}</span>
+              </div>
+              ${!dictationMode ? `
+                <div class="flex items-center gap-2 pt-1 text-[11px]">
+                  <a href="${cambridgeUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Cambridge</a>
+                  <span class="text-slate-300">•</span>
+                  <a href="${collinsUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Collins</a>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          mobileList.appendChild(card);
+        }
       });
 
       attachTableEvents();
@@ -1585,6 +1516,14 @@
           const id = btn.getAttribute('data-play-id');
           const item = VOCAB_DATA.find(w => w.id === id);
           if (item) playItemAudio(item, btn, false);
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-mobile-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-mobile-id');
+          expandedMobileIds[id] = !expandedMobileIds[id];
+          renderTable();
         });
       });
 
@@ -1701,7 +1640,10 @@
       for (let i = 0; i < items.length; i++) {
         if (controller.abort) break;
         const item = items[i];
-        const rowBtn = document.querySelector(`[data-play-id="${item.id}"]`);
+        const isMobileView = window.innerWidth < 768;
+        const rowBtn = isMobileView
+          ? document.querySelector(`#vocab-mobile-list [data-play-id="${item.id}"]`)
+          : document.querySelector(`#vocab-table-body [data-play-id="${item.id}"]`);
         await playItemAudio(item, rowBtn, true);
         if (controller.abort) break;
         if (i < items.length - 1) {
@@ -1843,29 +1785,12 @@
       renderQuiz();
     });
 
-    // === GHI CHÚ CÁ NHÂN + UPLOAD, ĐỒNG BỘ & XÓA FILE MP3 TRÊN GITHUB THEO THƯ MỤC CON RIÊNG ===
+    // === GHI CHÚ CÁ NHÂN + UPLOAD, LƯU RIÊNG & XÓA HẲN MP3 TRÊN GITHUB ===
     (function initPersonalNotes() {
-      const STORAGE_KEY = 'dd_hub_personal_notes_v1';
+      const STORAGE_KEY = `dd_hub_personal_notes_${LESSON_KEY}_v1`;
+      const GLOBAL_MP3_META_KEY = `dd_hub_mp3_meta_${LESSON_KEY}_v1`;
+      const DELETED_MP3_KEY = `dd_hub_mp3_deleted_${LESSON_KEY}_v1`;
       const GH_CONFIG_KEY = 'dd_hub_github_config_v1';
-
-      function getLessonSlug() {
-        try {
-          const path = decodeURIComponent(window.location.pathname || '');
-          const m = path.match(/\/([^\/]+?)\.html?$/i);
-          let raw = (m && m[1]) ? m[1] : (document.title || 'lesson');
-          raw = raw
-            .toLowerCase()
-            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-            .replace(/[^a-z0-9_-]+/g, '_')
-            .replace(/^_+|_+$/g, '');
-          return raw || 'lesson';
-        } catch (e) {
-          return 'lesson';
-        }
-      }
-
-      const LESSON_SLUG = getLessonSlug();
-      const GLOBAL_MP3_META_KEY = `dd_hub_global_mp3_meta_v2_${LESSON_SLUG}`;
 
       const form = document.getElementById('pn-add-form');
       const inputWord = document.getElementById('pn-input-word');
@@ -1875,6 +1800,9 @@
       const totalCountEl = document.getElementById('pn-total-count');
       const starredCountEl = document.getElementById('pn-starred-count');
       const clearAllBtn = document.getElementById('pn-clear-all-btn');
+      const notesPullBtn = document.getElementById('pn-notes-pull-btn');
+      const notesPushBtn = document.getElementById('pn-notes-push-btn');
+      const notesGhStatusEl = document.getElementById('pn-notes-gh-status');
       const emptyMsgEl = document.getElementById('pn-empty-msg');
       const itemsListEl = document.getElementById('pn-items-list');
 
@@ -1885,7 +1813,6 @@
       const ghSyncBtn = document.getElementById('pn-gh-sync-btn');
       const ghPushBtn = document.getElementById('pn-gh-push-btn');
       const ghStatusEl = document.getElementById('pn-gh-status');
-      const ghFolderBadge = document.getElementById('pn-gh-folder-badge');
 
       if (!form) return;
 
@@ -1894,6 +1821,37 @@
       let dictationChecks = {};
       let globalMp3Files = [];
       const itemAudioObjectUrls = {};
+
+      function getDeletedMp3Names() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(DELETED_MP3_KEY) || '[]');
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function markMp3Deleted(name) {
+        if (!name) return;
+        const deleted = getDeletedMp3Names();
+        deleted.add(name);
+        try {
+          localStorage.setItem(DELETED_MP3_KEY, JSON.stringify([...deleted]));
+        } catch (e) {}
+      }
+
+      function clearDeletedMp3Mark(name) {
+        if (!name) return;
+        const deleted = getDeletedMp3Names();
+        deleted.delete(name);
+        try {
+          localStorage.setItem(DELETED_MP3_KEY, JSON.stringify([...deleted]));
+        } catch (e) {}
+      }
+
+      function encodePath(p) {
+        return String(p || '').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+      }
 
       function showGhStatus(msg, type = 'info') {
         if (!ghStatusEl) return;
@@ -1904,29 +1862,66 @@
         ghStatusEl.textContent = msg;
       }
 
+      function showNotesGhStatus(msg, type = 'info') {
+        if (!notesGhStatusEl) return;
+        notesGhStatusEl.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-700', 'bg-sky-50', 'border-sky-200', 'text-sky-800');
+        if (type === 'success') notesGhStatusEl.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        else if (type === 'error') notesGhStatusEl.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-700');
+        else notesGhStatusEl.classList.add('bg-sky-50', 'border-sky-200', 'text-sky-800');
+        notesGhStatusEl.textContent = msg;
+      }
+
+      function utf8ToBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      function base64ToUtf8(b64) {
+        return decodeURIComponent(escape(atob(String(b64 || '').replace(/\s+/g, ''))));
+      }
+
+      function getNotesFilePath() {
+        return `notes/${LESSON_KEY}.json`;
+      }
+
+      function sanitizeNotesForSync(arr) {
+        return (Array.isArray(arr) ? arr : []).map(n => ({
+          id: n.id,
+          word: n.word || '',
+          phonetic: n.phonetic || '',
+          meaning: n.meaning || '',
+          note: n.note || '',
+          starred: !!n.starred,
+          updatedAt: n.updatedAt || new Date().toISOString(),
+          ...(n.audioName ? { audioName: n.audioName } : {}),
+          ...(n.audioSize ? { audioSize: n.audioSize } : {})
+        }));
+      }
+
+      function formatSyncTime() {
+        try {
+          return new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch (e) {
+          return '';
+        }
+      }
+
       function getGhConfig() {
         const rt = window.__ddHubRuntimeGhConfig || {};
         let hub = {};
         try { hub = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}'); } catch (e) {}
-        const baseAudioDir = String(rt.audioDir || 'audio').trim().replace(/^\/+|\/+$/g, '');
-        const lessonAudioDir = `${baseAudioDir}/${LESSON_SLUG}`;
         return {
           owner: String(rt.owner || hub.owner || 'binhbk64').trim(),
           repo: String(rt.repo || hub.repo || 'DailyDictation').trim(),
           branch: String(rt.branch || hub.branch || 'main').trim(),
-          baseAudioDir,
-          audioDir: lessonAudioDir,
+          audioDir: String(rt.audioDir || 'audio').trim().replace(/^\/+|\/+$/g, ''),
           token: String(rt.token || hub.token || '').trim()
         };
       }
 
-      function updateFolderBadge() {
-        if (ghFolderBadge) {
-          const cfg = getGhConfig();
-          ghFolderBadge.textContent = `${cfg.audioDir}/`;
-        }
+      function getLessonAudioDir(cfg) {
+        const base = cfg.audioDir ? `${cfg.audioDir}/` : 'audio/';
+        return `${base}${LESSON_KEY}`;
       }
-      updateFolderBadge();
 
       function fileToBase64(file) {
         return new Promise((resolve, reject) => {
@@ -1971,9 +1966,10 @@
           const meta = globalMp3Files.map(f => ({
             name: f.name,
             size: f.size,
-            url: f.remote ? f.url : '',
             sha: f.sha || '',
-            path: f.path || ''
+            path: f.path || '',
+            url: f.remote ? f.url : '',
+            remote: !!f.remote
           }));
           if (meta.length > 0) {
             localStorage.setItem(GLOBAL_MP3_META_KEY, JSON.stringify(meta));
@@ -1989,42 +1985,39 @@
           if (window.self !== window.top) {
             window.parent.postMessage({ type: 'DD_HUB_REQUEST_GH_CONFIG' }, '*');
           }
-          showGhStatus('Chưa có GitHub Token nên chỉ xóa trên máy. Hãy cấu hình Token ở trang chủ để xóa hẳn file trên GitHub.', 'error');
+          showGhStatus('Chưa có GitHub Token để xóa file trên GitHub. Vui lòng cấu hình GitHub tại trang chủ DailyDictation Hub.', 'error');
           return false;
         }
 
-        const filePath = fileObj.path || `${cfg.audioDir}/${fileObj.name}`;
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+        const lessonAudioDir = getLessonAudioDir(cfg);
+        const targetPath = fileObj.path || `${lessonAudioDir}/${fileObj.name}`;
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePath(targetPath)}`;
+        const headers = {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
 
         let sha = fileObj.sha || '';
         if (!sha) {
-          const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, {
-            headers: {
-              Authorization: `Bearer ${cfg.token}`,
-              Accept: 'application/vnd.github+json'
-            }
-          });
-          if (checkRes.status === 404) {
+          const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+          if (checkRes.ok) {
+            const j = await checkRes.json();
+            sha = j.sha || '';
+          } else if (checkRes.status === 404) {
             return true;
-          }
-          if (!checkRes.ok) {
+          } else {
             const errData = await checkRes.json().catch(() => ({}));
-            throw new Error(errData.message || `Không lấy được SHA (HTTP ${checkRes.status})`);
+            throw new Error(errData.message || `HTTP ${checkRes.status}`);
           }
-          const info = await checkRes.json();
-          sha = info.sha;
         }
 
         const delRes = await fetch(apiUrl, {
           method: 'DELETE',
-          headers: {
-            Authorization: `Bearer ${cfg.token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
+          headers,
           body: JSON.stringify({
-            message: `Delete MP3: ${filePath}`,
-            sha: sha,
+            message: `Delete MP3: ${fileObj.name}`,
+            sha,
             branch: cfg.branch
           })
         });
@@ -2044,7 +2037,7 @@
           globalMp3List.classList.add('hidden');
           globalMp3Clear.classList.add('hidden');
           globalMp3Hint.classList.remove('hidden');
-          globalMp3Hint.innerHTML = 'Chưa có file MP3 nào được tải lên. Bạn có thể tải một hoặc nhiều bản thu BBC 6 Minute English, rồi bấm <strong>☁ Đẩy MP3 lên GitHub</strong> để đồng bộ nghe ngay trên điện thoại.';
+          globalMp3Hint.innerHTML = `Chưa có file MP3 nào trong bài <strong>${escapeHtml(LESSON_KEY)}</strong>. Bạn có thể tải một hoặc nhiều bản thu lên, rồi bấm <strong>☁ Đẩy MP3 lên GitHub</strong> để đồng bộ nghe ngay trên điện thoại.`;
           return;
         }
 
@@ -2064,7 +2057,7 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="text-slate-500 font-mono text-[11px]">${formatFileSize(fileObj.size)}</span>
-                <button type="button" data-remove-global-mp3="${escapeHtml(fileObj.id)}" title="${fileObj.remote ? 'Xóa hẳn file này trên GitHub' : 'Xóa file này'}" aria-label="Xóa file ${escapeHtml(fileObj.name)}" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-bold transition cursor-pointer">
+                <button type="button" data-remove-global-mp3="${escapeHtml(fileObj.id)}" title="${fileObj.remote ? 'Xóa vĩnh viễn trên GitHub' : 'Xóa file này'}" aria-label="Xóa file ${escapeHtml(fileObj.name)}" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-bold transition cursor-pointer">
                   ×
                 </button>
               </div>
@@ -2093,63 +2086,69 @@
             const target = globalMp3Files.find(f => f.id === id);
             if (!target) return;
 
-            if (target.remote) {
-              const ok = window.confirm(`Bạn có chắc muốn XÓA HẲN file "${target.name}" khỏi thư mục GitHub của bài học này không?`);
-              if (!ok) return;
-              btn.disabled = true;
-              try {
+            const isRemote = !!target.remote;
+            const ok = await showConfirmModal(
+              isRemote ? 'Xóa vĩnh viễn MP3 trên GitHub?' : 'Xóa file MP3?',
+              isRemote
+                ? `Bạn có chắc muốn xóa hẳn file "${target.name}" khỏi thư mục audio/${LESSON_KEY}/ trên GitHub?`
+                : `Bạn có chắc muốn xóa file "${target.name}" khỏi bài học này?`
+            );
+            if (!ok) return;
+
+            btn.disabled = true;
+            try {
+              if (isRemote) {
                 showGhStatus(`Đang xóa trên GitHub: ${target.name}...`, 'info');
                 const deleted = await deleteRemoteMp3OnGitHub(target);
                 if (!deleted) {
                   btn.disabled = false;
                   return;
                 }
-                showGhStatus(`Đã xóa hẳn file "${target.name}" trên GitHub!`, 'success');
-              } catch (err) {
-                showGhStatus(`Xóa trên GitHub thất bại: ${err.message || err}`, 'error');
-                btn.disabled = false;
-                return;
+                showGhStatus(`Đã xóa vĩnh viễn "${target.name}" trên GitHub!`, 'success');
+              } else if (target.url) {
+                try { URL.revokeObjectURL(target.url); } catch (err) {}
               }
-            } else if (target.url) {
-              try { URL.revokeObjectURL(target.url); } catch (err) {}
-            }
 
-            globalMp3Files = globalMp3Files.filter(f => f.id !== id);
-            saveGlobalMp3Meta();
-            renderGlobalMp3List();
+              markMp3Deleted(target.name);
+              globalMp3Files = globalMp3Files.filter(f => f.id !== id);
+              saveGlobalMp3Meta();
+              renderGlobalMp3List();
+            } catch (err) {
+              btn.disabled = false;
+              showGhStatus(`Xóa file thất bại: ${err.message || err}`, 'error');
+            }
           });
         });
       }
 
       async function pullMp3FromGitHub(manual = false) {
         const cfg = getGhConfig();
-        updateFolderBadge();
-        const dirPart = '/' + cfg.audioDir.split('/').map(encodeURIComponent).join('/');
-        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents${dirPart}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+        const lessonAudioDir = getLessonAudioDir(cfg);
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePath(lessonAudioDir)}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
         const headers = { Accept: 'application/vnd.github+json' };
         if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
 
         try {
-          if (manual) showGhStatus(`Đang tải danh sách MP3 từ ${cfg.audioDir}/...`, 'info');
+          if (manual) showGhStatus(`Đang tải danh sách MP3 từ ${lessonAudioDir}/...`, 'info');
           const res = await fetch(url, { headers, cache: 'no-store' });
           if (res.status === 404) {
-            if (manual) showGhStatus(`Thư mục ${cfg.audioDir}/ chưa có trên GitHub. Hãy thêm MP3 và bấm "☁ Đẩy MP3 lên GitHub".`, 'info');
+            if (manual) showGhStatus(`Thư mục ${lessonAudioDir}/ trên GitHub chưa có file MP3 nào.`, 'info');
             return;
           }
           if (!res.ok) {
-            if (manual) showGhStatus(`Chưa thể tải thư mục ${cfg.audioDir}/ trên GitHub (HTTP ${res.status}).`, 'error');
+            if (manual) showGhStatus('Không thể tải thư mục MP3 từ GitHub (HTTP ' + res.status + ').', 'error');
             return;
           }
           const items = await res.json();
           if (!Array.isArray(items)) return;
-          const mp3s = items.filter(it => it && it.type === 'file' && /\.(mp3|m4a|wav|ogg)$/i.test(it.name));
-          if (!mp3s.length) {
-            globalMp3Files = globalMp3Files.filter(f => !f.remote);
-            saveGlobalMp3Meta();
-            renderGlobalMp3List();
-            if (manual) showGhStatus(`Thư mục ${cfg.audioDir}/ hiện chưa có file MP3 nào.`, 'info');
-            return;
-          }
+
+          const deletedNames = getDeletedMp3Names();
+          const mp3s = items.filter(it =>
+            it &&
+            it.type === 'file' &&
+            /\.(mp3|m4a|wav|ogg)$/i.test(it.name) &&
+            !deletedNames.has(it.name)
+          );
 
           const localOnly = globalMp3Files.filter(f => !f.remote);
           const remoteEntries = mp3s.map(it => ({
@@ -2157,14 +2156,15 @@
             name: it.name,
             size: it.size || 0,
             sha: it.sha || '',
-            path: it.path || `${cfg.audioDir}/${it.name}`,
-            url: it.download_url || `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${cfg.audioDir}/${encodeURIComponent(it.name)}`,
+            path: it.path || `${lessonAudioDir}/${it.name}`,
+            url: it.download_url || `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${encodePath(it.path || (lessonAudioDir + '/' + it.name))}`,
             remote: true
           }));
+
           globalMp3Files = [...localOnly, ...remoteEntries];
           saveGlobalMp3Meta();
           renderGlobalMp3List();
-          if (manual) showGhStatus(`Đã đồng bộ ${mp3s.length} file MP3 từ ${cfg.audioDir}/!`, 'success');
+          if (manual) showGhStatus(`Đã đồng bộ ${mp3s.length} file MP3 riêng của bài ${LESSON_KEY}!`, 'success');
         } catch (err) {
           if (manual) showGhStatus('Lỗi kết nối GitHub: ' + (err.message || err), 'error');
         }
@@ -2172,7 +2172,6 @@
 
       async function pushLocalMp3ToGitHub() {
         const cfg = getGhConfig();
-        updateFolderBadge();
         if (!cfg.token) {
           if (window.self !== window.top) {
             window.parent.postMessage({ type: 'DD_HUB_REQUEST_GH_CONFIG' }, '*');
@@ -2186,14 +2185,15 @@
           return;
         }
 
+        const lessonAudioDir = getLessonAudioDir(cfg);
         ghPushBtn.disabled = true;
         try {
           let uploaded = 0;
           for (const item of pending) {
-            showGhStatus(`Đang đẩy lên ${cfg.audioDir}/ (${uploaded + 1}/${pending.length}): ${item.name}...`, 'info');
+            showGhStatus(`Đang đẩy lên GitHub (${uploaded + 1}/${pending.length}): ${lessonAudioDir}/${item.name}...`, 'info');
             const contentB64 = await fileToBase64(item.fileObj);
-            const path = `${cfg.audioDir}/${item.name}`;
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+            const path = `${lessonAudioDir}/${item.name}`;
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePath(path)}`;
 
             let sha;
             const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
@@ -2205,7 +2205,7 @@
             }
 
             const body = {
-              message: `Upload MP3 (${LESSON_SLUG}): ${item.name}`,
+              message: `Upload MP3 (${LESSON_KEY}): ${item.name}`,
               content: contentB64,
               branch: cfg.branch
             };
@@ -2224,9 +2224,10 @@
               const errData = await putRes.json().catch(() => ({}));
               throw new Error(errData.message || `HTTP ${putRes.status}`);
             }
+            clearDeletedMp3Mark(item.name);
             uploaded++;
           }
-          showGhStatus(`Đã đẩy thành công ${uploaded} file MP3 lên ${cfg.audioDir}/! Điện thoại có thể bấm Tải từ GitHub để nghe ngay.`, 'success');
+          showGhStatus(`Đã đẩy thành công ${uploaded} file MP3 vào ${lessonAudioDir}/!`, 'success');
           globalMp3Files = globalMp3Files.filter(f => f.remote);
           await pullMp3FromGitHub(false);
         } catch (err) {
@@ -2242,8 +2243,8 @@
       window.addEventListener('message', (ev) => {
         if (ev && ev.data && ev.data.type === 'DD_HUB_GH_CONFIG' && ev.data.config) {
           window.__ddHubRuntimeGhConfig = ev.data.config;
-          updateFolderBadge();
           pullMp3FromGitHub(false);
+          pullNotesFromGitHub(false);
         }
       });
 
@@ -2253,6 +2254,7 @@
           if (files.length === 0) return;
 
           files.forEach(file => {
+            clearDeletedMp3Mark(file.name);
             const url = URL.createObjectURL(file);
             globalMp3Files.push({
               id: 'mp3_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2270,30 +2272,15 @@
         });
 
         globalMp3Clear.addEventListener('click', async () => {
+          if (globalMp3Files.length === 0) return;
           const remoteFiles = globalMp3Files.filter(f => f.remote);
-          if (remoteFiles.length > 0) {
-            const ok = window.confirm(`Có ${remoteFiles.length} file MP3 đang lưu trên GitHub. Bạn có muốn XÓA HẲN tất cả các file này trên GitHub không?`);
-            if (!ok) return;
-            globalMp3Clear.disabled = true;
-            try {
-              let deletedCount = 0;
-              for (const rf of remoteFiles) {
-                showGhStatus(`Đang xóa trên GitHub (${deletedCount + 1}/${remoteFiles.length}): ${rf.name}...`, 'info');
-                const deleted = await deleteRemoteMp3OnGitHub(rf);
-                if (!deleted) {
-                  globalMp3Clear.disabled = false;
-                  return;
-                }
-                deletedCount++;
-              }
-              showGhStatus(`Đã xóa hẳn ${deletedCount} file MP3 trên GitHub!`, 'success');
-            } catch (err) {
-              showGhStatus(`Xóa file trên GitHub thất bại: ${err.message || err}`, 'error');
-              globalMp3Clear.disabled = false;
-              return;
-            }
-            globalMp3Clear.disabled = false;
-          }
+          const ok = await showConfirmModal(
+            'Xóa tất cả file MP3?',
+            remoteFiles.length > 0
+              ? `Thao tác này sẽ xóa toàn bộ ${globalMp3Files.length} file MP3 (bao gồm ${remoteFiles.length} file trên GitHub trong audio/${LESSON_KEY}/). Tiếp tục?`
+              : `Thao tác này sẽ xóa toàn bộ ${globalMp3Files.length} file MP3 khỏi bài học này.`
+          );
+          if (!ok) return;
 
           globalMp3List.querySelectorAll('audio').forEach(a => {
             try {
@@ -2302,19 +2289,159 @@
               a.load();
             } catch (err) {}
           });
-          globalMp3Files.forEach(f => {
-            if (f.url && !f.remote) {
-              try { URL.revokeObjectURL(f.url); } catch (err) {}
+
+          globalMp3Clear.disabled = true;
+          try {
+            let deletedRemoteCount = 0;
+            for (const rf of remoteFiles) {
+              showGhStatus(`Đang xóa trên GitHub (${deletedRemoteCount + 1}/${remoteFiles.length}): ${rf.name}...`, 'info');
+              const done = await deleteRemoteMp3OnGitHub(rf);
+              if (!done) {
+                globalMp3Clear.disabled = false;
+                return;
+              }
+              markMp3Deleted(rf.name);
+              deletedRemoteCount++;
             }
-          });
-          globalMp3Files = [];
-          globalMp3Input.value = '';
-          saveGlobalMp3Meta();
-          renderGlobalMp3List();
+
+            globalMp3Files.forEach(f => {
+              markMp3Deleted(f.name);
+              if (f.url && !f.remote) {
+                try { URL.revokeObjectURL(f.url); } catch (err) {}
+              }
+            });
+
+            globalMp3Files = [];
+            globalMp3Input.value = '';
+            saveGlobalMp3Meta();
+            renderGlobalMp3List();
+            if (deletedRemoteCount > 0) {
+              showGhStatus(`Đã xóa vĩnh viễn ${deletedRemoteCount} file MP3 trên GitHub!`, 'success');
+            }
+          } catch (err) {
+            showGhStatus(`Xóa hàng loạt thất bại: ${err.message || err}`, 'error');
+          } finally {
+            globalMp3Clear.disabled = false;
+          }
         });
       }
 
-      setTimeout(() => pullMp3FromGitHub(false), 400);
+      setTimeout(() => {
+        pullMp3FromGitHub(false);
+        pullNotesFromGitHub(false);
+      }, 400);
+
+      async function pullNotesFromGitHub(manual = false) {
+        const cfg = getGhConfig();
+        const notesPath = getNotesFilePath();
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePath(notesPath)}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
+
+        try {
+          if (manual) showNotesGhStatus(`Đang tải ghi chú từ ${notesPath}...`, 'info');
+          const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+          if (res.status === 404) {
+            if (manual) showNotesGhStatus(`Chưa có file ${notesPath} trên GitHub. Hãy thêm ghi chú và bấm "☁ Đẩy ghi chú".`, 'info');
+            return;
+          }
+          if (!res.ok) {
+            if (manual) showNotesGhStatus(`Không thể tải ghi chú từ GitHub (HTTP ${res.status}).`, 'error');
+            return;
+          }
+
+          const data = await res.json();
+          if (!data || typeof data.content !== 'string') return;
+          const decoded = base64ToUtf8(data.content);
+          const remoteNotes = JSON.parse(decoded);
+          if (!Array.isArray(remoteNotes)) return;
+
+          const localAudioMap = {};
+          notes.forEach(n => {
+            if (n && n.id && n.audioDataUrl) localAudioMap[n.id] = n.audioDataUrl;
+          });
+
+          notes = remoteNotes.map(n => ({
+            ...n,
+            ...(localAudioMap[n.id] ? { audioDataUrl: localAudioMap[n.id] } : {})
+          }));
+
+          saveNotes();
+          renderNotes();
+          const t = formatSyncTime();
+          if (manual || remoteNotes.length > 0) {
+            showNotesGhStatus(`Đã đồng bộ ${notes.length} ghi chú từ GitHub (${notesPath}) lúc ${t}.`, 'success');
+          }
+        } catch (err) {
+          if (manual) showNotesGhStatus(`Lỗi tải ghi chú từ GitHub: ${err.message || err}`, 'error');
+        }
+      }
+
+      async function pushNotesToGitHub(manual = false) {
+        const cfg = getGhConfig();
+        if (!cfg.token) {
+          if (manual && window.self !== window.top) {
+            window.parent.postMessage({ type: 'DD_HUB_REQUEST_GH_CONFIG' }, '*');
+          }
+          showNotesGhStatus(
+            manual
+              ? 'Chưa có GitHub Token. Vui lòng cấu hình GitHub tại trang chủ DailyDictation Hub để đẩy ghi chú.'
+              : 'Đã lưu trên thiết bị này. Cần GitHub Token tại DailyDictation Hub để tự động đồng bộ qua các thiết bị khác.',
+            manual ? 'error' : 'info'
+          );
+          return false;
+        }
+
+        const notesPath = getNotesFilePath();
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePath(notesPath)}`;
+        const headers = {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        if (notesPushBtn) notesPushBtn.disabled = true;
+        try {
+          showNotesGhStatus(`Đang đẩy ${notes.length} ghi chú lên GitHub (${notesPath})...`, 'info');
+          let sha;
+          const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+          if (checkRes.ok) {
+            const existing = await checkRes.json();
+            sha = existing.sha;
+          }
+
+          const payloadJson = JSON.stringify(sanitizeNotesForSync(notes), null, 2);
+          const body = {
+            message: `Sync personal notes (${LESSON_KEY}): ${notes.length} items`,
+            content: utf8ToBase64(payloadJson),
+            branch: cfg.branch
+          };
+          if (sha) body.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(body)
+          });
+
+          if (!putRes.ok) {
+            const errData = await putRes.json().catch(() => ({}));
+            throw new Error(errData.message || `HTTP ${putRes.status}`);
+          }
+
+          const t = formatSyncTime();
+          showNotesGhStatus(`Đã đồng bộ ${notes.length} ghi chú lên GitHub (${notesPath}) lúc ${t}.`, 'success');
+          return true;
+        } catch (err) {
+          showNotesGhStatus(`Đẩy ghi chú lên GitHub thất bại: ${err.message || err}`, 'error');
+          return false;
+        } finally {
+          if (notesPushBtn) notesPushBtn.disabled = false;
+        }
+      }
+
+      if (notesPullBtn) notesPullBtn.addEventListener('click', () => pullNotesFromGitHub(true));
+      if (notesPushBtn) notesPushBtn.addEventListener('click', () => pushNotesToGitHub(true));
 
       function loadNotes() {
         try {
@@ -2531,9 +2658,10 @@
         itemsListEl.querySelectorAll('[data-pn-star]').forEach(btn => {
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-pn-star');
-            notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred } : n);
+            notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred, updatedAt: new Date().toISOString() } : n);
             saveNotes();
             renderNotes();
+            pushNotesToGitHub(false);
           });
         });
 
@@ -2549,6 +2677,7 @@
             delete dictationChecks[id];
             saveNotes();
             renderNotes();
+            pushNotesToGitHub(false);
           });
         });
 
@@ -2599,7 +2728,8 @@
           phonetic: inputIpa.value.trim(),
           meaning: inputMeaning.value.trim(),
           note: inputNote.value.trim(),
-          starred: false
+          starred: false,
+          updatedAt: new Date().toISOString()
         };
 
         notes.unshift(newItem);
@@ -2607,6 +2737,7 @@
         form.reset();
         inputWord.focus();
         renderNotes();
+        pushNotesToGitHub(false);
       });
 
       clearAllBtn.addEventListener('click', () => {
@@ -2620,6 +2751,7 @@
         dictationChecks = {};
         saveNotes();
         renderNotes();
+        pushNotesToGitHub(false);
       });
 
       loadNotes();
